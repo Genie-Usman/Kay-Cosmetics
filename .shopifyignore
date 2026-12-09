@@ -1,0 +1,18 @@
+# Exclude non-theme directories and tooling from Shopify Theme uploads & syncs
+.agents/
+.git/
+.gitignore
+.shopify/
+.vscode/
+.idea/
+node_modules/
+product-assets/
+Beaufort-Pro-Font/
+scratch/
+AGENTS.md
+CONTEXT.md
+skills-lock.json
+*.md
+.DS_Store
+Thumbs.db
+*.log
