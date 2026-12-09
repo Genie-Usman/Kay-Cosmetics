@@ -106,7 +106,7 @@
             "shop_heading": {
               "type": "text",
               "settings": {
-                "text": "<h4>Shop</h4>",
+                "text": "<h2>Shop</h2>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -169,7 +169,7 @@
             "support_heading": {
               "type": "text",
               "settings": {
-                "text": "<h4>Customer Service</h4>",
+                "text": "<h2>Customer Service</h2>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -232,7 +232,7 @@
             "contact_heading": {
               "type": "text",
               "settings": {
-                "text": "<h4>Wholesale & Contact</h4>",
+                "text": "<h2>Wholesale & Contact</h2>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",

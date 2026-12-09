@@ -68,7 +68,7 @@
         <div class="notino-search__sidebar">
           {% if brands_count > 0 %}
             <div class="notino-search__section">
-              <h4 id="predictive-search-brands-heading" class="notino-search__section-title">{{ brands_heading | escape }}</h4>
+              <p id="predictive-search-brands-heading" class="notino-search__section-title">{{ brands_heading | escape }}</p>
               <ul class="notino-search__list list-unstyled" role="listbox" aria-labelledby="predictive-search-brands-heading">
                 {% assign brands_array = matching_brands | split: '|' %}
                 {% for b in brands_array limit: 6 %}
@@ -86,7 +86,7 @@
 
           {% if collections_count > 0 %}
             <div class="notino-search__section">
-              <h4 id="predictive-search-collections-heading" class="notino-search__section-title">{{ collections_heading | escape }}</h4>
+              <p id="predictive-search-collections-heading" class="notino-search__section-title">{{ collections_heading | escape }}</p>
               <ul class="notino-search__list list-unstyled" role="listbox" aria-labelledby="predictive-search-collections-heading">
                 {% for col in matched_collections limit: 4 %}
                   <li class="notino-search__item" role="option" aria-selected="false" ref="resultsItems[]">
@@ -101,7 +101,7 @@
 
           {% if types_count > 0 %}
             <div class="notino-search__section">
-              <h4 id="predictive-search-lines-heading" class="notino-search__section-title">{{ lines_heading | escape }}</h4>
+              <p id="predictive-search-lines-heading" class="notino-search__section-title">{{ lines_heading | escape }}</p>
               <ul class="notino-search__list list-unstyled" role="listbox" aria-labelledby="predictive-search-lines-heading">
                 {% assign types_array = matching_types | split: '|' %}
                 {% for t in types_array limit: 6 %}
@@ -117,7 +117,7 @@
             </div>
           {% elsif queries_count > 0 and brands_count == 0 and collections_count == 0 %}
             <div class="notino-search__section">
-              <h4 id="predictive-search-queries-heading" class="notino-search__section-title">Suggestions</h4>
+              <p id="predictive-search-queries-heading" class="notino-search__section-title">Suggestions</p>
               <ul class="notino-search__list list-unstyled" role="listbox" aria-labelledby="predictive-search-queries-heading">
                 {% for q in matched_queries limit: 5 %}
                   <li class="notino-search__item" role="option" aria-selected="false" ref="resultsItems[]">
@@ -154,7 +154,7 @@
                   {% endif %}
                 </div>
                 <div class="notino-search__product-info">
-                  <h5 class="notino-search__product-title">{{ product.title | escape }}</h5>
+                  <p class="notino-search__product-title">{{ product.title | escape }}</p>
                   <span class="notino-search__product-subtitle">
                     {% if product.vendor != blank %}
                       {{ product.vendor | escape }}

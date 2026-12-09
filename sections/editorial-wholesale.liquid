@@ -447,6 +447,7 @@
   <div class="editorial-card-wrapper">
     <div class="editorial-image-frame">
       {% if section.settings.image != blank %}
+        {% assign editorial_img_alt = section.settings.image.alt | default: section.settings.title %}
         {{
           section.settings.image
           | image_url: width: 1200
@@ -454,7 +455,7 @@
             widths: '500, 800, 1200',
             sizes: '(min-width: 990px) 48vw, 100vw',
             class: 'editorial-img',
-            alt: section.settings.title,
+            alt: editorial_img_alt,
             loading: 'lazy',
             decoding: 'async'
         }}

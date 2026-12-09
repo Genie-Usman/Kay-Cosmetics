@@ -372,6 +372,7 @@
       <a href="{{ link }}" class="guide-card" {{ block.shopify_attributes }}>
         <div class="guide-card__media">
           {% if image != blank %}
+            {% assign guide_img_alt = image.alt | default: title %}
             {{
               image
               | image_url: width: 800
@@ -379,7 +380,7 @@
                 widths: '350, 600, 800',
                 sizes: '(min-width: 990px) 33vw, 100vw',
                 class: 'guide-card__image',
-                alt: title,
+                alt: guide_img_alt,
                 loading: 'lazy',
                 decoding: 'async'
             }}
