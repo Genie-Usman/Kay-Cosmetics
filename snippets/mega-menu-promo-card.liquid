@@ -1,5 +1,7 @@
 {%- doc -%}
   Renders an elevated luxury editorial promo card for mega menu dropdowns.
+  Supports Classic Editorial (image + text below), Picture Only with animated hover detail reveal,
+  and Picture Only (clean clickable image).
   @param {object} [block] - The promo card block
   @param {string} [link_url] - Fallback URL
   @param {string} [fallback_title] - Fallback title
@@ -12,19 +14,44 @@
 {%- liquid
   if block != blank
     assign b_set = block.settings
+    assign card_style = b_set.card_style | default: 'editorial'
+    assign hover_reveal_style = b_set.hover_reveal_style | default: 'curtain_glass'
+    assign card_height = b_set.card_height | default: 280
+    assign card_radius = b_set.card_radius | default: 12
+    assign overlay_opacity = b_set.overlay_opacity | default: 85
     assign promo_card_bg = b_set.card_bg | default: section.settings.promo_card_bg | default: '#FFFFFF'
-    assign promo_badge_color = b_set.badge_color | default: section.settings.promo_badge_color | default: '#BD7385'
+    assign promo_badge_color = b_set.badge_color | default: section.settings.promo_badge_color | default: '#964B5E'
     assign promo_url = b_set.link | default: link_url | default: '#'
-    assign promo_cta = b_set.button_label | default: fallback_cta | default: 'Explore Collection'
-    assign promo_title = b_set.title | default: fallback_title | default: 'Featured Collection'
-    assign promo_badge = b_set.badge | default: fallback_badge
-    assign promo_desc = b_set.description | default: fallback_desc
+    assign promo_cta = b_set.button_label
+    assign promo_title = b_set.title
+    assign promo_badge = b_set.badge
+    assign promo_desc = b_set.description
     assign promo_img = b_set.image
     assign promo_fallback = b_set.image_asset | default: fallback_asset
     assign card_attrs = block.shopify_attributes
+
+    if hover_reveal_style == 'frosted_drawer'
+      assign default_overlay_bg = '#FAF5F2'
+      assign default_overlay_text = '#2C1E26'
+    else
+      assign default_overlay_bg = '#2C1E26'
+      assign default_overlay_text = '#FFFFFF'
+    endif
+
+    assign promo_overlay_bg = b_set.overlay_color | default: default_overlay_bg
+    assign promo_overlay_text = b_set.overlay_text_color | default: default_overlay_text
+    assign has_custom_badge_color = false
+    if b_set.badge_color != blank
+      assign has_custom_badge_color = true
+    endif
   else
+    assign card_style = 'editorial'
+    assign hover_reveal_style = 'curtain_glass'
+    assign card_height = 280
+    assign card_radius = 12
+    assign overlay_opacity = 85
     assign promo_card_bg = section.settings.promo_card_bg | default: '#FFFFFF'
-    assign promo_badge_color = section.settings.promo_badge_color | default: '#BD7385'
+    assign promo_badge_color = section.settings.promo_badge_color | default: '#964B5E'
     assign promo_url = link_url | default: '#'
     assign promo_cta = fallback_cta | default: 'Explore Collection'
     assign promo_title = fallback_title | default: 'Featured Collection'
@@ -32,7 +59,14 @@
     assign promo_desc = fallback_desc
     assign promo_img = blank
     assign promo_fallback = fallback_asset
+    assign promo_overlay_bg = '#2C1E26'
+    assign promo_overlay_text = '#FFFFFF'
+    assign has_custom_badge_color = false
     assign card_attrs = ''
+  endif
+
+  if card_style == 'image_hover' and hover_reveal_style != 'frosted_drawer' and has_custom_badge_color == false
+    assign promo_badge_color = '#F3C6D0'
   endif
 
   if promo_img == blank and promo_fallback == blank
@@ -49,22 +83,34 @@
       assign promo_fallback = 'cat-haircare.jpg'
     endif
   endif
+
+  assign promo_alt_fallback = promo_title | default: promo_badge | default: b_set.menu_item | default: 'Featured beauty collection'
+  assign has_overlay_details = false
+  if promo_badge != blank or promo_title != blank or promo_desc != blank or promo_cta != blank
+    assign has_overlay_details = true
+  endif
 -%}
 
 <div
-  class="mega-menu__promo-card"
-  style="--promo-card-bg: {{ promo_card_bg }}; --promo-badge-color: {{ promo_badge_color }};"
+  class="mega-menu__promo-card mega-menu__promo-card--{{ card_style | replace: '_', '-' }}{% if card_style == 'image_hover' %} mega-menu__promo-card--reveal-{{ hover_reveal_style | replace: '_', '-' }}{% endif %}"
+  style="--promo-card-bg: {{ promo_card_bg }}; --promo-badge-color: {{ promo_badge_color }}; --promo-card-height: {{ card_height }}px; --promo-card-radius: {{ card_radius }}px; --promo-overlay-bg: {{ promo_overlay_bg }}; --promo-overlay-text: {{ promo_overlay_text }}; --promo-overlay-opacity: {{ overlay_opacity }}%;"
   {{ card_attrs }}
 >
-  <a href="{{ promo_url }}" class="mega-menu__promo-link">
+  <a
+    href="{{ promo_url }}"
+    class="mega-menu__promo-link"
+    {% if card_style == 'image_only' or has_overlay_details == false %}
+      aria-label="{{ promo_alt_fallback | escape }}"
+    {% endif %}
+  >
     <div class="mega-menu__promo-media">
       {%- if promo_img != blank -%}
-        {%- assign promo_img_alt = promo_img.alt | default: promo_title -%}
+        {%- assign promo_img_alt = promo_img.alt | default: promo_alt_fallback -%}
         {{
           promo_img
-          | image_url: width: 600
+          | image_url: width: 640
           | image_tag:
-            widths: '280, 400, 600',
+            widths: '280, 400, 640',
             sizes: '(min-width: 990px) 320px, 100vw',
             class: 'mega-menu__promo-img',
             loading: 'lazy',
@@ -75,30 +121,39 @@
       {%- elsif promo_fallback != blank -%}
         <img
           src="{{ promo_fallback | asset_url }}"
-          alt="{{ promo_title | escape }}"
+          alt="{{ promo_alt_fallback | escape }}"
           class="mega-menu__promo-img"
           loading="lazy"
-          fetchpriority="low"
-          decoding="async"
+          fetchpriority: 'low',
+          decoding: 'async',
           width="320"
-          height="190"
+          height="{{ card_height }}"
         >
       {%- endif -%}
-    </div>
-    <div class="mega-menu__promo-content">
-      {%- if promo_badge != blank -%}
-        <span class="mega-menu__promo-badge">
-          {{- promo_badge -}}
-        </span>
+      {%- if card_style != 'editorial' -%}
+        <span class="mega-menu__promo-sheen" aria-hidden="true"></span>
       {%- endif -%}
-      <h4 class="mega-menu__promo-title">{{ promo_title }}</h4>
-      {%- if promo_desc != blank -%}
-        <p class="mega-menu__promo-desc">{{ promo_desc }}</p>
-      {%- endif -%}
-      <span class="mega-menu__promo-cta">
-        <span>{{ promo_cta }}</span>
-        <span class="mega-menu__promo-cta-arrow" aria-hidden="true">&rarr;</span>
-      </span>
     </div>
+    {%- if card_style != 'image_only' and has_overlay_details -%}
+      <div class="mega-menu__promo-content">
+        {%- if promo_badge != blank -%}
+          <span class="mega-menu__promo-badge">
+            {{- promo_badge -}}
+          </span>
+        {%- endif -%}
+        {%- if promo_title != blank -%}
+          <h4 class="mega-menu__promo-title">{{ promo_title }}</h4>
+        {%- endif -%}
+        {%- if promo_desc != blank -%}
+          <p class="mega-menu__promo-desc">{{ promo_desc }}</p>
+        {%- endif -%}
+        {%- if promo_cta != blank -%}
+          <span class="mega-menu__promo-cta">
+            <span class="mega-menu__promo-cta-label">{{ promo_cta }}</span>
+            <span class="mega-menu__promo-cta-arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </a>
 </div>

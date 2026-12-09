@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "type": "header",
   "name": "t:names.header",
@@ -9,12 +18,13 @@
           "type": "_announcement",
           "settings": {
             "text": "Nationwide Delivery Across Pakistan | Cash on Delivery Available",
+            "link": "shopify://collections/all",
             "font": "var(--font-body--family)",
             "font_size": "0.75rem",
+            "weight": "",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": "#FFFFFF",
-            "link": "shopify://collections/all"
+            "text_color": "#ffffff"
           },
           "blocks": {}
         },
@@ -22,12 +32,13 @@
           "type": "_announcement",
           "settings": {
             "text": "100% Authentic Beauty Sourced Directly from Brand Partners",
+            "link": "shopify://collections/all",
             "font": "var(--font-body--family)",
             "font_size": "0.75rem",
+            "weight": "",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": "#FFFFFF",
-            "link": "shopify://collections/all"
+            "text_color": "#ffffff"
           },
           "blocks": {}
         },
@@ -35,12 +46,13 @@
           "type": "_announcement",
           "settings": {
             "text": "Order Assistance & Inquiries Available on WhatsApp",
+            "link": "shopify://pages/contact",
             "font": "var(--font-body--family)",
             "font_size": "0.75rem",
+            "weight": "",
             "letter_spacing": "normal",
             "case": "none",
-            "text_color": "#FFFFFF",
-            "link": "shopify://pages/contact"
+            "text_color": "#ffffff"
           },
           "blocks": {}
         }
@@ -60,9 +72,10 @@
         "arrows_style": "split",
         "transition_effect": "slide",
         "section_width": "page-width",
-        "background_color": "#A35769",
+        "background_color": "#a35769",
+        "text_color": "",
         "divider_width": 1,
-        "divider_color": "#A35769",
+        "divider_color": "#a35769",
         "padding-block-start": 8,
         "padding-block-end": 8
       }
@@ -70,6 +83,86 @@
     "header_section": {
       "type": "header",
       "blocks": {
+        "promo_skincare": {
+          "type": "mega-menu-promo",
+          "settings": {
+            "card_style": "editorial",
+            "hover_reveal_style": "curtain_glass",
+            "card_height": 280,
+            "card_radius": 12,
+            "overlay_opacity": 85,
+            "menu_item": "Skin Care",
+            "image_asset": "cat-skincare.jpg",
+            "badge": "The Skincare Edit",
+            "title": "Personalized Daily Rituals",
+            "description": "Targeted serums, barrier creams, and clarifying cleansers.",
+            "link": "shopify://collections/all",
+            "button_label": "Explore Routines",
+            "card_bg": "",
+            "badge_color": ""
+          },
+          "blocks": {}
+        },
+        "promo_haircare": {
+          "type": "mega-menu-promo",
+          "settings": {
+            "card_style": "editorial",
+            "hover_reveal_style": "curtain_glass",
+            "card_height": 280,
+            "card_radius": 12,
+            "overlay_opacity": 85,
+            "menu_item": "Hair Care",
+            "image_asset": "cat-haircare.jpg",
+            "badge": "Hair Wellness",
+            "title": "Salon-Quality Hair Rituals",
+            "description": "Restorative masks, treatment oils, and everyday styling.",
+            "link": "shopify://collections/all",
+            "button_label": "Shop Hair Care",
+            "card_bg": "",
+            "badge_color": ""
+          },
+          "blocks": {}
+        },
+        "promo_haircare_2": {
+          "type": "mega-menu-promo",
+          "settings": {
+            "card_style": "editorial",
+            "hover_reveal_style": "curtain_glass",
+            "card_height": 280,
+            "card_radius": 12,
+            "overlay_opacity": 85,
+            "menu_item": "Hair Care",
+            "image_asset": "cat-shampoo.jpg",
+            "badge": "Intensive Care",
+            "title": "Restorative Treatment Oils",
+            "description": "Deep repair formulas infused with botanical argan and rosehip.",
+            "link": "shopify://collections/all",
+            "button_label": "Discover Treatments",
+            "card_bg": "",
+            "badge_color": ""
+          },
+          "blocks": {}
+        },
+        "promo_fragrance": {
+          "type": "mega-menu-promo",
+          "settings": {
+            "card_style": "editorial",
+            "hover_reveal_style": "curtain_glass",
+            "card_height": 280,
+            "card_radius": 12,
+            "overlay_opacity": 85,
+            "menu_item": "Fragrances",
+            "image_asset": "brand-banner-fragrances.jpg",
+            "badge": "Signature Scents",
+            "title": "Luxury & Niche Fragrances",
+            "description": "Authentic Eau de Parfum and body mists from premier perfumers.",
+            "link": "shopify://collections/all",
+            "button_label": "Explore Scents",
+            "card_bg": "",
+            "badge_color": ""
+          },
+          "blocks": {}
+        },
         "header-logo": {
           "type": "_header-logo",
           "static": true,
@@ -85,8 +178,8 @@
           "static": true,
           "settings": {
             "menu": "main-menu",
-            "background_color": "#FFFFFF",
-            "text_color": "#2C1E26",
+            "background_color": "#ffffff",
+            "text_color": "#2c1e26",
             "type_font_primary_size": "0.875rem",
             "menu_font_style": "regular",
             "type_font_primary_link": "body",
@@ -102,62 +195,6 @@
             "flat_links_per_column": 5
           },
           "blocks": {}
-        },
-        "promo_skincare": {
-          "type": "mega-menu-promo",
-          "settings": {
-            "menu_item": "Skin Care",
-            "image_asset": "cat-skincare.jpg",
-            "badge": "The Skincare Edit",
-            "title": "Personalized Daily Rituals",
-            "description": "Targeted serums, barrier creams, and clarifying cleansers.",
-            "link": "shopify://collections/all",
-            "button_label": "Explore Routines",
-            "card_bg": "",
-            "badge_color": ""
-          }
-        },
-        "promo_haircare": {
-          "type": "mega-menu-promo",
-          "settings": {
-            "menu_item": "Hair Care",
-            "image_asset": "cat-haircare.jpg",
-            "badge": "Hair Wellness",
-            "title": "Salon-Quality Hair Rituals",
-            "description": "Restorative masks, treatment oils, and everyday styling.",
-            "link": "shopify://collections/all",
-            "button_label": "Shop Hair Care",
-            "card_bg": "",
-            "badge_color": ""
-          }
-        },
-        "promo_haircare_2": {
-          "type": "mega-menu-promo",
-          "settings": {
-            "menu_item": "Hair Care",
-            "image_asset": "cat-shampoo.jpg",
-            "badge": "Intensive Care",
-            "title": "Restorative Treatment Oils",
-            "description": "Deep repair formulas infused with botanical argan and rosehip.",
-            "link": "shopify://collections/all",
-            "button_label": "Discover Treatments",
-            "card_bg": "",
-            "badge_color": ""
-          }
-        },
-        "promo_fragrance": {
-          "type": "mega-menu-promo",
-          "settings": {
-            "menu_item": "Fragrances",
-            "image_asset": "brand-banner-fragrances.jpg",
-            "badge": "Signature Scents",
-            "title": "Luxury & Niche Fragrances",
-            "description": "Authentic Eau de Parfum and body mists from premier perfumers.",
-            "link": "shopify://collections/all",
-            "button_label": "Explore Scents",
-            "card_bg": "",
-            "badge_color": ""
-          }
         }
       },
       "block_order": [
@@ -174,8 +211,9 @@
         "menu_font_family": "body",
         "menu_font_size": "0.8125rem",
         "menu_text_case": "uppercase",
-        "menu_active_color": "#964B5E",
-        "menu_hover_color": "#8D4657",
+        "menu_active_color": "#964b5e",
+        "menu_hover_color": "#8d4657",
+        "customer_account_menu": "customer-account-main-menu",
         "show_search": true,
         "search_position": "center",
         "search_row": "top",
@@ -183,16 +221,16 @@
         "search_bar_radius": 4,
         "enable_editorial_promos": true,
         "flat_links_per_column": 5,
-        "mega_menu_bg": "#FFFFFF",
-        "show_mega_menu_heading": true,
+        "mega_menu_bg": "#ffffff",
+        "show_mega_menu_heading": false,
         "mega_menu_heading_font": "serif",
-        "mega_menu_column_heading_size": 15,
+        "mega_menu_column_heading_size": 13,
         "mega_menu_column_heading_weight": "700",
-        "mega_menu_link_size": 13,
+        "mega_menu_link_size": 12,
         "mega_menu_link_weight": "500",
         "mega_menu_transition_speed": 460,
-        "promo_card_bg": "#FFFFFF",
-        "promo_badge_color": "#964B5E",
+        "promo_card_bg": "#ffffff",
+        "promo_badge_color": "#964b5e",
         "show_country": false,
         "country_selector_style": false,
         "show_language": false,
@@ -205,19 +243,29 @@
         "enable_sticky_header": "always",
         "divider_width": 1,
         "divider_size": "full-width",
-        "divider_color": "#2C1E2614",
+        "divider_color": "#2c1e2614",
         "border_width": 1,
-        "bottom_border_color": "#2C1E2614",
-        "background_color_top": "#FDF2F4",
-        "text_color_top": "#2C1E26",
-        "background_color_bottom": "#FDF2F4",
-        "text_color_bottom": "#2C1E26",
+        "bottom_border_color": "#2c1e2614",
+        "actions_display_style": "icon",
+        "actions_font_size": "0.875rem",
+        "actions_font": "body",
+        "actions_text_case": "none",
+        "background_color_top": "#fdf2f4",
+        "text_color_top": "#2c1e26",
+        "background_color_bottom": "#fdf2f4",
+        "text_color_bottom": "#2c1e26",
         "bubble_style": "custom",
-        "bubble_background_color": "#A35769",
-        "bubble_text_color": "#FFFFFF",
+        "bubble_background_color": "#a35769",
+        "bubble_text_color": "#ffffff",
         "enable_transparent_header_home": false,
+        "home_inverse_logo": false,
+        "text_color_transparent_home": "",
         "enable_transparent_header_product": false,
-        "enable_transparent_header_collection": false
+        "product_inverse_logo": false,
+        "text_color_transparent_product": "",
+        "enable_transparent_header_collection": false,
+        "collection_inverse_logo": false,
+        "text_color_transparent_collection": ""
       }
     }
   },

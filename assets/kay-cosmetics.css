@@ -814,16 +814,17 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   flex: 0 0 290px !important;
   max-width: 310px !important;
   width: 290px !important;
-  border-radius: 12px !important;
+  border-radius: var(--promo-card-radius, 12px) !important;
   overflow: hidden !important;
   background: var(--promo-card-bg, #FFFFFF) !important;
   border: 1px solid #EFE6E8 !important;
   box-shadow: 0 4px 18px rgba(44, 30, 38, 0.04) !important;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.3s ease !important;
   display: flex !important;
   flex-direction: column !important;
+  position: relative !important;
 }
 
 .mega-menu__promos--count-1 .mega-menu__promo-card {
@@ -943,6 +944,339 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   transform: translateX(4px) !important;
 }
 
+/* ==========================================================================
+   Picture-Only Mega Menu Promo Cards & Satisfying Hover Detail Reveals
+   ========================================================================== */
+.mega-menu__promo-card--image-hover,
+.mega-menu__promo-card--image-only {
+  height: var(--promo-card-height, 280px) !important;
+  background: #2C1E26 !important;
+  border: 1px solid rgba(44, 30, 38, 0.08) !important;
+  box-shadow: 0 8px 26px -6px rgba(44, 30, 38, 0.12), 0 2px 8px rgba(44, 30, 38, 0.05) !important;
+}
+
+.mega-menu__promo-card--image-hover:hover,
+.mega-menu__promo-card--image-hover:focus-within,
+.mega-menu__promo-card--image-only:hover,
+.mega-menu__promo-card--image-only:focus-within {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 18px 40px -8px rgba(44, 30, 38, 0.22), 0 6px 16px -4px rgba(44, 30, 38, 0.08) !important;
+  border-color: rgba(189, 115, 133, 0.45) !important;
+}
+
+.mega-menu__promo-card--image-hover .mega-menu__promo-link,
+.mega-menu__promo-card--image-only .mega-menu__promo-link {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mega-menu__promo-card--image-hover .mega-menu__promo-media,
+.mega-menu__promo-card--image-only .mega-menu__promo-media {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #2C1E26 !important;
+}
+
+.mega-menu__promo-card--image-hover .mega-menu__promo-img,
+.mega-menu__promo-card--image-only .mega-menu__promo-img {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.mega-menu__promo-card--image-hover:hover .mega-menu__promo-img,
+.mega-menu__promo-card--image-hover:focus-within .mega-menu__promo-img,
+.mega-menu__promo-card--image-only:hover .mega-menu__promo-img,
+.mega-menu__promo-card--image-only:focus-within .mega-menu__promo-img {
+  transform: scale(1.075) !important;
+}
+
+/* Champagne diagonal sheen gliding over picture cards on hover */
+.mega-menu__promo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 250, 246, 0.22) 48%,
+    rgba(255, 250, 246, 0.04) 60%,
+    transparent 75%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mega-menu__promo-card--image-hover:hover .mega-menu__promo-sheen,
+.mega-menu__promo-card--image-hover:focus-within .mega-menu__promo-sheen,
+.mega-menu__promo-card--image-only:hover .mega-menu__promo-sheen,
+.mega-menu__promo-card--image-only:focus-within .mega-menu__promo-sheen {
+  transform: translate3d(130%, 0, 0);
+}
+
+/* Shared animated CTA underline on hover reveal cards */
+.mega-menu__promo-card--image-hover .mega-menu__promo-cta {
+  position: relative;
+  width: fit-content;
+  margin-top: 2px !important;
+  color: var(--promo-overlay-text, #FFFFFF) !important;
+}
+
+.mega-menu__promo-card--image-hover .mega-menu__promo-cta-label {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.mega-menu__promo-card--image-hover .mega-menu__promo-cta-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+}
+
+.mega-menu__promo-card--image-hover:hover .mega-menu__promo-cta-label::after,
+.mega-menu__promo-card--image-hover:focus-within .mega-menu__promo-cta-label::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   Reveal Style 1: Velvet Gradient & Staggered Rise (curtain_glass)
+   -------------------------------------------------------------------------- */
+.mega-menu__promo-card--reveal-curtain-glass .mega-menu__promo-content {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  padding: 22px 20px 20px !important;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--promo-overlay-bg, #2C1E26) var(--promo-overlay-opacity, 85%), transparent) 0%,
+    color-mix(in srgb, var(--promo-overlay-bg, #2C1E26) calc(var(--promo-overlay-opacity, 85%) * 0.72), transparent) 52%,
+    transparent 100%
+  ) !important;
+  opacity: 0;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.mega-menu__promo-card--reveal-curtain-glass:hover .mega-menu__promo-img,
+.mega-menu__promo-card--reveal-curtain-glass:focus-within .mega-menu__promo-img {
+  filter: brightness(0.9) saturate(1.06);
+}
+
+.mega-menu__promo-card--reveal-curtain-glass:hover .mega-menu__promo-content,
+.mega-menu__promo-card--reveal-curtain-glass:focus-within .mega-menu__promo-content {
+  opacity: 1;
+}
+
+.mega-menu__promo-card--reveal-curtain-glass .mega-menu__promo-title {
+  color: var(--promo-overlay-text, #FFFFFF) !important;
+}
+
+.mega-menu__promo-card--reveal-curtain-glass .mega-menu__promo-desc {
+  color: color-mix(in srgb, var(--promo-overlay-text, #FFFFFF) 86%, transparent) !important;
+  flex-grow: 0 !important;
+  margin-bottom: 10px !important;
+}
+
+/* Staggered upward typographic choreography */
+.mega-menu__promo-card--reveal-curtain-glass .mega-menu__promo-badge,
+.mega-menu__promo-card--reveal-curtain-glass .mega-menu__promo-title,
+.mega-menu__promo-card--reveal-curtain-glass .mega-menu__promo-desc,
+.mega-menu__promo-card--reveal-curtain-glass .mega-menu__promo-cta {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.mega-menu__promo-card--reveal-curtain-glass:hover .mega-menu__promo-badge,
+.mega-menu__promo-card--reveal-curtain-glass:focus-within .mega-menu__promo-badge {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.04s !important;
+}
+
+.mega-menu__promo-card--reveal-curtain-glass:hover .mega-menu__promo-title,
+.mega-menu__promo-card--reveal-curtain-glass:focus-within .mega-menu__promo-title {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.09s !important;
+}
+
+.mega-menu__promo-card--reveal-curtain-glass:hover .mega-menu__promo-desc,
+.mega-menu__promo-card--reveal-curtain-glass:focus-within .mega-menu__promo-desc {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.14s !important;
+}
+
+.mega-menu__promo-card--reveal-curtain-glass:hover .mega-menu__promo-cta,
+.mega-menu__promo-card--reveal-curtain-glass:focus-within .mega-menu__promo-cta {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition-delay: 0.19s !important;
+}
+
+/* --------------------------------------------------------------------------
+   Reveal Style 2: Frosted Glass Card Slide-Up (frosted_drawer)
+   -------------------------------------------------------------------------- */
+.mega-menu__promo-card--reveal-frosted-drawer .mega-menu__promo-content {
+  position: absolute !important;
+  left: 10px !important;
+  right: 10px !important;
+  bottom: 10px !important;
+  z-index: 3 !important;
+  border-radius: max(6px, calc(var(--promo-card-radius, 12px) - 4px)) !important;
+  padding: 15px 16px 16px !important;
+  background: color-mix(in srgb, var(--promo-overlay-bg, #FAF5F2) var(--promo-overlay-opacity, 88%), transparent) !important;
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 10px 28px -6px rgba(44, 30, 38, 0.18);
+  transform: translate3d(0, calc(100% + 16px), 0);
+  opacity: 0;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 0.36s ease !important;
+}
+
+.mega-menu__promo-card--reveal-frosted-drawer:hover .mega-menu__promo-content,
+.mega-menu__promo-card--reveal-frosted-drawer:focus-within .mega-menu__promo-content {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.mega-menu__promo-card--reveal-frosted-drawer .mega-menu__promo-title {
+  color: var(--promo-overlay-text, #2C1E26) !important;
+  font-size: 0.975rem !important;
+}
+
+.mega-menu__promo-card--reveal-frosted-drawer .mega-menu__promo-desc {
+  color: color-mix(in srgb, var(--promo-overlay-text, #2C1E26) 80%, transparent) !important;
+  flex-grow: 0 !important;
+  margin-bottom: 10px !important;
+}
+
+.mega-menu__promo-card--reveal-frosted-drawer .mega-menu__promo-cta {
+  color: var(--promo-badge-color, var(--kc-rosewood-text, #964B5E)) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Reveal Style 3: Satin Blur Veil Centered (editorial_veil)
+   -------------------------------------------------------------------------- */
+.mega-menu__promo-card--reveal-editorial-veil .mega-menu__promo-content {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  padding: 24px 20px !important;
+  background: color-mix(in srgb, var(--promo-overlay-bg, #2C1E26) calc(var(--promo-overlay-opacity, 85%) * 0.86), transparent) !important;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil:hover .mega-menu__promo-content,
+.mega-menu__promo-card--reveal-editorial-veil:focus-within .mega-menu__promo-content {
+  opacity: 1;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil .mega-menu__promo-title {
+  color: var(--promo-overlay-text, #FFFFFF) !important;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil .mega-menu__promo-desc {
+  color: color-mix(in srgb, var(--promo-overlay-text, #FFFFFF) 88%, transparent) !important;
+  flex-grow: 0 !important;
+  margin-bottom: 14px !important;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil .mega-menu__promo-cta {
+  padding: 7px 16px !important;
+  border-radius: 999px !important;
+  border: 1px solid color-mix(in srgb, var(--promo-overlay-text, #FFFFFF) 60%, transparent) !important;
+  background: color-mix(in srgb, var(--promo-overlay-text, #FFFFFF) 10%, transparent) !important;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil .mega-menu__promo-cta-label::after {
+  display: none;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil .mega-menu__promo-badge,
+.mega-menu__promo-card--reveal-editorial-veil .mega-menu__promo-title,
+.mega-menu__promo-card--reveal-editorial-veil .mega-menu__promo-desc,
+.mega-menu__promo-card--reveal-editorial-veil .mega-menu__promo-cta {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0) scale(0.97);
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.48s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil:hover .mega-menu__promo-badge,
+.mega-menu__promo-card--reveal-editorial-veil:focus-within .mega-menu__promo-badge {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.04s !important;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil:hover .mega-menu__promo-title,
+.mega-menu__promo-card--reveal-editorial-veil:focus-within .mega-menu__promo-title {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.09s !important;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil:hover .mega-menu__promo-desc,
+.mega-menu__promo-card--reveal-editorial-veil:focus-within .mega-menu__promo-desc {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.14s !important;
+}
+
+.mega-menu__promo-card--reveal-editorial-veil:hover .mega-menu__promo-cta,
+.mega-menu__promo-card--reveal-editorial-veil:focus-within .mega-menu__promo-cta {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-delay: 0.19s !important;
+}
+
+/* Reduced motion for picture-only hover reveal cards */
+@media (prefers-reduced-motion: reduce) {
+  .mega-menu__promo-card--image-hover,
+  .mega-menu__promo-card--image-only,
+  .mega-menu__promo-card--image-hover .mega-menu__promo-img,
+  .mega-menu__promo-card--image-only .mega-menu__promo-img,
+  .mega-menu__promo-card--image-hover .mega-menu__promo-content,
+  .mega-menu__promo-card--image-hover .mega-menu__promo-badge,
+  .mega-menu__promo-card--image-hover .mega-menu__promo-title,
+  .mega-menu__promo-card--image-hover .mega-menu__promo-desc,
+  .mega-menu__promo-card--image-hover .mega-menu__promo-cta {
+    transform: none !important;
+    transition: opacity 180ms ease !important;
+    transition-delay: 0s !important;
+  }
+
+  .mega-menu__promo-sheen {
+    display: none;
+  }
+}
+
 @media screen and (max-width: 1350px) {
   .mega-menu__promos {
     gap: 14px !important;
@@ -954,7 +1288,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
     max-width: 250px !important;
     width: 240px !important;
   }
-  .mega-menu__promo-media {
+  .mega-menu__promo-card--editorial .mega-menu__promo-media {
     height: 150px !important;
   }
 }
@@ -970,7 +1304,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
     max-width: 225px !important;
     width: 215px !important;
   }
-  .mega-menu__promo-media {
+  .mega-menu__promo-card--editorial .mega-menu__promo-media {
     height: 135px !important;
   }
   .mega-menu__promo-content {
@@ -992,7 +1326,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
     max-width: 205px !important;
     width: 195px !important;
   }
-  .mega-menu__promo-media {
+  .mega-menu__promo-card--editorial .mega-menu__promo-media {
     height: 120px !important;
   }
 }

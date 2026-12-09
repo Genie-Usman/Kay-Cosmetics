@@ -10,6 +10,85 @@
   "tag": null,
   "settings": [
     {
+      "type": "header",
+      "content": "Card Style & Hover Reveal"
+    },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card layout style",
+      "info": "Choose between classic editorial text below, picture-only with animated hover reveal, or pure image.",
+      "options": [
+        { "value": "editorial", "label": "Classic Editorial (Image + Text Below)" },
+        { "value": "image_hover", "label": "Picture Only (Reveal Details on Hover)" },
+        { "value": "image_only", "label": "Picture Only (Clean Image, No Text)" }
+      ],
+      "default": "editorial"
+    },
+    {
+      "type": "select",
+      "id": "hover_reveal_style",
+      "label": "Hover reveal animation",
+      "info": "Controls how the details appear when hovering over the picture.",
+      "options": [
+        { "value": "curtain_glass", "label": "Velvet Gradient & Staggered Rise" },
+        { "value": "frosted_drawer", "label": "Frosted Glass Card Slide-Up" },
+        { "value": "editorial_veil", "label": "Satin Blur Veil (Centered)" }
+      ],
+      "default": "curtain_glass",
+      "visible_if": "{{ block.settings.card_style == 'image_hover' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Picture card height",
+      "min": 180,
+      "max": 380,
+      "step": 10,
+      "unit": "px",
+      "default": 280,
+      "visible_if": "{{ block.settings.card_style != 'editorial' }}"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "label": "Card corner radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Hover overlay tint override",
+      "info": "Leave blank to use the default palette tint for the selected reveal style.",
+      "visible_if": "{{ block.settings.card_style == 'image_hover' }}"
+    },
+    {
+      "type": "color",
+      "id": "overlay_text_color",
+      "label": "Hover text color override",
+      "info": "Leave blank for automatic high-contrast text.",
+      "visible_if": "{{ block.settings.card_style == 'image_hover' }}"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Hover overlay opacity",
+      "min": 40,
+      "max": 95,
+      "step": 5,
+      "unit": "%",
+      "default": 85,
+      "visible_if": "{{ block.settings.card_style == 'image_hover' }}"
+    },
+    {
+      "type": "header",
+      "content": "Content & Imagery"
+    },
+    {
       "type": "text",
       "id": "menu_item",
       "label": "Target menu item",
@@ -33,19 +112,22 @@
       "type": "text",
       "id": "badge",
       "label": "Badge text",
-      "default": "Hair Wellness"
+      "default": "Hair Wellness",
+      "visible_if": "{{ block.settings.card_style != 'image_only' }}"
     },
     {
       "type": "text",
       "id": "title",
       "label": "Headline",
-      "default": "Salon-Quality Hair Rituals"
+      "default": "Salon-Quality Hair Rituals",
+      "visible_if": "{{ block.settings.card_style != 'image_only' }}"
     },
     {
       "type": "textarea",
       "id": "description",
       "label": "Description",
-      "default": "Restorative masks, treatment oils, and everyday styling."
+      "default": "Restorative masks, treatment oils, and everyday styling.",
+      "visible_if": "{{ block.settings.card_style != 'image_only' }}"
     },
     {
       "type": "url",
@@ -56,19 +138,26 @@
       "type": "text",
       "id": "button_label",
       "label": "Button text",
-      "default": "Shop Hair Care"
+      "default": "Shop Hair Care",
+      "visible_if": "{{ block.settings.card_style != 'image_only' }}"
+    },
+    {
+      "type": "header",
+      "content": "Classic Card Colors"
     },
     {
       "type": "color",
       "id": "card_bg",
       "label": "Card background color override",
-      "info": "Leave blank to inherit from Header → Mega Menu General Settings."
+      "info": "Leave blank to inherit from Header → Mega Menu General Settings.",
+      "visible_if": "{{ block.settings.card_style == 'editorial' }}"
     },
     {
       "type": "color",
       "id": "badge_color",
       "label": "Badge text color override",
-      "info": "Leave blank to inherit from Header → Mega Menu General Settings."
+      "info": "Leave blank to inherit from Header → Mega Menu General Settings.",
+      "visible_if": "{{ block.settings.card_style != 'image_only' }}"
     }
   ],
   "presets": [
