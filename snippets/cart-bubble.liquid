@@ -1,7 +1,6 @@
 {%- doc -%}
-  @param [limit] - {number}
-
-  The maximum number of items to display. Anything above shows as "99+".
+  @param {number} [limit] - The maximum number of items to display. Anything above shows as "99+".
+  @param {string} [id] - Optional unique ID for the text wrapper (used by aria-describedby on the header cart trigger).
 
   Colors: reads --cart-bubble-background / --cart-bubble-text from an ancestor. Falls back to a contrasting pair
   computed from the palette foreground when unset.
@@ -24,9 +23,12 @@
   <span class="cart-bubble__background"></span>
   <span
     ref="cartBubbleText"
-    id="cart-bubble-text"
+    {% if id != blank %}id="{{ id }}"{% endif %}
     class="cart-bubble__text"
   >
+    {%- if id != blank -%}
+      <span class="visually-hidden">{{ 'accessibility.cart_count' | t }}: {{ cart.item_count }}</span>
+    {%- endif -%}
     <span
       class="cart-bubble__text-count{% if cart == empty %} hidden{% endif %}"
       ref="cartBubbleCount"

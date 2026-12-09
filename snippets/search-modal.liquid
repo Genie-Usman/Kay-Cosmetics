@@ -50,7 +50,6 @@
       <form
         action="{{ routes.search_url }}"
         method="get"
-        role="search"
         class="predictive-search-form"
         ref="form"
         on:keydown="/onSearchKeyDown"
@@ -87,7 +86,7 @@
               type="hidden"
               value="last"
             >
-            <span class="svg-wrapper predictive-search__icon">
+            <span class="svg-wrapper predictive-search__icon" aria-hidden="true">
               {{ 'icon-search.svg' | inline_asset_content }}
             </span>
             <button
@@ -107,7 +106,7 @@
             on:click="dialog-component/closeDialog"
             ref="closeModalButton"
           >
-            <span class="svg-wrapper">
+            <span class="svg-wrapper" aria-hidden="true">
               {{ 'icon-close.svg' | inline_asset_content }}
             </span>
           </button>
@@ -348,13 +347,13 @@
     }
   }
 
-  .predictive-search-form__header:focus-within,
-  .predictive-search-form__header-inner:focus-within,
-  .predictive-search-form__header-inner:has(.search-input:is(:focus, :focus-visible)) {
-    outline: none;
-    box-shadow: none;
-    /* stylelint-disable-next-line declaration-no-important */
-    border-color: var(--color-border) !important;
+  .predictive-search-form__header:focus-within {
+    border-color: var(--kc-rosewood-cta, #A35769);
+  }
+
+  .predictive-search-form__header:has(.search-input:focus-visible) {
+    outline: 2px solid var(--kc-rosewood-cta, #A35769);
+    outline-offset: 2px;
   }
 
   input.search-input {
@@ -375,11 +374,10 @@
     color: rgb(var(--color-rgb, var(--color-foreground-rgb)) / var(--opacity-muted-text));
   }
 
-  input.search-input,
-  input.search-input:is(:focus, :focus-visible, :focus-within),
-  .predictive-search-form__header *:is(:focus, :focus-visible) {
-    outline: none;
-    box-shadow: none;
+  .predictive-search-form__header button:focus-visible,
+  .predictive-search-form__header a:focus-visible {
+    outline: 2px solid var(--kc-rosewood-cta, #A35769);
+    outline-offset: 2px;
   }
 
   input.search-input:hover {

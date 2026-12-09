@@ -147,7 +147,7 @@
             class="category-swiper__nav category-swiper__nav--prev"
             aria-label="Previous categories"
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M15 18l-6-6 6-6"/>
             </svg>
           </button>
@@ -156,7 +156,7 @@
             class="category-swiper__nav category-swiper__nav--next"
             aria-label="Next categories"
           >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 18l6-6-6-6"/>
             </svg>
           </button>
@@ -371,6 +371,11 @@
     background: rgba(44, 30, 38, 0.95);
     border-color: rgba(255, 255, 255, 0.7);
     transform: translateY(-50%) scale(1.08);
+  }
+
+  #CategoryGrid-{{ section.id }} .category-swiper__nav:focus-visible {
+    outline: 2px solid var(--kc-rosewood-cta, #A35769);
+    outline-offset: 2px;
   }
 
   #CategoryGrid-{{ section.id }} .category-swiper__nav--prev { left: 4px; }

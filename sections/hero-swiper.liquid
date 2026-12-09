@@ -607,9 +607,15 @@
     margin-top: 0;
     border: none;
     padding: 0;
-    outline: none;
     user-select: none;
     -webkit-user-select: none;
+  }
+
+  .hero-swiper__nav:focus-visible,
+  .hero-swiper__pause:focus-visible,
+  .hero-swiper__pagination .swiper-pagination-bullet:focus-visible {
+    outline: 2px solid var(--kc-rosewood-cta, #A35769);
+    outline-offset: 2px;
   }
 
   .hero-swiper__nav::after {
@@ -717,33 +723,88 @@
     }
   {% endif %}
 
-  /* Pagination */
-  .hero-swiper__pagination {
+  /* Pagination & Autoplay Pause Controls (WCAG 2.2 SC 2.5.8 24x24px target size & SC 2.2.2 Pause) */
+  .hero-swiper__controls-bar {
     position: absolute;
-    bottom: 20px !important;
+    bottom: 14px;
     left: 0;
     right: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
     z-index: 10;
+    pointer-events: none;
+  }
+
+  .hero-swiper__pagination {
+    position: static !important;
+    width: auto !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    pointer-events: auto;
   }
 
   .hero-swiper__pagination .swiper-pagination-bullet {
-    width: 8px;
-    height: 8px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    min-height: 24px;
+    width: auto;
+    height: 24px;
+    padding: 0 4px;
     margin: 0 !important;
-    background: var(--hero-pagination-inactive);
+    background: transparent;
     border-radius: 999px;
     opacity: 1;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     cursor: pointer;
+    box-sizing: border-box;
   }
 
-  .hero-swiper__pagination .swiper-pagination-bullet-active {
+  .hero-swiper__pagination .swiper-pagination-bullet::before {
+    content: '';
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--hero-pagination-inactive);
+    transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease;
+  }
+
+  .hero-swiper__pagination .swiper-pagination-bullet-active::before {
     width: 28px;
     background: var(--hero-pagination-color);
+  }
+
+  .hero-swiper__pause {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(44, 30, 38, 0.18);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--kc-plum-dark, #2C1E26);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .hero-swiper__pause:hover {
+    background: #FFFFFF;
+    color: var(--kc-rosewood-text, #964B5E);
+    border-color: var(--kc-rosewood-cta, #A35769);
+  }
+
+  .hero-swiper__pause[aria-pressed='true'] .hero-swiper__pause-icon,
+  .hero-swiper__pause[aria-pressed='false'] .hero-swiper__play-icon {
+    display: none;
   }
 
   /* Global Slide Clickable Area */
@@ -994,7 +1055,7 @@
           class="hero-swiper__nav hero-swiper__nav--prev hero-swiper__nav--{{ arrow_style }}"
           aria-label="Previous slide"
         >
-          <svg viewBox="0 0 24 24" width="20" height="20">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </button>
@@ -1003,15 +1064,36 @@
           class="hero-swiper__nav hero-swiper__nav--next hero-swiper__nav--{{ arrow_style }}"
           aria-label="Next slide"
         >
-          <svg viewBox="0 0 24 24" width="20" height="20">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <polyline points="9 18 15 12 9 6"></polyline>
           </svg>
         </button>
       {%- endif -%}
 
-      {%- comment -%} Pagination {%- endcomment -%}
-      {%- if show_pagination and section.blocks.size > 1 -%}
-        <div class="swiper-pagination hero-swiper__pagination"></div>
+      {%- comment -%} Pagination & Autoplay Pause Control {%- endcomment -%}
+      {%- if section.blocks.size > 1 and show_pagination or section.blocks.size > 1 and autoplay -%}
+        <div class="hero-swiper__controls-bar">
+          {%- if show_pagination -%}
+            <div class="swiper-pagination hero-swiper__pagination"></div>
+          {%- endif -%}
+          {%- if autoplay -%}
+            <button
+              type="button"
+              class="hero-swiper__pause"
+              id="HeroPause-{{ section_id }}"
+              aria-pressed="false"
+              aria-label="Pause slideshow"
+            >
+              <svg class="hero-swiper__pause-icon" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                <rect x="3" y="2.5" width="3.5" height="11" rx="0.8"/>
+                <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8"/>
+              </svg>
+              <svg class="hero-swiper__play-icon" viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                <path d="M4.2 2.6l8.6 5.4-8.6 5.4V2.6z"/>
+              </svg>
+            </button>
+          {%- endif -%}
+        </div>
       {%- endif -%}
     </div>
   </div>
@@ -1117,7 +1199,31 @@
         };
       }
 
-      new Swiper(el, swiperConfig);
+      const swiperInstance = new Swiper(el, swiperConfig);
+
+      const pauseBtn = document.getElementById('HeroPause-' + domSectionId);
+      if (pauseBtn) {
+        if (prefersReducedMotion) {
+          pauseBtn.setAttribute('aria-pressed', 'true');
+          pauseBtn.setAttribute('aria-label', 'Play slideshow');
+        }
+        pauseBtn.addEventListener('click', function () {
+          const isPaused = pauseBtn.getAttribute('aria-pressed') === 'true';
+          if (isPaused) {
+            pauseBtn.setAttribute('aria-pressed', 'false');
+            pauseBtn.setAttribute('aria-label', 'Pause slideshow');
+            if (swiperInstance.autoplay) {
+              swiperInstance.autoplay.start();
+            }
+          } else {
+            pauseBtn.setAttribute('aria-pressed', 'true');
+            pauseBtn.setAttribute('aria-label', 'Play slideshow');
+            if (swiperInstance.autoplay) {
+              swiperInstance.autoplay.stop();
+            }
+          }
+        }, { signal });
+      }
     }
 
     document.addEventListener('shopify:block:select', function (e) {

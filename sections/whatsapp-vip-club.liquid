@@ -314,10 +314,15 @@
     }
 
     #WhatsappVip-{{ section.id }} .vip-form-capsule:focus-within {
-      border-color: var(--kc-rosewood, #BD7385);
+      border-color: var(--kc-rosewood-cta, #A35769);
       background: #FFFFFF;
-      box-shadow: 0 0 0 3px rgba(189, 115, 133, 0.16),
+      box-shadow: 0 0 0 3px rgba(163, 87, 105, 0.18),
                   0 4px 14px rgba(44, 30, 38, 0.04);
+    }
+
+    #WhatsappVip-{{ section.id }} .vip-form-capsule:has(.vip-capsule-input:focus-visible) {
+      outline: 2px solid var(--kc-rosewood-cta, #A35769);
+      outline-offset: 2px;
     }
 
     #WhatsappVip-{{ section.id }} .vip-capsule-icon {
@@ -376,7 +381,6 @@
       cursor: pointer;
       text-decoration: none;
       border: none;
-      outline: none;
       flex-shrink: 0;
       box-sizing: border-box;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -415,6 +419,14 @@
       {% endcase %}
     }
 
+    #WhatsappVip-{{ section.id }} .vip-capsule-btn:focus-visible,
+    #WhatsappVip-{{ section.id }} .vip-split-btn:focus-visible,
+    #WhatsappVip-{{ section.id }} .vip-split-input:focus-visible,
+    #WhatsappVip-{{ section.id }} .whatsapp-direct-pill:focus-visible {
+      outline: 2px solid var(--kc-rosewood-cta, #A35769);
+      outline-offset: 2px;
+    }
+
     #WhatsappVip-{{ section.id }} .vip-capsule-btn-arrow {
       display: inline-flex;
       align-items: center;
@@ -442,7 +454,6 @@
       font-size: 0.875rem;
       background: var(--winput-bg, #FFFFFF);
       color: var(--winput-text, #2C1E26);
-      outline: none;
     }
 
     #WhatsappVip-{{ section.id }} .vip-split-btn {
@@ -750,6 +761,9 @@
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                 </svg>
               </span>
+              <label for="VipEmailInput-{{ section.id }}" class="visually-hidden">
+                {{ input_placeholder | default: 'Email address' | escape }}
+              </label>
               <input
                 type="email"
                 name="contact[email]"
@@ -757,8 +771,13 @@
                 class="vip-capsule-input"
                 value="{{ form.email }}"
                 placeholder="{{ input_placeholder }}"
+                autocomplete="email"
                 autocorrect="off"
                 autocapitalize="off"
+                {% if form.errors %}
+                  aria-invalid="true"
+                  aria-describedby="VipEmailError-{{ section.id }}"
+                {% endif %}
                 required
               >
               <button type="submit" class="vip-capsule-btn">
@@ -772,6 +791,9 @@
             </div>
           {% else %}
             <div class="vip-split-form">
+              <label for="VipEmailInput-{{ section.id }}" class="visually-hidden">
+                {{ input_placeholder | default: 'Email address' | escape }}
+              </label>
               <input
                 type="email"
                 name="contact[email]"
@@ -779,8 +801,13 @@
                 class="vip-split-input"
                 value="{{ form.email }}"
                 placeholder="{{ input_placeholder }}"
+                autocomplete="email"
                 autocorrect="off"
                 autocapitalize="off"
+                {% if form.errors %}
+                  aria-invalid="true"
+                  aria-describedby="VipEmailError-{{ section.id }}"
+                {% endif %}
                 required
               >
               <button type="submit" class="vip-split-btn">
@@ -790,12 +817,12 @@
           {% endif %}
 
           {% if form.posted_successfully? %}
-            <p class="vip-form-success">
+            <p class="vip-form-success" role="status">
               {{ section.settings.success_message | default: 'Thank you for subscribing to Kay Cosmetics.' }}
             </p>
           {% endif %}
           {% if form.errors %}
-            <p class="vip-form-error">
+            <p id="VipEmailError-{{ section.id }}" class="vip-form-error" role="alert">
               {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
             </p>
           {% endif %}

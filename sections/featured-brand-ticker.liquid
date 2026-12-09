@@ -479,10 +479,20 @@
 
   /* Reduced Motion Support (WCAG 2.2) */
   @media (prefers-reduced-motion: reduce) {
-    #BrandLogoTicker-{{ section.id }} .brand-ticker__track {
-      animation: none !important;
+    #BrandLogoTicker-{{ section.id }} .brand-ticker__track-wrapper {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+
+    #BrandLogoTicker-{{ section.id }} .brand-ticker__track {
+      animation: none !important;
+      width: max-content;
+    }
+
+    #BrandLogoTicker-{{ section.id }} .brand-ticker__track-half[aria-hidden='true'] {
+      display: none;
     }
   }
 </style>

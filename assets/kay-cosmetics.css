@@ -47,6 +47,12 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* WCAG 2.2 SC 2.4.11: Prevent focused controls from being obscured beneath the sticky header */
+:focus-visible {
+  scroll-margin-top: calc(var(--header-height, 128px) + 16px);
+  scroll-margin-bottom: 32px;
+}
+
 /* Section Header Lockup */
 .category-grid-header {
   margin-bottom: clamp(20px, 3.5vw, 36px);
@@ -1063,8 +1069,19 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
 
 .header-search-bar__pill:hover,
 .header-search-bar__pill:focus-within {
-  border-color: rgba(189, 115, 133, 0.65) !important;
-  box-shadow: 0 0 0 2px rgba(189, 115, 133, 0.12) !important;
+  border-color: var(--kc-rosewood-cta, #A35769) !important;
+  box-shadow: 0 0 0 2px rgba(163, 87, 105, 0.22) !important;
+}
+
+.header-search-bar__pill:has(.header-search-bar__input:focus-visible) {
+  outline: 2px solid var(--kc-rosewood-cta, #A35769);
+  outline-offset: 2px;
+}
+
+.header-search-bar__clear:focus-visible,
+.header-search-bar__submit:focus-visible {
+  outline: 2px solid var(--kc-rosewood-cta, #A35769) !important;
+  outline-offset: 2px;
 }
 
 /* When dropdown is active, seamlessly connect pill with dropdown card */

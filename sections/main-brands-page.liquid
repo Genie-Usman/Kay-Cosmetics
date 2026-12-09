@@ -47,7 +47,7 @@
 
     {% if show_search %}
       <div class="brands-search-wrapper" style="{% if header_align == 'center' %}margin-inline: auto;{% endif %}">
-        <svg class="brands-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="brands-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
@@ -72,15 +72,16 @@
     {% endif %}
 
     {% if show_alphabet %}
-      <div class="brands-alphabet-nav" id="BrandsAlphabet-{{ section_id }}" aria-label="Alphabet navigation">
-        <button type="button" class="brands-alphabet-btn is-active" data-letter="all">All</button>
-        <button type="button" class="brands-alphabet-btn" data-letter="#">#</button>
+      <div class="brands-alphabet-nav" id="BrandsAlphabet-{{ section_id }}" role="group" aria-label="Filter brands by letter">
+        <button type="button" class="brands-alphabet-btn is-active" data-letter="all" aria-pressed="true">All</button>
+        <button type="button" class="brands-alphabet-btn" data-letter="#" aria-pressed="false">#</button>
         {% assign letters = 'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' | split: ',' %}
         {% for letter in letters %}
-          <button type="button" class="brands-alphabet-btn" data-letter="{{ letter }}">{{ letter }}</button>
+          <button type="button" class="brands-alphabet-btn" data-letter="{{ letter }}" aria-pressed="false">{{ letter }}</button>
         {% endfor %}
       </div>
     {% endif %}
+    <p id="BrandsLiveStatus-{{ section_id }}" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
   </div>
 
   {% liquid
@@ -376,13 +377,19 @@
     color: var(--kc-plum-dark, #2C1E26);
     font-family: var(--font-body--family), sans-serif;
     font-size: 0.875rem;
-    outline: none;
     box-sizing: border-box;
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
   }
   #BrandsPage-{{ section.id }} .brands-search-input:focus {
     border-color: var(--kc-rosewood-cta, #A35769);
     box-shadow: 0 0 0 3px rgba(163, 87, 105, 0.18);
+  }
+  #BrandsPage-{{ section.id }} .brands-search-input:focus-visible,
+  #BrandsPage-{{ section.id }} .brands-search-clear:focus-visible,
+  #BrandsPage-{{ section.id }} .brands-alphabet-btn:focus-visible,
+  #BrandsPage-{{ section.id }} .brand-directory-card:focus-visible {
+    outline: 2px solid var(--kc-rosewood-cta, #A35769);
+    outline-offset: 2px;
   }
   #BrandsPage-{{ section.id }} .brands-search-icon {
     position: absolute;
@@ -634,6 +641,7 @@
     const cards = root.querySelectorAll('.brand-directory-card');
     const emptyMsg = root.querySelector('#BrandsEmptySearch-{{ section_id }}');
     const resetBtn = root.querySelector('#BrandsResetBtn-{{ section_id }}');
+    const liveStatus = root.querySelector('#BrandsLiveStatus-{{ section_id }}');
 
     let currentLetter = 'all';
     let currentQuery = '';
@@ -658,6 +666,12 @@
 
       if (emptyMsg) {
         emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+      }
+      if (liveStatus) {
+        liveStatus.textContent =
+          visibleCount === 0
+            ? 'No brands found matching your filter.'
+            : 'Showing ' + visibleCount + (visibleCount === 1 ? ' brand.' : ' brands.');
       }
     }
 
@@ -685,8 +699,12 @@
 
     alphabetBtns.forEach((btn) => {
       btn.addEventListener('click', function () {
-        alphabetBtns.forEach((b) => b.classList.remove('is-active'));
+        alphabetBtns.forEach((b) => {
+          b.classList.remove('is-active');
+          b.setAttribute('aria-pressed', 'false');
+        });
         this.classList.add('is-active');
+        this.setAttribute('aria-pressed', 'true');
         currentLetter = this.dataset.letter || 'all';
         filterBrands();
       });
@@ -699,7 +717,9 @@
         if (searchInput) searchInput.value = '';
         if (searchClear) searchClear.style.display = 'none';
         alphabetBtns.forEach((b) => {
-          b.classList.toggle('is-active', b.dataset.letter === 'all');
+          const isAll = b.dataset.letter === 'all';
+          b.classList.toggle('is-active', isAll);
+          b.setAttribute('aria-pressed', isAll ? 'true' : 'false');
         });
         filterBrands();
       });
