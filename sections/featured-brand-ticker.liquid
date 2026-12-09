@@ -1,7 +1,7 @@
 {%- comment -%}
   Featured Brand Ticker / Logo Carousel for Kay Cosmetics.
-  Recreates the continuous scrolling brand ticker as seen on Allure Beauty (allurebeauty.pk),
-  elevated with Kay Cosmetics design tokens and fully controllable through Shopify Theme Editor settings.
+  Continuous scrolling brand logo marquee elevated with Kay Cosmetics design tokens
+  and fully controllable through Shopify Theme Editor settings.
 {%- endcomment -%}
 
 {% liquid
@@ -10,7 +10,7 @@
   assign header_align = section.settings.heading_alignment | default: 'center'
   
   assign eyebrow = section.settings.eyebrow
-  assign eyebrow_color = section.settings.eyebrow_color | default: '#BD7385'
+  assign eyebrow_color = section.settings.eyebrow_color | default: '#964B5E'
   assign eyebrow_size = section.settings.eyebrow_size | default: 11
   assign eyebrow_style = section.settings.eyebrow_style | default: 'uppercase'
   
@@ -379,7 +379,7 @@
     }
   }
 
-  /* Pause on hover (Allure style) */
+  /* Pause marquee track on hover */
   #BrandLogoTicker-{{ section.id }}:hover .brand-ticker__track--pause {
     animation-play-state: paused;
   }

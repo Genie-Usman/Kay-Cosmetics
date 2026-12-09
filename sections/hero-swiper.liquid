@@ -841,7 +841,7 @@
 
             assign eyebrow_style = block.settings.eyebrow_style | default: 'serif_italic'
             assign eyebrow_text = block.settings.eyebrow_text
-            assign eyebrow_color = block.settings.eyebrow_color | default: '#BD7385'
+            assign eyebrow_color = block.settings.eyebrow_color | default: '#964B5E'
             assign eyebrow_size = block.settings.eyebrow_size | default: 30
 
             assign heading = block.settings.heading
@@ -881,9 +881,9 @@
               --slide-img-fit: {{ img_fit }};
               --slide-img-pos: {{ img_pos }};
               {% if heading_weight != 'inherit' %}--slide-heading-weight: {{ heading_weight }};{% endif %}
-              --btn1-bg: {{ block.settings.button_1_bg_color | default: '#BD7385' }};
+              --btn1-bg: {{ block.settings.button_1_bg_color | default: '#A35769' }};
               --btn1-text: {{ block.settings.button_1_text_color | default: '#FFFFFF' }};
-              --btn1-border: {{ block.settings.button_1_border_color | default: '#BD7385' }};
+              --btn1-border: {{ block.settings.button_1_border_color | default: '#A35769' }};
               --btn2-bg: {{ block.settings.button_2_bg_color | default: '#2C1E26' }};
               --btn2-text: {{ block.settings.button_2_text_color | default: '#FFFFFF' }};
               --btn2-border: {{ block.settings.button_2_border_color | default: '#2C1E26' }};

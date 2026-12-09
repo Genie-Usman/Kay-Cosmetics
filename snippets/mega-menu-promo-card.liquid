@@ -65,8 +65,12 @@
     assign card_attrs = ''
   endif
 
-  if card_style == 'image_hover' and hover_reveal_style != 'frosted_drawer' and has_custom_badge_color == false
-    assign promo_badge_color = '#F3C6D0'
+  if card_style == 'image_hover' and has_custom_badge_color == false
+    if hover_reveal_style == 'frosted_drawer'
+      assign promo_badge_color = '#7E394B'
+    else
+      assign promo_badge_color = '#F3C6D0'
+    endif
   endif
 
   if promo_img == blank and promo_fallback == blank
@@ -119,15 +123,19 @@
             alt: promo_img_alt
         }}
       {%- elsif promo_fallback != blank -%}
+        {%- assign fallback_img_height = 175 -%}
+        {%- if card_style != 'editorial' -%}
+          {%- assign fallback_img_height = card_height -%}
+        {%- endif -%}
         <img
           src="{{ promo_fallback | asset_url }}"
           alt="{{ promo_alt_fallback | escape }}"
           class="mega-menu__promo-img"
           loading="lazy"
-          fetchpriority: 'low',
-          decoding: 'async',
+          fetchpriority="low"
+          decoding="async"
           width="320"
-          height="{{ card_height }}"
+          height="{{ fallback_img_height }}"
         >
       {%- endif -%}
       {%- if card_style != 'editorial' -%}
@@ -142,7 +150,7 @@
           </span>
         {%- endif -%}
         {%- if promo_title != blank -%}
-          <h4 class="mega-menu__promo-title">{{ promo_title }}</h4>
+          <p class="mega-menu__promo-title">{{ promo_title }}</p>
         {%- endif -%}
         {%- if promo_desc != blank -%}
           <p class="mega-menu__promo-desc">{{ promo_desc }}</p>

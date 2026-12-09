@@ -77,7 +77,8 @@
       "type": "range",
       "id": "overlay_opacity",
       "label": "Hover overlay opacity",
-      "min": 40,
+      "info": "Kept at 65% or higher to maintain readable contrast over photography.",
+      "min": 65,
       "max": 95,
       "step": 5,
       "unit": "%",
@@ -143,7 +144,8 @@
     },
     {
       "type": "header",
-      "content": "Classic Card Colors"
+      "content": "Card Colors",
+      "visible_if": "{{ block.settings.card_style != 'image_only' }}"
     },
     {
       "type": "color",
@@ -156,7 +158,7 @@
       "type": "color",
       "id": "badge_color",
       "label": "Badge text color override",
-      "info": "Leave blank to inherit from Header → Mega Menu General Settings.",
+      "info": "Leave blank to inherit Header settings (Classic) or high-contrast auto colors (Hover Reveal).",
       "visible_if": "{{ block.settings.card_style != 'image_only' }}"
     }
   ],

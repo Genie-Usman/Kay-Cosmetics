@@ -533,6 +533,10 @@
     #header-component .menu-list__link {
       font-family: var(--font-heading--family), Georgia, serif;
     }
+  {% elsif section.settings.menu_font_family == 'body' %}
+    #header-component .menu-list__link {
+      font-family: var(--font-body--family), sans-serif;
+    }
   {% endif %}
   {% if section.settings.menu_text_case != blank %}
     #header-component .menu-list__link {

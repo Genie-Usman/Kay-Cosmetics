@@ -358,7 +358,7 @@
     }
   }
 
-  /* 1. Animation: Second image zoom (Allure Beauty Style)
+  /* 1. Animation: Second image zoom (Editorial Zoom-In)
      Secondary image sits absolute, scaled to 1.20 and opacity 0 with card background.
      On hover, it fades in to opacity 1 and zooms down to scale 1.0 using cubic-bezier(0.33, 0, 0, 1).
      On unhover, it smoothly transitions back to scale 1.20 and opacity 0.
@@ -393,7 +393,7 @@
     animation: none !important;
   }
 
-  /* When hovered: fade in and smoothly zoom into 1.0 (Allure Beauty transition) */
+  /* When hovered: fade in and smoothly zoom into 1.0 */
   .card-gallery__media-wrapper.card-gallery--active.card-gallery--anim-second_image_zoom .card-gallery__secondary-image,
   .card-gallery__media-wrapper.card-gallery--active.card-gallery--anim-second_image_pulse .card-gallery__secondary-image,
   .product-card:hover .card-gallery--anim-second_image_zoom:not(.card-gallery--zoom-out) .card-gallery__secondary-image,
@@ -410,7 +410,7 @@
                 visibility 0s linear 0s !important;
   }
 
-  /* When product HAS a secondary image, primary image remains stationary (matches Allure Beauty) */
+  /* When product HAS a secondary image, primary image remains stationary */
   .card-gallery--has-secondary.card-gallery--anim-second_image_zoom .card-gallery__primary-image img,
   .card-gallery--has-secondary.card-gallery--anim-second_image_pulse .card-gallery__primary-image img {
     transform: none !important;
@@ -424,15 +424,15 @@
     animation: none !important;
   }
 
-  /* 2. Animation: Second image reveal (Smooth, Sudden, Satisfying - No scale up) */
+  /* 2. Animation: Second image reveal (Smooth fade-in, no scale up) */
   .card-gallery--anim-second_image_reveal .card-gallery__secondary-image {
-    position: absolute !important;
-    inset: 0 !important;
-    pointer-events: none !important;
-    z-index: 2 !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    transform: none !important;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+    visibility: hidden;
+    transform: none;
     transition: opacity var(--gallery-anim-duration, 0.35s) cubic-bezier(0.16, 1, 0.3, 1),
                 visibility 0s linear var(--gallery-anim-duration, 0.35s);
   }
