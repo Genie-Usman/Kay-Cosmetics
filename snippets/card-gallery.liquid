@@ -131,18 +131,12 @@
           assign hover_zoom = block_settings.hover_zoom_level
         endif
         assign hover_zoom = hover_zoom | default: '1.20'
-        if hover_zoom == '1.06' or hover_zoom == '1.04' or hover_zoom == '1.10' or hover_zoom == '1.0'
-          assign hover_zoom = '1.20'
-        endif
 
         assign hover_spd = section.settings.hover_speed
         if block_settings.hover_speed != blank and block_settings.hover_speed != 'use_section'
           assign hover_spd = block_settings.hover_speed
         endif
         assign hover_spd = hover_spd | default: '0.38s'
-        if hover_spd == '0.6s' or hover_spd == '0.6'
-          assign hover_spd = '0.38s'
-        endif
       %}
       {%- if hover_anim == 'none' and settings.product_card_carousel and product.media.size > 1 -%}
         {% liquid
@@ -442,32 +436,32 @@
     opacity: 0 !important;
     visibility: hidden !important;
     transform: none !important;
-    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                visibility 0s linear 0.35s !important;
-    will-change: opacity !important;
+    transition: opacity var(--gallery-anim-duration, 0.35s) cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s linear var(--gallery-anim-duration, 0.35s);
+    will-change: opacity;
   }
   .card-gallery--anim-second_image_reveal .card-gallery__secondary-image img,
   .card-gallery--anim-second_image_reveal .card-gallery__primary-image img {
-    transform: none !important;
-    transition: none !important;
-    animation: none !important;
-    backface-visibility: hidden !important;
-    -webkit-backface-visibility: hidden !important;
+    transform: none;
+    transition: none;
+    animation: none;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
-  .card-gallery__media-wrapper.card-gallery--zoom-in.card-gallery--anim-second_image_reveal .card-gallery__secondary-image,
+  .card-gallery__media-wrapper.card-gallery--active.card-gallery--anim-second_image_reveal .card-gallery__secondary-image,
   .product-card:hover .card-gallery--anim-second_image_reveal:not(.card-gallery--zoom-out) .card-gallery__secondary-image,
   .card-gallery:hover .card-gallery--anim-second_image_reveal:not(.card-gallery--zoom-out) .card-gallery__secondary-image,
   .resource-list__item:hover .card-gallery--anim-second_image_reveal:not(.card-gallery--zoom-out) .card-gallery__secondary-image {
-    opacity: 1 !important;
-    visibility: visible !important;
-    transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-                visibility 0s linear 0s !important;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--gallery-anim-duration, 0.28s) cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s linear 0s;
   }
   .card-gallery__media-wrapper.card-gallery--zoom-out.card-gallery--anim-second_image_reveal .card-gallery__secondary-image {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-                visibility 0s linear 0.35s !important;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--gallery-anim-duration, 0.35s) cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0s linear var(--gallery-anim-duration, 0.35s);
   }
 
   /* 3. Animation: Pulse main image (zoom_image) */

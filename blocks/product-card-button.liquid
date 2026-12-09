@@ -18,6 +18,15 @@
 
   assign button_single_text = block_settings.button_text | default: 'Add to Bag'
   assign button_multi_text = block_settings.button_multi_text | default: 'Select Options'
+  assign btn_style = block_settings.button_style | default: 'outline'
+  assign btn_visibility = block_settings.visibility | default: 'mobile_only'
+  assign btn_class = 'product-card-btn product-card-btn--' | append: btn_style
+  assign visibility_class = ''
+  if btn_visibility == 'mobile_only'
+    assign visibility_class = ' product-card-action--mobile-only'
+  elsif btn_visibility == 'desktop_only'
+    assign visibility_class = ' product-card-action--desktop-only'
+  endif
 
   if has_multiple_variants
     assign button_label = button_multi_text
@@ -27,11 +36,18 @@
 %}
 
 <div
-  class="product-card-action product-card-action--{{ block.id }}"
+  class="product-card-action product-card-action--{{ block.id }}{{ visibility_class }}"
+  style="
+    {% if block_settings.bg_color != blank %}--pcb-bg: {{ block_settings.bg_color }};{% endif %}
+    {% if block_settings.text_color != blank %}--pcb-text: {{ block_settings.text_color }};{% endif %}
+    {% if block_settings.border_color != blank %}--pcb-border: {{ block_settings.border_color }};{% endif %}
+    {% if block_settings.hover_bg_color != blank %}--pcb-hover-bg: {{ block_settings.hover_bg_color }};{% endif %}
+    {% if block_settings.hover_text_color != blank %}--pcb-hover-text: {{ block_settings.hover_text_color }};{% endif %}
+  "
   {{ block.shopify_attributes }}
 >
   {% if product == blank %}
-    <button type="button" class="product-card-btn product-card-btn--outline" disabled>
+    <button type="button" class="{{ btn_class }}" disabled>
       {{ button_label }}
     </button>
   {% elsif available == false %}
@@ -41,10 +57,10 @@
   {% elsif has_multiple_variants %}
     <button
       type="button"
-      class="product-card-btn product-card-btn--outline"
+      class="{{ btn_class }}"
       aria-label="{{ button_label }} - {{ product.title | escape }}"
       data-product-id="{{ product.id }}"
-      onclick="const qa = this.closest('product-card')?.querySelector('quick-add-component button'); if (qa) { qa.click(); } else { window.location.href = '{{ product.url }}'; }"
+      onclick="const qa = this.closest('product-card')?.querySelector('quick-add-component button.quick-add__button--choose, quick-add-component button'); if (qa) { qa.click(); } else { window.location.href = '{{ product.url }}'; }"
     >
       {{ button_label }}
     </button>
@@ -64,7 +80,7 @@
           type="submit"
           name="add"
           ref="addToCartButton"
-          class="product-card-btn product-card-btn--outline"
+          class="{{ btn_class }}"
           aria-label="{{ button_label }} - {{ product.title | escape }}"
         >
           <span class="product-card-btn__text">{{ button_label }}</span>
@@ -98,6 +114,17 @@
     },
     {
       "type": "select",
+      "id": "visibility",
+      "label": "Button visibility",
+      "options": [
+        { "value": "mobile_only", "label": "Mobile only (hover Quick Add on desktop)" },
+        { "value": "always", "label": "Always (Desktop & Mobile)" },
+        { "value": "desktop_only", "label": "Desktop only" }
+      ],
+      "default": "mobile_only"
+    },
+    {
+      "type": "select",
       "id": "button_style",
       "label": "Style",
       "options": [
@@ -108,6 +135,10 @@
         {
           "value": "solid",
           "label": "Solid Pill"
+        },
+        {
+          "value": "subtle",
+          "label": "Subtle Tinted Pill"
         }
       ],
       "default": "outline"

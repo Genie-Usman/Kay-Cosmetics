@@ -45,10 +45,10 @@
   
   assign show_perks = section.settings.show_perks
   assign perk_icon_style = section.settings.perks_icon_style | default: 'rosewood_badge'
-  assign perk_1 = section.settings.perk_1_text | default: '100% Authentic Brands'
-  assign perk_2 = section.settings.perk_2_text | default: 'Direct Wholesale Pricing'
-  assign perk_3 = section.settings.perk_3_text | default: 'Nationwide Delivery'
-  assign privacy_note = section.settings.privacy_note | default: 'No spam. Unsubscribe at any time.'
+  assign perk_1 = section.settings.perk_1_text
+  assign perk_2 = section.settings.perk_2_text
+  assign perk_3 = section.settings.perk_3_text
+  assign privacy_note = section.settings.privacy_note
   assign show_privacy_icon = section.settings.show_privacy_icon
   if show_privacy_icon == nil
     assign show_privacy_icon = true
@@ -452,10 +452,35 @@
       border-radius: var(--wbtn-radius, 8px);
       font-size: 0.875rem;
       font-weight: 500;
-      background: var(--yozo-rosewood, #BD7385);
-      color: #FFFFFF;
-      border: 1px solid var(--yozo-rosewood, #BD7385);
       cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      {% case btn_style %}
+        {% when 'solid_plum' %}
+          background: var(--yozo-plum-dark, #2C1E26);
+          color: #FFFFFF;
+          border: 1px solid var(--yozo-plum-dark, #2C1E26);
+        {% when 'custom' %}
+          background: {{ btn_bg | default: '#BD7385' }};
+          color: {{ btn_text | default: '#FFFFFF' }};
+          border: 1px solid {{ btn_bg | default: '#BD7385' }};
+        {% else %}
+          background: var(--yozo-rosewood, #BD7385);
+          color: #FFFFFF;
+          border: 1px solid var(--yozo-rosewood, #BD7385);
+      {% endcase %}
+    }
+
+    #WhatsappVip-{{ section.id }} .vip-split-btn:hover {
+      {% case btn_style %}
+        {% when 'solid_plum' %}
+          background: #422D3A;
+          border-color: #422D3A;
+        {% when 'custom' %}
+          opacity: 0.92;
+        {% else %}
+          background: var(--yozo-rosewood-hover, #A75D6F);
+          border-color: var(--yozo-rosewood-hover, #A75D6F);
+      {% endcase %}
     }
 
     @media (max-width: 520px) {

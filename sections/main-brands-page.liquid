@@ -55,7 +55,7 @@
           type="search"
           id="BrandSearch-{{ section_id }}"
           class="brands-search-input"
-          placeholder="Search brands (e.g. Miss Rose, Dr.Oz)..."
+          placeholder="{{ section.settings.search_placeholder | default: 'Search brands (e.g. Miss Rose, Dr.Oz)...' | escape }}"
           aria-label="Search brands"
           autocomplete="off"
         >
@@ -164,7 +164,7 @@
               </span>
             {% endif %}
             <span class="brand-directory-card__link-text">
-              Shop Brand &rarr;
+              {{ section.settings.card_cta_label | default: 'Shop Brand' | escape }} &rarr;
             </span>
           </div>
         </a>
@@ -258,7 +258,7 @@
             </span>
           {% endif %}
           <span class="brand-directory-card__link-text">
-            Shop Brand &rarr;
+            {{ section.settings.card_cta_label | default: 'Shop Brand' | escape }} &rarr;
           </span>
         </div>
       </a>
@@ -266,10 +266,10 @@
   </div>
 
   <div id="BrandsEmptySearch-{{ section_id }}" class="brands-empty-search" style="display: none;">
-    <p class="brands-empty-search__title">No brands found</p>
-    <p class="brands-empty-search__desc">Try checking for spelling errors or clear your search to browse all brands.</p>
+    <p class="brands-empty-search__title">{{ section.settings.empty_search_title | default: 'No brands found' | escape }}</p>
+    <p class="brands-empty-search__desc">{{ section.settings.empty_search_desc | default: 'Try checking for spelling errors or clear your search to browse all brands.' | escape }}</p>
     <button type="button" id="BrandsResetBtn-{{ section_id }}" class="brands-reset-btn">
-      View All Brands
+      {{ section.settings.reset_button_label | default: 'View All Brands' | escape }}
     </button>
   </div>
 
@@ -728,6 +728,36 @@
       "id": "show_search",
       "label": "Show brand search bar",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "search_placeholder",
+      "label": "Search input placeholder",
+      "default": "Search brands (e.g. Miss Rose, Dr.Oz)..."
+    },
+    {
+      "type": "text",
+      "id": "card_cta_label",
+      "label": "Brand card link text",
+      "default": "Shop Brand"
+    },
+    {
+      "type": "text",
+      "id": "empty_search_title",
+      "label": "Empty search heading",
+      "default": "No brands found"
+    },
+    {
+      "type": "text",
+      "id": "empty_search_desc",
+      "label": "Empty search description",
+      "default": "Try checking for spelling errors or clear your search to browse all brands."
+    },
+    {
+      "type": "text",
+      "id": "reset_button_label",
+      "label": "Reset filter button label",
+      "default": "View All Brands"
     },
     {
       "type": "checkbox",
