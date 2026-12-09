@@ -76,12 +76,50 @@
 
 <script>
   (function () {
+    const rawSectionId = {{ section.id | json }};
+    const domSectionId = {{ section_id | json }};
+    const registry = (window.__kaySwiperControllers = window.__kaySwiperControllers || {});
+
+    if (registry[rawSectionId]) {
+      registry[rawSectionId].cleanup();
+    }
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    let retryTimer = null;
+    let retries = 0;
+    const MAX_RETRIES = 60;
+
+    function destroyInstance() {
+      const container = document.getElementById('AnnouncementSwiper-' + domSectionId);
+      if (container && container.swiper) {
+        container.swiper.destroy(true, true);
+      }
+    }
+
+    function cleanup() {
+      if (retryTimer) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+      controller.abort();
+      destroyInstance();
+      if (registry[rawSectionId] && registry[rawSectionId].cleanup === cleanup) {
+        delete registry[rawSectionId];
+      }
+    }
+
+    registry[rawSectionId] = { cleanup };
+
     function initAnnouncementSwiper() {
-      const container = document.getElementById('AnnouncementSwiper-{{ section_id }}');
+      const container = document.getElementById('AnnouncementSwiper-' + domSectionId);
       if (!container) return;
 
       if (typeof Swiper === 'undefined') {
-        setTimeout(initAnnouncementSwiper, 50);
+        if (retries < MAX_RETRIES && !signal.aborted) {
+          retries += 1;
+          retryTimer = setTimeout(initAnnouncementSwiper, 50);
+        }
         return;
       }
 
@@ -92,26 +130,24 @@
       const isSlider = container.dataset.isSlider === 'true';
       if (!isSlider) return;
 
-      const effect = '{{ transition_effect | default: "slide" }}';
-      const speed = parseInt('{{ transition_speed | default: 700 }}', 10);
+      const effect = {{ transition_effect | default: 'slide' | json }};
+      const speed = parseInt({{ transition_speed | default: 700 | json }}, 10);
       const enableAutoplay = {{ enable_autoplay }};
-      const autoplayDelay = parseInt('{{ autoplay_delay | default: 6000 }}', 10);
+      const autoplayDelay = parseInt({{ autoplay_delay | default: 6000 | json }}, 10);
       const pauseOnHover = {{ pause_on_hover }};
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const swiperConfig = {
         slidesPerView: 1,
         spaceBetween: 0,
         loop: true,
-        speed: speed,
+        speed: prefersReducedMotion ? 0 : speed,
         effect: effect,
         grabCursor: true,
         watchSlidesProgress: true,
         navigation: {
-          prevEl: '#AnnouncementPrev-{{ section_id }}',
-          nextEl: '#AnnouncementNext-{{ section_id }}',
-        },
-        keyboard: {
-          enabled: true,
+          prevEl: '#AnnouncementPrev-' + domSectionId,
+          nextEl: '#AnnouncementNext-' + domSectionId,
         },
       };
 
@@ -121,7 +157,7 @@
         };
       }
 
-      if (enableAutoplay) {
+      if (enableAutoplay && !prefersReducedMotion) {
         swiperConfig.autoplay = {
           delay: autoplayDelay,
           disableOnInteraction: false,
@@ -129,34 +165,53 @@
         };
       }
 
-      const swiperInstance = new Swiper(container, swiperConfig);
-
-      // Theme editor live block select support
-      document.addEventListener('shopify:block:select', function (e) {
-        if (e.target && e.target.closest('#AnnouncementSwiper-{{ section_id }}')) {
-          const slideIndex = e.target.dataset.slideIndex;
-          if (slideIndex !== undefined && swiperInstance && swiperInstance.params) {
-            if (swiperInstance.params.loop) {
-              swiperInstance.slideToLoop(parseInt(slideIndex, 10));
-            } else {
-              swiperInstance.slideTo(parseInt(slideIndex, 10));
-            }
-          }
-        }
-      });
+      new Swiper(container, swiperConfig);
     }
 
+    document.addEventListener('shopify:block:select', function (e) {
+      if (e.target && e.target.closest('#AnnouncementSwiper-' + domSectionId)) {
+        const container = document.getElementById('AnnouncementSwiper-' + domSectionId);
+        const swiperInstance = container && container.swiper;
+        const slideIndex = e.target.dataset.slideIndex;
+        if (slideIndex !== undefined && swiperInstance && swiperInstance.params) {
+          if (swiperInstance.autoplay) swiperInstance.autoplay.stop();
+          if (swiperInstance.params.loop) {
+            swiperInstance.slideToLoop(parseInt(slideIndex, 10));
+          } else {
+            swiperInstance.slideTo(parseInt(slideIndex, 10));
+          }
+        }
+      }
+    }, { signal });
+
+    document.addEventListener('shopify:block:deselect', function (e) {
+      if (e.target && e.target.closest('#AnnouncementSwiper-' + domSectionId)) {
+        const container = document.getElementById('AnnouncementSwiper-' + domSectionId);
+        const swiperInstance = container && container.swiper;
+        if (swiperInstance && swiperInstance.autoplay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          swiperInstance.autoplay.start();
+        }
+      }
+    }, { signal });
+
+    document.addEventListener('shopify:section:load', function (e) {
+      if (e.detail && e.detail.sectionId === rawSectionId) {
+        retries = 0;
+        initAnnouncementSwiper();
+      }
+    }, { signal });
+
+    document.addEventListener('shopify:section:unload', function (e) {
+      if (e.detail && e.detail.sectionId === rawSectionId) {
+        cleanup();
+      }
+    }, { signal });
+
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initAnnouncementSwiper);
+      document.addEventListener('DOMContentLoaded', initAnnouncementSwiper, { once: true, signal });
     } else {
       initAnnouncementSwiper();
     }
-
-    document.addEventListener('shopify:section:load', function (e) {
-      if (e.target && e.target.querySelector('#AnnouncementSwiper-{{ section_id }}')) {
-        initAnnouncementSwiper();
-      }
-    });
   })();
 </script>
 

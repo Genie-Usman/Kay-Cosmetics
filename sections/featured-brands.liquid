@@ -673,12 +673,50 @@
 
 <script>
   (function () {
+    const rawSectionId = {{ section.id | json }};
+    const domSectionId = {{ section_id | json }};
+    const registry = (window.__kaySwiperControllers = window.__kaySwiperControllers || {});
+
+    if (registry[rawSectionId]) {
+      registry[rawSectionId].cleanup();
+    }
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    let retryTimer = null;
+    let retries = 0;
+    const MAX_RETRIES = 60;
+
+    function destroyInstance() {
+      const container = document.getElementById('BrandSwiper-' + domSectionId);
+      if (container && container.swiper) {
+        container.swiper.destroy(true, true);
+      }
+    }
+
+    function cleanup() {
+      if (retryTimer) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+      controller.abort();
+      destroyInstance();
+      if (registry[rawSectionId] && registry[rawSectionId].cleanup === cleanup) {
+        delete registry[rawSectionId];
+      }
+    }
+
+    registry[rawSectionId] = { cleanup };
+
     function initBrandSwiper() {
-      const container = document.getElementById('BrandSwiper-{{ section_id }}');
+      const container = document.getElementById('BrandSwiper-' + domSectionId);
       if (!container) return;
 
       if (typeof Swiper === 'undefined') {
-        setTimeout(initBrandSwiper, 60);
+        if (retries < MAX_RETRIES && !signal.aborted) {
+          retries += 1;
+          retryTimer = setTimeout(initBrandSwiper, 60);
+        }
         return;
       }
 
@@ -686,21 +724,15 @@
         container.swiper.destroy(true, true);
       }
 
-      new Swiper(container, {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const config = {
         slidesPerView: {{ slides_mobile }},
         spaceBetween: 14,
         grabCursor: true,
         watchSlidesProgress: true,
-        {% if autoplay_enabled %}
-        autoplay: {
-          delay: {{ autoplay_speed | times: 1000 }},
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        },
-        {% endif %}
         navigation: {
-          prevEl: '#BrandSwiper-{{ section_id }} .brand-swiper__nav--prev',
-          nextEl: '#BrandSwiper-{{ section_id }} .brand-swiper__nav--next',
+          prevEl: '#BrandSwiper-' + domSectionId + ' .brand-swiper__nav--prev',
+          nextEl: '#BrandSwiper-' + domSectionId + ' .brand-swiper__nav--next',
         },
         breakpoints: {
           640: {
@@ -710,22 +742,41 @@
           1024: {
             slidesPerView: {{ slides_desktop }},
             spaceBetween: {{ slide_gap }},
-          }
-        }
-      });
-    }
+          },
+        },
+      };
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initBrandSwiper);
-    } else {
-      initBrandSwiper();
+      {% if autoplay_enabled %}
+        if (!prefersReducedMotion) {
+          config.autoplay = {
+            delay: {{ autoplay_speed | times: 1000 }},
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          };
+        }
+      {% endif %}
+
+      new Swiper(container, config);
     }
 
     document.addEventListener('shopify:section:load', function (e) {
-      if (e.target.contains(document.getElementById('FeaturedBrands-{{ section.id }}'))) {
+      if (e.detail && e.detail.sectionId === rawSectionId) {
+        retries = 0;
         initBrandSwiper();
       }
-    });
+    }, { signal });
+
+    document.addEventListener('shopify:section:unload', function (e) {
+      if (e.detail && e.detail.sectionId === rawSectionId) {
+        cleanup();
+      }
+    }, { signal });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initBrandSwiper, { once: true, signal });
+    } else {
+      initBrandSwiper();
+    }
   })();
 </script>
 

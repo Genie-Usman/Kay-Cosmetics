@@ -519,12 +519,50 @@
 
 <script>
   (function () {
+    const rawSectionId = {{ section.id | json }};
+    const domSectionId = {{ section_id | json }};
+    const registry = (window.__kaySwiperControllers = window.__kaySwiperControllers || {});
+
+    if (registry[rawSectionId]) {
+      registry[rawSectionId].cleanup();
+    }
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    let retryTimer = null;
+    let retries = 0;
+    const MAX_RETRIES = 60;
+
+    function destroyInstance() {
+      const container = document.getElementById('CatSwiper-' + domSectionId);
+      if (container && container.swiper) {
+        container.swiper.destroy(true, true);
+      }
+    }
+
+    function cleanup() {
+      if (retryTimer) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+      controller.abort();
+      destroyInstance();
+      if (registry[rawSectionId] && registry[rawSectionId].cleanup === cleanup) {
+        delete registry[rawSectionId];
+      }
+    }
+
+    registry[rawSectionId] = { cleanup };
+
     function initCatSwiper() {
-      const container = document.getElementById('CatSwiper-{{ section_id }}');
+      const container = document.getElementById('CatSwiper-' + domSectionId);
       if (!container) return;
 
       if (typeof Swiper === 'undefined') {
-        setTimeout(initCatSwiper, 60);
+        if (retries < MAX_RETRIES && !signal.aborted) {
+          retries += 1;
+          retryTimer = setTimeout(initCatSwiper, 60);
+        }
         return;
       }
 
@@ -532,12 +570,13 @@
         container.swiper.destroy(true, true);
       }
 
-      const desktopSlides = parseFloat('{{ items_desktop | default: 6.5 }}');
-      const tabletSlides = parseFloat('{{ items_tablet | default: 4.5 }}');
-      const mobileSlides = parseFloat('{{ items_mobile | default: 2.3 }}');
-      const itemGap = parseInt('{{ item_gap | default: 20 }}', 10);
+      const desktopSlides = parseFloat({{ items_desktop | default: 6.5 | json }});
+      const tabletSlides = parseFloat({{ items_tablet | default: 4.5 | json }});
+      const mobileSlides = parseFloat({{ items_mobile | default: 2.3 | json }});
+      const itemGap = parseInt({{ item_gap | default: 20 | json }}, 10);
       const gapTablet = Math.max(10, Math.round(itemGap * 0.8));
       const gapMobile = Math.max(8, Math.round(itemGap * 0.65));
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const config = {
         slidesPerView: mobileSlides,
@@ -545,8 +584,8 @@
         grabCursor: true,
         watchSlidesProgress: true,
         navigation: {
-          prevEl: '#CatSwiperWrap-{{ section_id }} .category-swiper__nav--prev',
-          nextEl: '#CatSwiperWrap-{{ section_id }} .category-swiper__nav--next',
+          prevEl: '#CatSwiperWrap-' + domSectionId + ' .category-swiper__nav--prev',
+          nextEl: '#CatSwiperWrap-' + domSectionId + ' .category-swiper__nav--next',
         },
         breakpoints: {
           640: {
@@ -560,32 +599,41 @@
           1024: {
             slidesPerView: desktopSlides,
             spaceBetween: itemGap,
-          }
-        }
+          },
+        },
       };
 
       {% if enable_autoplay %}
-        config.autoplay = {
-          delay: {{ autoplay_speed | default: 5 | times: 1000 }},
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        };
+        if (!prefersReducedMotion) {
+          config.autoplay = {
+            delay: {{ autoplay_speed | default: 5 | times: 1000 }},
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          };
+        }
       {% endif %}
 
       new Swiper(container, config);
     }
 
+    document.addEventListener('shopify:section:load', function (e) {
+      if (e.detail && e.detail.sectionId === rawSectionId) {
+        retries = 0;
+        initCatSwiper();
+      }
+    }, { signal });
+
+    document.addEventListener('shopify:section:unload', function (e) {
+      if (e.detail && e.detail.sectionId === rawSectionId) {
+        cleanup();
+      }
+    }, { signal });
+
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initCatSwiper);
+      document.addEventListener('DOMContentLoaded', initCatSwiper, { once: true, signal });
     } else {
       initCatSwiper();
     }
-
-    document.addEventListener('shopify:section:load', function (e) {
-      if (e.target.contains(document.getElementById('CategoryGrid-{{ section.id }}'))) {
-        initCatSwiper();
-      }
-    });
   })();
 </script>
 

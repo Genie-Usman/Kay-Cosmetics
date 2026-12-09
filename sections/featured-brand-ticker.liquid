@@ -119,86 +119,93 @@
     </div>
   {% endif %}
 
-  {%- comment -%} Capture individual brand blocks {%- endcomment -%}
-  {%- capture brand_items -%}
-    {% for block in section.blocks %}
-      {% liquid
-        assign brand_name = block.settings.brand_name | default: 'Brand'
-        assign brand_link = block.settings.link
-        assign logo_img = block.settings.image
-        assign asset_img = block.settings.asset_image
-        assign cdn_img = block.settings.cdn_image
-        assign custom_h = block.settings.custom_height | default: 0
-        assign custom_w = block.settings.custom_width | default: 0
-        assign open_tab = block.settings.open_in_new_tab
-        assign item_style = nil
-        if custom_h > 0 or custom_w > 0
-          assign item_style = ''
-          if custom_h > 0
-            assign item_style = item_style | append: '--item-custom-h: ' | append: custom_h | append: 'px; '
+  {%- comment -%} Capture primary (with Theme Editor attributes) and clone (without) brand blocks {%- endcomment -%}
+  {%- for pass in (1..2) -%}
+    {%- capture current_brand_items -%}
+      {% for block in section.blocks %}
+        {% liquid
+          assign brand_name = block.settings.brand_name | default: 'Brand'
+          assign brand_link = block.settings.link
+          assign logo_img = block.settings.image
+          assign asset_img = block.settings.asset_image
+          assign cdn_img = block.settings.cdn_image
+          assign custom_h = block.settings.custom_height | default: 0
+          assign custom_w = block.settings.custom_width | default: 0
+          assign open_tab = block.settings.open_in_new_tab
+          assign item_style = nil
+          if custom_h > 0 or custom_w > 0
+            assign item_style = ''
+            if custom_h > 0
+              assign item_style = item_style | append: '--item-custom-h: ' | append: custom_h | append: 'px; '
+            endif
+            if custom_w > 0
+              assign item_style = item_style | append: '--item-custom-w: ' | append: custom_w | append: 'px; '
+            endif
           endif
-          if custom_w > 0
-            assign item_style = item_style | append: '--item-custom-w: ' | append: custom_w | append: 'px; '
-          endif
-        endif
-      %}
+        %}
 
-      <div class="brand-ticker__item" {{ block.shopify_attributes }}>
-        {% if brand_link != blank %}
-          <a
-            href="{{ brand_link }}"
-            class="brand-ticker__link brand-ticker__link--hover-{{ hover_effect }} brand-ticker__link--filter-{{ logo_filter }}"
-            aria-label="{{ brand_name }}"
-            {% if open_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
-          >
-        {% else %}
-          <div
-            class="brand-ticker__link brand-ticker__link--static brand-ticker__link--hover-{{ hover_effect }} brand-ticker__link--filter-{{ logo_filter }}"
-            aria-label="{{ brand_name }}"
-          >
-        {% endif %}
-
-          {% if logo_img != blank %}
-            {{
-              logo_img
-              | image_url: width: 400
-              | image_tag:
-                class: 'brand-ticker__img',
-                alt: brand_name,
-                loading: 'eager',
-                widths: '160, 240, 320, 400',
-                style: item_style
-            }}
-          {% elsif asset_img != blank %}
-            <img
-              src="{{ asset_img | asset_url }}"
-              alt="{{ brand_name }}"
-              class="brand-ticker__img"
-              loading="eager"
-              {% if cdn_img != blank %}data-fallback="{{ cdn_img }}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('onerror');}"{% endif %}
-              {% if item_style != blank %}style="{{ item_style }}"{% endif %}
-            >
-          {% elsif cdn_img != blank %}
-            <img
-              src="{{ cdn_img }}"
-              alt="{{ brand_name }}"
-              class="brand-ticker__img"
-              loading="eager"
-              {% if cdn_img != blank %}data-fallback="{{ cdn_img }}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('onerror');}"{% endif %}
-              {% if item_style != blank %}style="{{ item_style }}"{% endif %}
+        <div class="brand-ticker__item"{% if pass == 1 %} {{ block.shopify_attributes }}{% endif %}>
+          {% if brand_link != blank %}
+            <a
+              href="{{ brand_link }}"
+              class="brand-ticker__link brand-ticker__link--hover-{{ hover_effect }} brand-ticker__link--filter-{{ logo_filter }}"
+              aria-label="{{ brand_name }}"
+              {% if open_tab %}target="_blank" rel="noopener noreferrer"{% endif %}
             >
           {% else %}
-            <span class="brand-ticker__fallback-name">{{ brand_name }}</span>
+            <div
+              class="brand-ticker__link brand-ticker__link--static brand-ticker__link--hover-{{ hover_effect }} brand-ticker__link--filter-{{ logo_filter }}"
+              aria-label="{{ brand_name }}"
+            >
           {% endif %}
 
-        {% if brand_link != blank %}
-          </a>
-        {% else %}
-          </div>
-        {% endif %}
-      </div>
-    {% endfor %}
-  {%- endcapture -%}
+            {% if logo_img != blank %}
+              {{
+                logo_img
+                | image_url: width: 400
+                | image_tag:
+                  class: 'brand-ticker__img',
+                  alt: brand_name,
+                  loading: 'eager',
+                  widths: '160, 240, 320, 400',
+                  style: item_style
+              }}
+            {% elsif asset_img != blank %}
+              <img
+                src="{{ asset_img | asset_url }}"
+                alt="{{ brand_name }}"
+                class="brand-ticker__img"
+                loading="eager"
+                {% if cdn_img != blank %}data-fallback="{{ cdn_img }}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('onerror');}"{% endif %}
+                {% if item_style != blank %}style="{{ item_style }}"{% endif %}
+              >
+            {% elsif cdn_img != blank %}
+              <img
+                src="{{ cdn_img }}"
+                alt="{{ brand_name }}"
+                class="brand-ticker__img"
+                loading="eager"
+                {% if cdn_img != blank %}data-fallback="{{ cdn_img }}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('onerror');}"{% endif %}
+                {% if item_style != blank %}style="{{ item_style }}"{% endif %}
+              >
+            {% else %}
+              <span class="brand-ticker__fallback-name">{{ brand_name }}</span>
+            {% endif %}
+
+          {% if brand_link != blank %}
+            </a>
+          {% else %}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {%- endcapture -%}
+    {%- if pass == 1 -%}
+      {%- assign brand_items_primary = current_brand_items -%}
+    {%- else -%}
+      {%- assign brand_items_clone = current_brand_items -%}
+    {%- endif -%}
+  {%- endfor -%}
 
   {%- liquid
     assign repeat_times = 1
@@ -216,17 +223,21 @@
       <div
         class="brand-ticker__track brand-ticker__track--dir-{{ scroll_direction }} {% if pause_on_hover %}brand-ticker__track--pause{% endif %}"
       >
-        {%- comment -%} Primary Track Set {%- endcomment -%}
+        {%- comment -%} Primary Track Set (editor-selectable blocks only appear once) {%- endcomment -%}
         <div class="brand-ticker__track-half">
-          {% for i in (1..repeat_times) %}
-            {{ brand_items }}
-          {% endfor %}
+          {{ brand_items_primary }}
+          {% if repeat_times > 1 %}
+            {% assign extra_repeats = repeat_times | minus: 1 %}
+            {% for i in (1..extra_repeats) %}
+              {{ brand_items_clone }}
+            {% endfor %}
+          {% endif %}
         </div>
 
         {%- comment -%} Duplicate Track Set for Seamless Infinite Motion {%- endcomment -%}
-        <div class="brand-ticker__track-half" aria-hidden="true">
+        <div class="brand-ticker__track-half" aria-hidden="true" inert>
           {% for i in (1..repeat_times) %}
-            {{ brand_items }}
+            {{ brand_items_clone }}
           {% endfor %}
         </div>
       </div>

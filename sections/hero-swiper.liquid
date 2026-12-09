@@ -993,10 +993,50 @@
 
 <script>
   (function () {
+    const rawSectionId = {{ section.id | json }};
+    const domSectionId = {{ section_id | json }};
+    const registry = (window.__kaySwiperControllers = window.__kaySwiperControllers || {});
+
+    if (registry[rawSectionId]) {
+      registry[rawSectionId].cleanup();
+    }
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    let retryTimer = null;
+    let retries = 0;
+    const MAX_RETRIES = 60;
+
+    function destroyInstance() {
+      const el = document.getElementById('Swiper-' + domSectionId);
+      if (el && el.swiper) {
+        el.swiper.destroy(true, true);
+      }
+    }
+
+    function cleanup() {
+      if (retryTimer) {
+        clearTimeout(retryTimer);
+        retryTimer = null;
+      }
+      controller.abort();
+      destroyInstance();
+      if (registry[rawSectionId] && registry[rawSectionId].cleanup === cleanup) {
+        delete registry[rawSectionId];
+      }
+    }
+
+    registry[rawSectionId] = { cleanup };
+
     function setupSwiper() {
-      const el = document.getElementById('Swiper-{{ section_id }}');
-      if (!el || typeof Swiper === 'undefined') {
-        setTimeout(setupSwiper, 50);
+      const el = document.getElementById('Swiper-' + domSectionId);
+      if (!el) return;
+
+      if (typeof Swiper === 'undefined') {
+        if (retries < MAX_RETRIES && !signal.aborted) {
+          retries += 1;
+          retryTimer = setTimeout(setupSwiper, 50);
+        }
         return;
       }
 
@@ -1010,21 +1050,22 @@
       const autoplayDelay = parseInt(el.dataset.autoplayDelay, 10) || 5000;
       const pauseOnHover = el.dataset.pauseOnHover === 'true';
       const loop = el.dataset.loop === 'true';
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const swiperConfig = {
         effect: effect,
-        speed: speed,
+        speed: prefersReducedMotion ? 0 : speed,
         loop: loop,
         loopPreventsSliding: false,
         preventInteractionOnTransition: false,
         grabCursor: true,
         watchSlidesProgress: true,
         navigation: {
-          nextEl: '#HeroSwiper-{{ section_id }} .hero-swiper__nav--next',
-          prevEl: '#HeroSwiper-{{ section_id }} .hero-swiper__nav--prev',
+          nextEl: '#HeroSwiper-' + domSectionId + ' .hero-swiper__nav--next',
+          prevEl: '#HeroSwiper-' + domSectionId + ' .hero-swiper__nav--prev',
         },
         pagination: {
-          el: '#HeroSwiper-{{ section_id }} .hero-swiper__pagination',
+          el: '#HeroSwiper-' + domSectionId + ' .hero-swiper__pagination',
           clickable: true,
         },
         keyboard: {
@@ -1041,7 +1082,7 @@
         swiperConfig.fadeEffect = { crossFade: true };
       }
 
-      if (autoplayEnabled) {
+      if (autoplayEnabled && !prefersReducedMotion) {
         swiperConfig.autoplay = {
           delay: autoplayDelay,
           disableOnInteraction: false,
@@ -1049,31 +1090,50 @@
         };
       }
 
-      const swiperInstance = new Swiper(el, swiperConfig);
-
-      // Theme Editor Support
-      document.addEventListener('shopify:block:select', function (e) {
-        if (e.target && e.target.closest('#HeroSwiper-{{ section_id }}')) {
-          const slideIndex = e.target.dataset.slideIndex;
-          if (slideIndex !== undefined) {
-            if (swiperInstance.params.loop) {
-              swiperInstance.slideToLoop(parseInt(slideIndex, 10));
-            } else {
-              swiperInstance.slideTo(parseInt(slideIndex, 10));
-            }
-          }
-        }
-      });
-
-      document.addEventListener('shopify:section:load', function (e) {
-        if (e.detail && e.detail.sectionId === '{{ section_id }}') {
-          setupSwiper();
-        }
-      });
+      new Swiper(el, swiperConfig);
     }
 
+    document.addEventListener('shopify:block:select', function (e) {
+      if (e.target && e.target.closest('#HeroSwiper-' + domSectionId)) {
+        const el = document.getElementById('Swiper-' + domSectionId);
+        const swiperInstance = el && el.swiper;
+        const slideIndex = e.target.dataset.slideIndex;
+        if (swiperInstance && slideIndex !== undefined) {
+          if (swiperInstance.autoplay) swiperInstance.autoplay.stop();
+          if (swiperInstance.params.loop) {
+            swiperInstance.slideToLoop(parseInt(slideIndex, 10));
+          } else {
+            swiperInstance.slideTo(parseInt(slideIndex, 10));
+          }
+        }
+      }
+    }, { signal });
+
+    document.addEventListener('shopify:block:deselect', function (e) {
+      if (e.target && e.target.closest('#HeroSwiper-' + domSectionId)) {
+        const el = document.getElementById('Swiper-' + domSectionId);
+        const swiperInstance = el && el.swiper;
+        if (swiperInstance && swiperInstance.autoplay && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          swiperInstance.autoplay.start();
+        }
+      }
+    }, { signal });
+
+    document.addEventListener('shopify:section:load', function (e) {
+      if (e.detail && e.detail.sectionId === rawSectionId) {
+        retries = 0;
+        setupSwiper();
+      }
+    }, { signal });
+
+    document.addEventListener('shopify:section:unload', function (e) {
+      if (e.detail && e.detail.sectionId === rawSectionId) {
+        cleanup();
+      }
+    }, { signal });
+
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', setupSwiper);
+      document.addEventListener('DOMContentLoaded', setupSwiper, { once: true, signal });
     } else {
       setupSwiper();
     }
