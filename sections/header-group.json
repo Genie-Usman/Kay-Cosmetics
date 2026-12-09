@@ -184,6 +184,7 @@
         "enable_editorial_promos": true,
         "flat_links_per_column": 5,
         "mega_menu_bg": "#FFFFFF",
+        "show_mega_menu_heading": true,
         "mega_menu_heading_font": "serif",
         "mega_menu_transition_speed": 460,
         "promo_card_bg": "#FFFFFF",

@@ -1526,6 +1526,13 @@
       "default": "#FFFFFF"
     },
     {
+      "type": "checkbox",
+      "id": "show_mega_menu_heading",
+      "label": "Show dropdown category heading",
+      "info": "Displays the top-level category title (e.g. MAKEUP, SKIN CARE) at the top of each mega menu dropdown.",
+      "default": true
+    },
+    {
       "type": "select",
       "id": "mega_menu_heading_font",
       "label": "Category title font",
@@ -1533,7 +1540,8 @@
         { "value": "serif", "label": "Besley Serif (Luxury Editorial)" },
         { "value": "sans", "label": "Figtree Sans (Clean & Modern)" }
       ],
-      "default": "serif"
+      "default": "serif",
+      "visible_if": "{{ section.settings.show_mega_menu_heading }}"
     },
     {
       "type": "range",

@@ -111,13 +111,21 @@
               >
                 {% assign list_id = 'MegaMenuList-' | append: forloop.index %}
                 <div class="mega-menu section section--full-width-margin section--full-width">
-                  <div class="mega-menu__header">
-                    <h3 class="mega-menu__category-title">
-                      <a href="{{ link.url }}" class="mega-menu__category-title-link">
-                        {{- link.title -}}
-                      </a>
-                    </h3>
-                  </div>
+                  {%- liquid
+                    assign show_mega_menu_heading = section.settings.show_mega_menu_heading
+                    if show_mega_menu_heading == nil
+                      assign show_mega_menu_heading = true
+                    endif
+                  -%}
+                  {%- if show_mega_menu_heading -%}
+                    <div class="mega-menu__header">
+                      <h3 class="mega-menu__category-title">
+                        <a href="{{ link.url }}" class="mega-menu__category-title-link">
+                          {{- link.title -}}
+                        </a>
+                      </h3>
+                    </div>
+                  {%- endif -%}
                   <div class="mega-menu__content-wrapper">
                     <div
                       class="mega-menu__grid"
