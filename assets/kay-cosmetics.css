@@ -1010,11 +1010,11 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   }
 }
 
-/* Column Header (e.g. EYES, FACE, LIPS) - Theme Editor Respectful Typography */
-.mega-menu__link--parent {
+/* Column Header (e.g. EYES, FACE, LIPS) - Theme Editor Controlled Typography */
+#header-component .mega-menu__column .mega-menu__link--parent {
   font-family: var(--menu-parent-font-family, var(--font-body--family, sans-serif));
-  font-size: var(--menu-parent-font-size, 13px);
-  font-weight: 700;
+  font-size: var(--kay-mega-menu-col-heading-size, 15px);
+  font-weight: var(--kay-mega-menu-col-heading-weight, 700);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-foreground, #2C1E26);
@@ -1027,7 +1027,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   transition: color 0.15s ease;
 }
 
-.mega-menu__link--parent:hover {
+#header-component .mega-menu__column .mega-menu__link--parent:hover {
   color: var(--kay-menu-hover-color, var(--kc-rosewood, #BD7385));
 }
 
@@ -1051,10 +1051,10 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   margin-bottom: 8px;
 }
 
-.mega-menu__column .mega-menu__link:not(.mega-menu__link--parent) {
+#header-component .mega-menu__column .mega-menu__link:not(.mega-menu__link--parent) {
   font-family: var(--menu-child-font-family, var(--font-body--family, sans-serif));
-  font-size: var(--menu-child-font-size, 11.5px);
-  font-weight: 500;
+  font-size: var(--kay-mega-menu-link-size, 13px);
+  font-weight: var(--kay-mega-menu-link-weight, 500);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--color-foreground, #2C1E26) 72%, transparent);
@@ -1064,7 +1064,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   transition: color 0.18s ease, transform 0.18s ease;
 }
 
-.mega-menu__column .mega-menu__link:not(.mega-menu__link--parent):hover {
+#header-component .mega-menu__column .mega-menu__link:not(.mega-menu__link--parent):hover {
   color: var(--kay-menu-hover-color, var(--kc-rosewood, #BD7385));
   transform: translateX(3px);
 }

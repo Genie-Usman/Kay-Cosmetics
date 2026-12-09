@@ -499,6 +499,10 @@
     {% assign mega_menu_close_ms = mega_menu_open_ms | times: 78 | divided_by: 100 %}
     --kay-mega-menu-open-duration: {{ mega_menu_open_ms }}ms;
     --kay-mega-menu-close-duration: {{ mega_menu_close_ms }}ms;
+    --kay-mega-menu-col-heading-size: {{ section.settings.mega_menu_column_heading_size | default: 15 }}px;
+    --kay-mega-menu-col-heading-weight: {{ section.settings.mega_menu_column_heading_weight | default: '700' }};
+    --kay-mega-menu-link-size: {{ section.settings.mega_menu_link_size | default: 13 }}px;
+    --kay-mega-menu-link-weight: {{ section.settings.mega_menu_link_weight | default: '500' }};
   }
   {% if section.settings.search_bar_radius != blank %}
     #header-component .header-search-bar__pill {
@@ -1542,6 +1546,51 @@
       ],
       "default": "serif",
       "visible_if": "{{ section.settings.show_mega_menu_heading }}"
+    },
+    {
+      "type": "range",
+      "id": "mega_menu_column_heading_size",
+      "label": "Column heading size",
+      "info": "Font size for submenu column headings (e.g. EYES, FACE, LIPS).",
+      "min": 11,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 15
+    },
+    {
+      "type": "select",
+      "id": "mega_menu_column_heading_weight",
+      "label": "Column heading weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" },
+        { "value": "700", "label": "Bold" }
+      ],
+      "default": "700"
+    },
+    {
+      "type": "range",
+      "id": "mega_menu_link_size",
+      "label": "Dropdown link size",
+      "info": "Font size for submenu links under each column.",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "default": 13
+    },
+    {
+      "type": "select",
+      "id": "mega_menu_link_weight",
+      "label": "Dropdown link weight",
+      "options": [
+        { "value": "400", "label": "Regular" },
+        { "value": "500", "label": "Medium" },
+        { "value": "600", "label": "Semi-bold" }
+      ],
+      "default": "500"
     },
     {
       "type": "range",
