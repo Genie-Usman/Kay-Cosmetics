@@ -666,9 +666,16 @@
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
+    opacity: var(--submenu-content-opacity);
+    transition: var(--submenu-content-animation);
+    transform: none;
+    max-height: calc(85vh - var(--header-height));
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--color-foreground-rgb) / var(--opacity-40)) transparent;
   }
 
-  .menu-list__submenu-inner,
   .overflow-menu::part(overflow-list) {
     padding-block-start: var(--submenu-padding-block-start);
     padding-block-end: var(--submenu-padding-block-end);
