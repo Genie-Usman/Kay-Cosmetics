@@ -126,7 +126,7 @@
         {% when 'pastel_lilac' %}
           background: #F6EDFA;
         {% when 'canvas' %}
-          background: var(--yozo-canvas, #FAF5F2);
+          background: var(--kc-canvas, #FAF5F2);
         {% when 'white' %}
           background: #FFFFFF;
         {% when 'custom' %}
@@ -278,7 +278,7 @@
       display: flex;
       align-items: center;
       background: var(--winput-bg, #FFFFFF);
-      border: 1px solid var(--winput-border, #E2D7EC);
+      border: 1px solid var(--winput-border, var(--kc-input-border, #8F7E86));
       {% case capsule_radius %}
         {% when 'rounded_16' %}
           border-radius: 16px;
@@ -314,14 +314,14 @@
     }
 
     #WhatsappVip-{{ section.id }} .vip-form-capsule:focus-within {
-      border-color: var(--yozo-rosewood, #BD7385);
+      border-color: var(--kc-rosewood, #BD7385);
       background: #FFFFFF;
       box-shadow: 0 0 0 3px rgba(189, 115, 133, 0.16),
                   0 4px 14px rgba(44, 30, 38, 0.04);
     }
 
     #WhatsappVip-{{ section.id }} .vip-capsule-icon {
-      color: #9D8E97;
+      color: var(--kc-text-muted, #6B5C65);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -331,7 +331,7 @@
     }
 
     #WhatsappVip-{{ section.id }} .vip-form-capsule:focus-within .vip-capsule-icon {
-      color: var(--yozo-rosewood, #BD7385);
+      color: var(--kc-rosewood, #BD7385);
     }
 
     #WhatsappVip-{{ section.id }} .vip-capsule-input {
@@ -349,8 +349,8 @@
     }
 
     #WhatsappVip-{{ section.id }} .vip-capsule-input::placeholder {
-      color: #A3969E;
-      opacity: 0.9;
+      color: var(--kc-text-muted, #6B5C65);
+      opacity: 1;
     }
 
     #WhatsappVip-{{ section.id }} .vip-capsule-btn {
@@ -382,16 +382,16 @@
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       {% case btn_style %}
         {% when 'primary_rosewood' %}
-          background-color: var(--yozo-rosewood, #BD7385);
+          background-color: var(--kc-rosewood-cta, #A35769);
           color: #FFFFFF;
         {% when 'solid_plum' %}
-          background-color: var(--yozo-plum-dark, #2C1E26);
+          background-color: var(--kc-plum-dark, #2C1E26);
           color: #FFFFFF;
         {% when 'custom' %}
-          background-color: {{ btn_bg | default: '#BD7385' }};
+          background-color: {{ btn_bg | default: '#A35769' }};
           color: {{ btn_text | default: '#FFFFFF' }};
         {% else %}
-          background-color: var(--yozo-rosewood, #BD7385);
+          background-color: var(--kc-rosewood-cta, #A35769);
           color: #FFFFFF;
       {% endcase %}
     }
@@ -399,9 +399,9 @@
     #WhatsappVip-{{ section.id }} .vip-capsule-btn:hover {
       {% case btn_style %}
         {% when 'primary_rosewood' %}
-          background-color: var(--yozo-rosewood-hover, #A75D6F);
+          background-color: var(--kc-rosewood-hover, #8D4657);
           transform: translateY(-1px);
-          box-shadow: 0 4px 12px rgba(189, 115, 133, 0.3);
+          box-shadow: 0 4px 12px rgba(163, 87, 105, 0.3);
         {% when 'solid_plum' %}
           background-color: #422D3A;
           transform: translateY(-1px);
@@ -410,7 +410,7 @@
           opacity: 0.92;
           transform: translateY(-1px);
         {% else %}
-          background-color: var(--yozo-rosewood-hover, #A75D6F);
+          background-color: var(--kc-rosewood-hover, #8D4657);
           transform: translateY(-1px);
       {% endcase %}
     }
@@ -437,7 +437,7 @@
       flex: 1;
       min-height: 46px;
       padding: 12px 18px;
-      border: 1px solid var(--winput-border, #E2D7EC);
+      border: 1px solid var(--winput-border, var(--kc-input-border, #8F7E86));
       border-radius: var(--wbtn-radius, 8px);
       font-size: 0.875rem;
       background: var(--winput-bg, #FFFFFF);
@@ -455,17 +455,17 @@
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       {% case btn_style %}
         {% when 'solid_plum' %}
-          background: var(--yozo-plum-dark, #2C1E26);
+          background: var(--kc-plum-dark, #2C1E26);
           color: #FFFFFF;
-          border: 1px solid var(--yozo-plum-dark, #2C1E26);
+          border: 1px solid var(--kc-plum-dark, #2C1E26);
         {% when 'custom' %}
-          background: {{ btn_bg | default: '#BD7385' }};
+          background: {{ btn_bg | default: '#A35769' }};
           color: {{ btn_text | default: '#FFFFFF' }};
-          border: 1px solid {{ btn_bg | default: '#BD7385' }};
+          border: 1px solid {{ btn_bg | default: '#A35769' }};
         {% else %}
-          background: var(--yozo-rosewood, #BD7385);
+          background: var(--kc-rosewood-cta, #A35769);
           color: #FFFFFF;
-          border: 1px solid var(--yozo-rosewood, #BD7385);
+          border: 1px solid var(--kc-rosewood-cta, #A35769);
       {% endcase %}
     }
 
@@ -477,8 +477,8 @@
         {% when 'custom' %}
           opacity: 0.92;
         {% else %}
-          background: var(--yozo-rosewood-hover, #A75D6F);
-          border-color: var(--yozo-rosewood-hover, #A75D6F);
+          background: var(--kc-rosewood-hover, #8D4657);
+          border-color: var(--kc-rosewood-hover, #8D4657);
       {% endcase %}
     }
 
@@ -529,7 +529,7 @@
     }
 
     #WhatsappVip-{{ section.id }} .vip-perk-icon {
-      color: var(--yozo-rosewood, #BD7385);
+      color: var(--kc-rosewood, #BD7385);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -541,7 +541,7 @@
       align-items: center;
       gap: 6px;
       font-size: 0.71875rem;
-      color: #8C7E87;
+      color: var(--kc-text-muted, #6B5C65);
       margin-top: 8px;
       letter-spacing: 0.005em;
       {% if layout_align == 'center' %}
@@ -554,7 +554,7 @@
     }
 
     #WhatsappVip-{{ section.id }} .vip-privacy-note svg {
-      color: #A3969E;
+      color: var(--kc-text-muted, #6B5C65);
       flex-shrink: 0;
     }
 
@@ -584,7 +584,7 @@
 
     #WhatsappVip-{{ section.id }} .whatsapp-concierge-label {
       font-size: 0.8125rem;
-      color: var(--yozo-body, #574A52);
+      color: var(--kc-text-body, #574A52);
       font-weight: 500;
     }
 
@@ -611,34 +611,39 @@
     }
 
     #WhatsappVip-{{ section.id }} .whatsapp-direct-pill--primary_green {
-      background-color: #25D366;
+      background-color: var(--kc-whatsapp-bg, #147D3F);
       color: #FFFFFF;
-      border: 1px solid #25D366;
-      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.22);
+      border: 1px solid var(--kc-whatsapp-bg, #147D3F);
+      box-shadow: 0 4px 14px rgba(20, 125, 63, 0.24);
+    }
+
+    #WhatsappVip-{{ section.id }} .whatsapp-direct-pill--primary_green:hover {
+      background-color: var(--kc-whatsapp-hover, #106633);
+      border-color: var(--kc-whatsapp-hover, #106633);
     }
 
     #WhatsappVip-{{ section.id }} .whatsapp-direct-pill--luxury_white {
       background-color: #FFFFFF;
-      color: var(--yozo-plum-dark, #2C1E26);
-      border: 1px solid #E2D7EC;
+      color: var(--kc-plum-dark, #2C1E26);
+      border: 1px solid var(--kc-input-border, #8F7E86);
       box-shadow: 0 2px 10px rgba(44, 30, 38, 0.04);
     }
 
     #WhatsappVip-{{ section.id }} .whatsapp-direct-pill--luxury_white svg {
-      color: #25D366;
+      color: var(--kc-whatsapp-bg, #147D3F);
     }
 
     #WhatsappVip-{{ section.id }} .whatsapp-direct-pill--primary_rosewood {
-      background-color: var(--yozo-rosewood, #BD7385);
+      background-color: var(--kc-rosewood-cta, #A35769);
       color: #FFFFFF;
-      border: 1px solid var(--yozo-rosewood, #BD7385);
-      box-shadow: 0 4px 14px rgba(189, 115, 133, 0.25);
+      border: 1px solid var(--kc-rosewood-cta, #A35769);
+      box-shadow: 0 4px 14px rgba(163, 87, 105, 0.25);
     }
 
     #WhatsappVip-{{ section.id }} .whatsapp-direct-pill--outline {
       background-color: transparent;
-      color: var(--yozo-plum-dark, #2C1E26);
-      border: 1px solid #D8CBE4;
+      color: var(--kc-plum-dark, #2C1E26);
+      border: 1px solid var(--kc-input-border, #8F7E86);
     }
 
     #WhatsappVip-{{ section.id }} .whatsapp-direct-pill:hover {
@@ -970,7 +975,7 @@
       "type": "color",
       "id": "eyebrow_color",
       "label": "Eyebrow color",
-      "default": "#BD7385"
+      "default": "#964B5E"
     },
     {
       "type": "range",
@@ -1096,7 +1101,7 @@
       "type": "color",
       "id": "input_border_color",
       "label": "Capsule border color",
-      "default": "#E2D7EC"
+      "default": "#8F7E86"
     },
     {
       "type": "select",
@@ -1132,7 +1137,7 @@
       "id": "button_style",
       "label": "Subscribe button style",
       "options": [
-        { "value": "primary_rosewood", "label": "Solid Dusty Rosewood (#BD7385)" },
+        { "value": "primary_rosewood", "label": "Solid Dusty Rosewood (#A35769)" },
         { "value": "solid_plum", "label": "Solid Deep Plum (#2C1E26)" },
         { "value": "custom", "label": "Custom Colors (Set Below)" }
       ],
@@ -1142,7 +1147,7 @@
       "type": "color",
       "id": "button_bg_color",
       "label": "Button custom background",
-      "default": "#BD7385"
+      "default": "#A35769"
     },
     {
       "type": "color",
@@ -1269,8 +1274,8 @@
       "label": "WhatsApp button style",
       "options": [
         { "value": "luxury_white", "label": "Elevated White Pill with Green Accent" },
-        { "value": "primary_green", "label": "WhatsApp Green (#25D366)" },
-        { "value": "primary_rosewood", "label": "Rosewood (#BD7385)" },
+        { "value": "primary_green", "label": "WhatsApp Green (#147D3F)" },
+        { "value": "primary_rosewood", "label": "Rosewood (#A35769)" },
         { "value": "outline", "label": "Outline Card" }
       ],
       "default": "primary_green"

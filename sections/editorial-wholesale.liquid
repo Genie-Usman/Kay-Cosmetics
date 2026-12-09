@@ -82,7 +82,7 @@
     }
 
     #EditorialWholesale-{{ section.id }}.editorial-wholesale-section--bg-canvas {
-      background-color: var(--yozo-canvas, #FAF5F2);
+      background-color: var(--kc-canvas, #FAF5F2);
     }
 
     #EditorialWholesale-{{ section.id }}.editorial-wholesale-section--bg-warm_gradient {
@@ -108,7 +108,7 @@
       align-items: {% if content_valign == 'top' %}flex-start{% else %}center{% endif %};
       {% if card_style == 'card_white' %}
         background-color: #FFFFFF;
-        border: 1px solid var(--yozo-border-subtle, #EFE6E8);
+        border: 1px solid var(--kc-border-subtle, #EFE6E8);
         border-radius: {{ section.settings.card_border_radius | default: 16 }}px;
         padding: clamp(20px, 4vw, {{ section.settings.card_padding | default: 36 }}px);
         box-shadow: 0 4px 24px rgba(44, 30, 38, 0.04);
@@ -164,7 +164,7 @@
       {% if image_shadow %}
         box-shadow: 0 10px 32px -4px rgba(44, 30, 38, 0.08), 0 2px 8px rgba(44, 30, 38, 0.04);
       {% endif %}
-      background-color: var(--yozo-pastel-peach, #FBF1ED);
+      background-color: var(--kc-pastel-peach, #FBF1ED);
       {% case image_ratio %}
         {% when 'square' %}
           aspect-ratio: 1 / 1;
@@ -319,40 +319,40 @@
     #EditorialWholesale-{{ section.id }} .editorial-btn--1 {
       {% case btn1_style %}
         {% when 'primary_rosewood' %}
-          background-color: var(--yozo-rosewood, #BD7385);
+          background-color: var(--kc-rosewood-cta, #A35769);
           color: #FFFFFF;
-          border: 1px solid var(--yozo-rosewood, #BD7385);
+          border: 1px solid var(--kc-rosewood-cta, #A35769);
         {% when 'solid_plum' %}
-          background-color: var(--yozo-plum-dark, #2C1E26);
+          background-color: var(--kc-plum-dark, #2C1E26);
           color: #FFFFFF;
-          border: 1px solid var(--yozo-plum-dark, #2C1E26);
+          border: 1px solid var(--kc-plum-dark, #2C1E26);
         {% when 'outline_rosewood' %}
           background-color: transparent;
-          color: var(--yozo-rosewood, #BD7385);
-          border: 1px solid var(--yozo-rosewood, #BD7385);
+          color: var(--kc-rosewood-text, #964B5E);
+          border: 1px solid var(--kc-rosewood-cta, #A35769);
         {% when 'outline_plum' %}
           background-color: transparent;
-          color: var(--yozo-plum-dark, #2C1E26);
-          border: 1px solid var(--yozo-plum-dark, #2C1E26);
+          color: var(--kc-plum-dark, #2C1E26);
+          border: 1px solid var(--kc-plum-dark, #2C1E26);
         {% when 'custom' %}
-          background-color: {{ btn1_bg | default: '#BD7385' }};
+          background-color: {{ btn1_bg | default: '#A35769' }};
           color: {{ btn1_text | default: '#FFFFFF' }};
-          border: 1px solid {{ btn1_border | default: '#BD7385' }};
+          border: 1px solid {{ btn1_border | default: '#A35769' }};
         {% else %}
-          background-color: var(--yozo-rosewood, #BD7385);
+          background-color: var(--kc-rosewood-cta, #A35769);
           color: #FFFFFF;
-          border: 1px solid var(--yozo-rosewood, #BD7385);
+          border: 1px solid var(--kc-rosewood-cta, #A35769);
       {% endcase %}
     }
 
     #EditorialWholesale-{{ section.id }} .editorial-btn--1:hover {
       {% case btn1_style %}
         {% when 'primary_rosewood' %}
-          background-color: var(--yozo-rosewood-hover, #A75D6F);
-          border-color: var(--yozo-rosewood-hover, #A75D6F);
+          background-color: var(--kc-rosewood-hover, #8D4657);
+          border-color: var(--kc-rosewood-hover, #8D4657);
           color: #FFFFFF;
           transform: translateY(-1px);
-          box-shadow: 0 4px 14px rgba(189, 115, 133, 0.3);
+          box-shadow: 0 4px 14px rgba(141, 70, 87, 0.3);
         {% when 'solid_plum' %}
           background-color: #422D3A;
           border-color: #422D3A;
@@ -360,11 +360,11 @@
           transform: translateY(-1px);
           box-shadow: 0 4px 14px rgba(44, 30, 38, 0.25);
         {% when 'outline_rosewood' %}
-          background-color: var(--yozo-rosewood, #BD7385);
+          background-color: var(--kc-rosewood-cta, #A35769);
           color: #FFFFFF;
           transform: translateY(-1px);
         {% when 'outline_plum' %}
-          background-color: var(--yozo-plum-dark, #2C1E26);
+          background-color: var(--kc-plum-dark, #2C1E26);
           color: #FFFFFF;
           transform: translateY(-1px);
         {% when 'custom' %}
@@ -377,40 +377,40 @@
     #EditorialWholesale-{{ section.id }} .editorial-btn--2 {
       {% case btn2_style %}
         {% when 'primary_rosewood' %}
-          background-color: var(--yozo-rosewood, #BD7385);
+          background-color: var(--kc-rosewood-cta, #A35769);
           color: #FFFFFF;
-          border: 1px solid var(--yozo-rosewood, #BD7385);
+          border: 1px solid var(--kc-rosewood-cta, #A35769);
         {% when 'solid_plum' %}
-          background-color: var(--yozo-plum-dark, #2C1E26);
+          background-color: var(--kc-plum-dark, #2C1E26);
           color: #FFFFFF;
-          border: 1px solid var(--yozo-plum-dark, #2C1E26);
+          border: 1px solid var(--kc-plum-dark, #2C1E26);
         {% when 'outline_rosewood' %}
           background-color: transparent;
-          color: var(--yozo-rosewood, #BD7385);
-          border: 1px solid var(--yozo-rosewood, #BD7385);
+          color: var(--kc-rosewood-text, #964B5E);
+          border: 1px solid var(--kc-rosewood-cta, #A35769);
         {% when 'outline_plum' %}
           background-color: transparent;
-          color: var(--yozo-plum-dark, #2C1E26);
-          border: 1px solid var(--yozo-plum-dark, #2C1E26);
+          color: var(--kc-plum-dark, #2C1E26);
+          border: 1px solid var(--kc-plum-dark, #2C1E26);
         {% when 'custom' %}
-          background-color: {{ btn2_bg | default: '#BD7385' }};
+          background-color: {{ btn2_bg | default: '#A35769' }};
           color: {{ btn2_text | default: '#FFFFFF' }};
-          border: 1px solid {{ btn2_border | default: '#BD7385' }};
+          border: 1px solid {{ btn2_border | default: '#A35769' }};
         {% else %}
-          background-color: var(--yozo-rosewood, #BD7385);
+          background-color: var(--kc-rosewood-cta, #A35769);
           color: #FFFFFF;
-          border: 1px solid var(--yozo-rosewood, #BD7385);
+          border: 1px solid var(--kc-rosewood-cta, #A35769);
       {% endcase %}
     }
 
     #EditorialWholesale-{{ section.id }} .editorial-btn--2:hover {
       {% case btn2_style %}
         {% when 'primary_rosewood' %}
-          background-color: var(--yozo-rosewood-hover, #A75D6F);
-          border-color: var(--yozo-rosewood-hover, #A75D6F);
+          background-color: var(--kc-rosewood-hover, #8D4657);
+          border-color: var(--kc-rosewood-hover, #8D4657);
           color: #FFFFFF;
           transform: translateY(-1px);
-          box-shadow: 0 4px 14px rgba(189, 115, 133, 0.3);
+          box-shadow: 0 4px 14px rgba(141, 70, 87, 0.3);
         {% when 'solid_plum' %}
           background-color: #422D3A;
           border-color: #422D3A;
@@ -418,11 +418,11 @@
           transform: translateY(-1px);
           box-shadow: 0 4px 14px rgba(44, 30, 38, 0.25);
         {% when 'outline_rosewood' %}
-          background-color: var(--yozo-rosewood, #BD7385);
+          background-color: var(--kc-rosewood-cta, #A35769);
           color: #FFFFFF;
           transform: translateY(-1px);
         {% when 'outline_plum' %}
-          background-color: var(--yozo-plum-dark, #2C1E26);
+          background-color: var(--kc-plum-dark, #2C1E26);
           color: #FFFFFF;
           transform: translateY(-1px);
         {% when 'custom' %}
@@ -695,7 +695,7 @@
       "type": "color",
       "id": "eyebrow_color",
       "label": "Eyebrow color",
-      "default": "#BD7385"
+      "default": "#964B5E"
     },
     {
       "type": "range",
@@ -881,7 +881,7 @@
       "id": "button_1_style",
       "label": "Primary Button Style",
       "options": [
-        { "value": "primary_rosewood", "label": "Solid Dusty Rosewood (#BD7385)" },
+        { "value": "primary_rosewood", "label": "Solid Dusty Rosewood (#A35769)" },
         { "value": "solid_plum", "label": "Solid Deep Plum (#2C1E26)" },
         { "value": "outline_rosewood", "label": "Outline Rosewood" },
         { "value": "outline_plum", "label": "Outline Plum" },
@@ -893,7 +893,7 @@
       "type": "color",
       "id": "button_1_bg_color",
       "label": "Button 1 Custom Background",
-      "default": "#BD7385"
+      "default": "#A35769"
     },
     {
       "type": "color",
@@ -905,7 +905,7 @@
       "type": "color",
       "id": "button_1_border_color",
       "label": "Button 1 Custom Border",
-      "default": "#BD7385"
+      "default": "#A35769"
     },
     {
       "type": "text",
@@ -923,7 +923,7 @@
       "id": "button_2_style",
       "label": "Secondary Button Style",
       "options": [
-        { "value": "primary_rosewood", "label": "Solid Dusty Rosewood (#BD7385)" },
+        { "value": "primary_rosewood", "label": "Solid Dusty Rosewood (#A35769)" },
         { "value": "solid_plum", "label": "Solid Deep Plum (#2C1E26)" },
         { "value": "outline_rosewood", "label": "Outline Rosewood" },
         { "value": "outline_plum", "label": "Outline Plum" },
@@ -935,7 +935,7 @@
       "type": "color",
       "id": "button_2_bg_color",
       "label": "Button 2 Custom Background",
-      "default": "#BD7385",
+      "default": "#A35769",
       "alpha": true
     },
     {
@@ -948,7 +948,7 @@
       "type": "color",
       "id": "button_2_border_color",
       "label": "Button 2 Custom Border",
-      "default": "#BD7385"
+      "default": "#A35769"
     },
     {
       "type": "range",

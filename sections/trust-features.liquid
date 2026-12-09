@@ -60,7 +60,7 @@
     }
 
     #TrustFeatures-{{ section.id }}.trust-features-section--bg-canvas {
-      background-color: var(--yozo-canvas, #FAF5F2);
+      background-color: var(--kc-canvas, #FAF5F2);
     }
 
     #TrustFeatures-{{ section.id }}.trust-features-section--bg-warm_gradient {
@@ -99,7 +99,7 @@
       font-weight: 700;
       letter-spacing: 0.14em;
       margin-bottom: 8px;
-      color: {% if eyebrow_color != blank %}{{ eyebrow_color }}{% else %}var(--yozo-rosewood, #BD7385){% endif %};
+      color: {% if eyebrow_color != blank %}{{ eyebrow_color }}{% else %}var(--kc-rosewood, #BD7385){% endif %};
     }
     #TrustFeatures-{{ section.id }} .section-eyebrow--uppercase {
       text-transform: uppercase;
@@ -126,7 +126,7 @@
       line-height: 1.22;
       margin: 0 0 10px 0;
       letter-spacing: -0.015em;
-      color: {% if heading_color != blank %}{{ heading_color }}{% else %}var(--yozo-plum-dark, #2C1E26){% endif %};
+      color: {% if heading_color != blank %}{{ heading_color }}{% else %}var(--kc-plum-dark, #2C1E26){% endif %};
     }
     #TrustFeatures-{{ section.id }} .section-title--small { font-size: clamp(1.4rem, 2.5vw, 1.85rem); }
     #TrustFeatures-{{ section.id }} .section-title--medium { font-size: clamp(1.75rem, 3.2vw, 2.35rem); }
@@ -135,7 +135,7 @@
     #TrustFeatures-{{ section.id }} .section-subtitle {
       font-size: 0.9375rem;
       line-height: 1.55;
-      color: {% if subtitle_color != blank %}{{ subtitle_color }}{% else %}var(--yozo-text-muted, #6B5C65){% endif %};
+      color: {% if subtitle_color != blank %}{{ subtitle_color }}{% else %}var(--kc-text-muted, #6B5C65){% endif %};
       max-width: {{ section.settings.subtitle_max_width | default: 580 }}px;
       margin: 0;
       {% if header_align == 'center' %}
@@ -228,17 +228,17 @@
     #TrustFeatures-{{ section.id }} .trust-feature-card--hover-lift:hover {
       transform: translateY(-5px);
       box-shadow: 0 14px 28px -6px rgba(189, 115, 133, 0.16), 0 4px 10px 0 rgba(44, 30, 38, 0.04);
-      border-color: var(--yozo-rosewood, #BD7385);
+      border-color: var(--kc-rosewood, #BD7385);
     }
 
     #TrustFeatures-{{ section.id }} .trust-feature-card--hover-glow:hover {
-      border-color: var(--yozo-rosewood, #BD7385);
+      border-color: var(--kc-rosewood, #BD7385);
       box-shadow: 0 0 0 3px rgba(189, 115, 133, 0.15), 0 8px 20px -4px rgba(189, 115, 133, 0.12);
     }
 
     #TrustFeatures-{{ section.id }} .trust-feature-card--hover-scale:hover {
       transform: scale(1.025);
-      border-color: var(--yozo-rosewood, #BD7385);
+      border-color: var(--kc-rosewood, #BD7385);
       box-shadow: 0 10px 24px -4px rgba(44, 30, 38, 0.1);
     }
 
@@ -267,7 +267,7 @@
     #TrustFeatures-{{ section.id }} .trust-feature-card--hover-sheen:hover {
       transform: translateY(-4px);
       box-shadow: 0 12px 26px -6px rgba(189, 115, 133, 0.16);
-      border-color: var(--yozo-rosewood, #BD7385);
+      border-color: var(--kc-rosewood, #BD7385);
     }
     #TrustFeatures-{{ section.id }} .trust-feature-card--hover-sheen:hover::after {
       opacity: 1;
@@ -383,9 +383,9 @@
       text-transform: uppercase;
       padding: 3px 8px;
       border-radius: 20px;
-      background: var(--yozo-pastel-pink, #FDF2F4);
-      color: var(--yozo-rosewood, #BD7385);
-      border: 1px solid var(--yozo-border-subtle, #EFE6E8);
+      background: var(--kc-pastel-pink, #FDF2F4);
+      color: var(--kc-rosewood, #BD7385);
+      border: 1px solid var(--kc-border-subtle, #EFE6E8);
       line-height: 1.2;
     }
 
@@ -401,7 +401,7 @@
       margin: 0;
       line-height: 1.35;
       letter-spacing: -0.01em;
-      color: var(--yozo-plum-dark, #2C1E26);
+      color: var(--kc-plum-dark, #2C1E26);
     }
 
     #TrustFeatures-{{ section.id }} .trust-feature-title--font-heading {
@@ -421,7 +421,7 @@
     #TrustFeatures-{{ section.id }} .trust-feature-desc {
       font-family: var(--font-body--family), sans-serif;
       font-size: 0.8125rem;
-      color: var(--yozo-text-muted, #6B5C65);
+      color: var(--kc-text-muted, #6B5C65);
       line-height: 1.5;
       margin: 0;
     }
@@ -434,7 +434,7 @@
       gap: 4px;
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--yozo-rosewood, #BD7385);
+      color: var(--kc-rosewood, #BD7385);
       opacity: 0.85;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
@@ -644,7 +644,7 @@
       "type": "color",
       "id": "eyebrow_color",
       "label": "Eyebrow color",
-      "default": "#BD7385"
+      "default": "#964B5E"
     },
     {
       "type": "text",
@@ -887,7 +887,7 @@
       "label": "Section background",
       "options": [
         { "value": "canvas", "label": "Theme Canvas (#FAF5F2)" },
-        { "value": "warm_gradient", "label": "Yozo Ribbon Gradient" },
+        { "value": "warm_gradient", "label": "KC Ribbon Gradient" },
         { "value": "white", "label": "Pure White (#FFFFFF)" },
         { "value": "custom", "label": "Custom Background Color" }
       ],

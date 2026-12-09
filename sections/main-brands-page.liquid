@@ -338,7 +338,7 @@
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--yozo-rosewood, #BD7385);
+    color: var(--kc-rosewood-text, #964B5E);
     margin-bottom: 8px;
   }
 
@@ -348,13 +348,13 @@
     font-weight: 600;
     letter-spacing: -0.02em;
     line-height: 1.15;
-    color: var(--yozo-plum-dark, #2C1E26);
+    color: var(--kc-plum-dark, #2C1E26);
     margin: 0 0 10px 0;
   }
 
   #BrandsPage-{{ section.id }} .section-subtitle {
     font-size: 0.9375rem;
-    color: var(--yozo-text-muted, #6B5C65);
+    color: var(--kc-text-muted, #6B5C65);
     line-height: 1.55;
     max-width: 620px;
     margin: 0 0 24px 0;
@@ -371,9 +371,9 @@
     height: 48px;
     padding: 0 44px 0 46px;
     border-radius: 9999px;
-    border: 1.5px solid var(--yozo-border-medium, #DECED2);
+    border: 1.5px solid var(--kc-input-border, #8F7E86);
     background-color: #FFFFFF;
-    color: var(--yozo-plum-dark, #2C1E26);
+    color: var(--kc-plum-dark, #2C1E26);
     font-family: var(--font-body--family), sans-serif;
     font-size: 0.875rem;
     outline: none;
@@ -381,15 +381,15 @@
     transition: border-color 0.25s ease, box-shadow 0.25s ease;
   }
   #BrandsPage-{{ section.id }} .brands-search-input:focus {
-    border-color: var(--yozo-rosewood, #BD7385);
-    box-shadow: 0 0 0 3px rgba(189, 115, 133, 0.15);
+    border-color: var(--kc-rosewood-cta, #A35769);
+    box-shadow: 0 0 0 3px rgba(163, 87, 105, 0.18);
   }
   #BrandsPage-{{ section.id }} .brands-search-icon {
     position: absolute;
     top: 50%;
     left: 18px;
     transform: translateY(-50%);
-    color: var(--yozo-text-subdued, #94848D);
+    color: var(--kc-text-muted, #6B5C65);
     pointer-events: none;
   }
   #BrandsPage-{{ section.id }} .brands-search-clear {
@@ -401,7 +401,7 @@
     border: none;
     font-size: 1.25rem;
     line-height: 1;
-    color: var(--yozo-text-muted, #6B5C65);
+    color: var(--kc-text-muted, #6B5C65);
     cursor: pointer;
     padding: 4px 8px;
   }
@@ -416,8 +416,8 @@
   }
   #BrandsPage-{{ section.id }} .brands-alphabet-btn {
     background: #FFFFFF;
-    border: 1px solid var(--yozo-border-subtle, #EFE6E8);
-    color: var(--yozo-plum-dark, #2C1E26);
+    border: 1px solid var(--kc-border-subtle, #EFE6E8);
+    color: var(--kc-plum-dark, #2C1E26);
     font-family: var(--font-body--family), sans-serif;
     font-size: 0.75rem;
     font-weight: 600;
@@ -432,13 +432,13 @@
     justify-content: center;
   }
   #BrandsPage-{{ section.id }} .brands-alphabet-btn:hover {
-    border-color: var(--yozo-rosewood, #BD7385);
-    color: var(--yozo-rosewood, #BD7385);
-    background: rgba(189, 115, 133, 0.08);
+    border-color: var(--kc-rosewood-cta, #A35769);
+    color: var(--kc-rosewood-text, #964B5E);
+    background: rgba(163, 87, 105, 0.08);
   }
   #BrandsPage-{{ section.id }} .brands-alphabet-btn.is-active {
-    background: var(--yozo-rosewood, #BD7385);
-    border-color: var(--yozo-rosewood, #BD7385);
+    background: var(--kc-rosewood-cta, #A35769);
+    border-color: var(--kc-rosewood-cta, #A35769);
     color: #FFFFFF;
   }
 
@@ -470,7 +470,7 @@
     flex-direction: column;
     border-radius: var(--brand-card-radius);
     background: #FFFFFF;
-    border: 1px solid var(--yozo-border-subtle, #EFE6E8);
+    border: 1px solid var(--kc-border-subtle, #EFE6E8);
     overflow: hidden;
     text-decoration: none;
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
@@ -479,7 +479,7 @@
   }
   #BrandsPage-{{ section.id }} .brand-directory-card:hover {
     transform: translateY(-4px);
-    border-color: var(--yozo-rosewood, #BD7385);
+    border-color: var(--kc-rosewood, #BD7385);
     box-shadow: 0 12px 28px -6px rgba(189, 115, 133, 0.16),
                 0 4px 10px rgba(44, 30, 38, 0.04);
   }
@@ -488,7 +488,7 @@
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
-    background: var(--yozo-canvas, #FAF5F2);
+    background: var(--kc-canvas, #FAF5F2);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -513,7 +513,7 @@
     height: 56px;
     border-radius: 50%;
     background: rgba(189, 115, 133, 0.12);
-    color: var(--yozo-rosewood, #BD7385);
+    color: var(--kc-rosewood-text, #964B5E);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -535,21 +535,21 @@
     font-family: var(--font-heading--family), serif;
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--yozo-plum-dark, #2C1E26);
+    color: var(--kc-plum-dark, #2C1E26);
     margin: 0;
     line-height: 1.25;
   }
 
   #BrandsPage-{{ section.id }} .brand-directory-card__tagline {
     font-size: 0.75rem;
-    color: var(--yozo-text-muted, #6B5C65);
+    color: var(--kc-text-muted, #6B5C65);
     margin: 0;
     line-height: 1.35;
   }
 
   #BrandsPage-{{ section.id }} .brand-directory-card__count {
     font-size: 0.75rem;
-    color: var(--yozo-rosewood, #BD7385);
+    color: var(--kc-rosewood, #BD7385);
     font-weight: 500;
     margin-top: 2px;
   }
@@ -558,13 +558,13 @@
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    color: var(--yozo-rosewood, #BD7385);
+    color: var(--kc-rosewood, #BD7385);
     margin-top: 10px;
     transition: transform 0.2s ease, color 0.2s ease;
     display: inline-block;
   }
   #BrandsPage-{{ section.id }} .brand-directory-card:hover .brand-directory-card__link-text {
-    color: var(--yozo-rosewood-hover, #A75D6F);
+    color: var(--kc-rosewood-hover, #A75D6F);
     transform: translateX(4px);
   }
 
@@ -576,16 +576,16 @@
   #BrandsPage-{{ section.id }} .brands-empty-search__title {
     font-family: var(--font-heading--family), serif;
     font-size: 1.35rem;
-    color: var(--yozo-plum-dark, #2C1E26);
+    color: var(--kc-plum-dark, #2C1E26);
     margin: 0 0 8px 0;
   }
   #BrandsPage-{{ section.id }} .brands-empty-search__desc {
     font-size: 0.875rem;
-    color: var(--yozo-text-muted, #6B5C65);
+    color: var(--kc-text-muted, #6B5C65);
     margin: 0 0 20px 0;
   }
   #BrandsPage-{{ section.id }} .brands-reset-btn {
-    background: var(--yozo-rosewood, #BD7385);
+    background: var(--kc-rosewood, #BD7385);
     color: #FFFFFF;
     border: none;
     border-radius: 9999px;
@@ -596,13 +596,13 @@
     transition: background 0.2s ease;
   }
   #BrandsPage-{{ section.id }} .brands-reset-btn:hover {
-    background: var(--yozo-rosewood-hover, #A75D6F);
+    background: var(--kc-rosewood-hover, #A75D6F);
   }
 
   /* Empty Setup State */
   #BrandsPage-{{ section.id }} .brands-empty-state {
     background: #FFFFFF;
-    border: 1.5px dashed var(--yozo-border-medium, #DECED2);
+    border: 1.5px dashed var(--kc-border-medium, #DECED2);
     border-radius: 12px;
     padding: 40px 24px;
     text-align: center;
@@ -612,12 +612,12 @@
   #BrandsPage-{{ section.id }} .brands-empty-state__title {
     font-size: 1.15rem;
     font-weight: 600;
-    color: var(--yozo-plum-dark, #2C1E26);
+    color: var(--kc-plum-dark, #2C1E26);
     margin: 0 0 10px 0;
   }
   #BrandsPage-{{ section.id }} .brands-empty-state__desc {
     font-size: 0.875rem;
-    color: var(--yozo-text-muted, #6B5C65);
+    color: var(--kc-text-muted, #6B5C65);
     line-height: 1.6;
     margin: 0;
   }

@@ -15,5 +15,5 @@ When modifying or creating any component, section, snippet, or layout in this th
 3. **Synchronize Template JSON**:
    - Update `templates/index.json` or other relevant JSON templates with the newly added settings so the storefront matches the intended design immediately.
 4. **Adhere to Kay Cosmetics Palette**:
-   - Default all new schema settings to `--yozo-canvas` (`#FAF5F2`), `--yozo-rosewood` (`#BD7385`), `--yozo-plum-dark` (`#2C1E26`), and Figtree/Besley font families.
+   - Default all new schema settings to `--kc-canvas` (`#FAF5F2`), `--kc-rosewood` (`#BD7385`), `--kc-plum-dark` (`#2C1E26`), and Figtree/Besley font families.
 
