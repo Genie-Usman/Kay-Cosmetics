@@ -94,7 +94,7 @@
     "quick_add_single_text": "Add to Bag",
     "quick_add_multi_text": "Select Options",
     "product_corner_radius": 0,
-    "card_corner_radius": 24,
+    "card_corner_radius": 7,
     "show_variant_image": false,
     "variant_swatch_width": 34,
     "variant_swatch_height": 34,
