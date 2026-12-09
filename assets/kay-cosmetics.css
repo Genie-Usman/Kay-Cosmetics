@@ -1119,6 +1119,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
 .mega-menu__promos {
   display: flex !important;
   flex-direction: row !important;
+  flex-wrap: wrap !important;
   align-items: stretch !important;
   gap: 20px !important;
   margin-left: auto !important;
@@ -1132,7 +1133,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   width: 290px !important;
   border-radius: 12px !important;
   overflow: hidden !important;
-  background: #FFFFFF !important;
+  background: var(--promo-card-bg, #FFFFFF) !important;
   border: 1px solid #EFE6E8 !important;
   box-shadow: 0 4px 18px rgba(44, 30, 38, 0.04) !important;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
@@ -1201,7 +1202,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   flex-direction: column !important;
   flex-grow: 1 !important;
   text-align: left !important;
-  background: #FFFFFF !important;
+  background: transparent !important;
 }
 
 .mega-menu__promo-badge {
@@ -1209,7 +1210,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
   text-transform: uppercase !important;
-  color: var(--yozo-rosewood, #BD7385) !important;
+  color: var(--promo-badge-color, var(--yozo-rosewood, #BD7385)) !important;
   margin-bottom: 5px !important;
   display: inline-block !important;
 }

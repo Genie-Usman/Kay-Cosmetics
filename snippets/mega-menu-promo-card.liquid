@@ -53,13 +53,14 @@
 
 <div
   class="mega-menu__promo-card"
-  style="background: {{ promo_card_bg }} !important;"
+  style="--promo-card-bg: {{ promo_card_bg }}; --promo-badge-color: {{ promo_badge_color }};"
   {{ card_attrs }}
 >
   <a href="{{ promo_url }}" class="mega-menu__promo-link">
     <div class="mega-menu__promo-media">
       {%- if promo_img != blank -%}
-        {{ promo_img | image_url: width: 600 | image_tag: class: 'mega-menu__promo-img', loading: 'lazy' }}
+        {%- assign promo_img_alt = promo_img.alt | default: promo_title -%}
+        {{ promo_img | image_url: width: 600 | image_tag: class: 'mega-menu__promo-img', loading: 'lazy', alt: promo_img_alt }}
       {%- elsif promo_fallback != blank -%}
         <img
           src="{{ promo_fallback | asset_url }}"
@@ -73,7 +74,7 @@
     </div>
     <div class="mega-menu__promo-content">
       {%- if promo_badge != blank -%}
-        <span class="mega-menu__promo-badge" style="color: {{ promo_badge_color }} !important;">
+        <span class="mega-menu__promo-badge">
           {{- promo_badge -}}
         </span>
       {%- endif -%}

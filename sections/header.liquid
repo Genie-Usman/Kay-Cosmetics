@@ -84,7 +84,7 @@
   endcapture
 
   capture menu
-    content_for 'block', type: '_header-menu', id: 'header-menu', section_blocks: section.blocks
+    content_for 'block', type: '_header-menu', id: 'header-menu'
   endcapture
 
   capture drawer_menu
@@ -1509,13 +1509,15 @@
       "type": "color",
       "id": "promo_card_bg",
       "label": "Promo card background color",
-      "default": "#FAF5F2"
+      "default": "#FFFFFF",
+      "info": "Default background color for all Mega Menu Promo Card blocks (can be overridden per card)."
     },
     {
       "type": "color",
       "id": "promo_badge_color",
       "label": "Promo card badge text color",
-      "default": "#BD7385"
+      "default": "#BD7385",
+      "info": "Default badge color for all Mega Menu Promo Card blocks (can be overridden per card)."
     },
     {
       "type": "header",

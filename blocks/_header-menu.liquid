@@ -156,17 +156,26 @@
                       {%- liquid
                         assign promo_count = 0
                         assign processed_block_ids = ''
+                        assign has_header_promo_blocks = false
+                        for b in section.blocks
+                          if b.type == 'mega-menu-promo' or b.settings.menu_item != blank
+                            assign has_header_promo_blocks = true
+                            break
+                          endif
+                        endfor
                       -%}
 
                       {%- capture promo_cards_html -%}
-                        {%- comment -%} 1. Search block.blocks (attached directly to Menu block) {%- endcomment -%}
-                        {%- for b in block.blocks -%}
-                          {%- if b.settings.menu_item != blank or b.settings.title != blank or b.type contains 'promo' -%}
+                        {%- comment -%} Render all matching promo blocks attached to the Header section {%- endcomment -%}
+                        {%- for b in section.blocks -%}
+                          {%- if b.type == 'mega-menu-promo' or b.settings.menu_item != blank -%}
                             {%- liquid
                               assign target = b.settings.menu_item | default: b.settings.title | downcase | replace: ' ', '-' | replace: '&', '' | strip
                               assign is_match = false
                               if target != blank
                                 if target == link_handle or link_handle contains target or target contains link_handle
+                                  assign is_match = true
+                                elsif target == 'all'
                                   assign is_match = true
                                 elsif link_handle contains 'skin' and target contains 'skin'
                                   assign is_match = true
@@ -180,7 +189,7 @@
                               endif
                             -%}
                             {%- if is_match -%}
-                              {%- assign b_key = b.id | default: b.settings.title | default: 'card' | append: '-' | append: forloop.index -%}
+                              {%- assign b_key = b.id | default: b.settings.title | default: 'promo' | append: '-' | append: forloop.index -%}
                               {%- assign b_id_token = b_key | prepend: '|' | append: '|' -%}
                               {%- unless processed_block_ids contains b_id_token -%}
                                 {%- liquid
@@ -193,44 +202,8 @@
                           {%- endif -%}
                         {%- endfor -%}
 
-                        {%- comment -%} 2. Search section.blocks (attached to Header section) if no blocks in block.blocks matched {%- endcomment -%}
-                        {%- if promo_count == 0 and section.blocks != blank -%}
-                          {%- for b in section.blocks -%}
-                            {%- if b.settings.menu_item != blank or b.settings.title != blank or b.type contains 'promo' -%}
-                              {%- liquid
-                                assign target = b.settings.menu_item | default: b.settings.title | downcase | replace: ' ', '-' | replace: '&', '' | strip
-                                assign is_match = false
-                                if target != blank
-                                  if target == link_handle or link_handle contains target or target contains link_handle
-                                    assign is_match = true
-                                  elsif link_handle contains 'skin' and target contains 'skin'
-                                    assign is_match = true
-                                  elsif link_handle contains 'hair' and target contains 'hair'
-                                    assign is_match = true
-                                  elsif link_handle contains 'fragran' and target contains 'fragran'
-                                    assign is_match = true
-                                  elsif link_handle contains 'makeup' and target contains 'makeup'
-                                    assign is_match = true
-                                  endif
-                                endif
-                              -%}
-                              {%- if is_match -%}
-                                {%- assign b_key = b.id | default: b.settings.title | default: 'sec-card' | append: '-' | append: forloop.index -%}
-                                {%- assign b_id_token = b_key | prepend: '|' | append: '|' -%}
-                                {%- unless processed_block_ids contains b_id_token -%}
-                                  {%- liquid
-                                    assign processed_block_ids = processed_block_ids | append: b_id_token
-                                    assign promo_count = promo_count | plus: 1
-                                    render 'mega-menu-promo-card', block: b, link_url: link.url
-                                  -%}
-                                {%- endunless -%}
-                              {%- endif -%}
-                            {%- endif -%}
-                          {%- endfor -%}
-                        {%- endif -%}
-
-                        {%- comment -%} 4. Default Curated Fallback if NO custom blocks were added for this category {%- endcomment -%}
-                        {%- if promo_count == 0 -%}
+                        {%- comment -%} Curated fallback only when zero promo blocks exist in the Header section {%- endcomment -%}
+                        {%- if promo_count == 0 and has_header_promo_blocks == false -%}
                           {%- if link_handle contains 'skin' -%}
                             {%- assign promo_count = 1 -%}
                             {%- render 'mega-menu-promo-card',
@@ -267,7 +240,7 @@
 
                       {%- assign promo_cards_trimmed = promo_cards_html | strip -%}
                       {%- if promo_cards_trimmed != blank -%}
-                        <div class="mega-menu__promos mega-menu__promos--count-{{ promo_count | at_least: 1 }}">
+                        <div class="mega-menu__promos mega-menu__promos--count-{{ promo_count | at_most: 3 | at_least: 1 }}">
                           {{ promo_cards_trimmed }}
                         </div>
                       {%- endif -%}
@@ -1164,11 +1137,6 @@
       "max": 10,
       "step": 1,
       "default": 5
-    }
-  ],
-  "blocks": [
-    {
-      "type": "mega-menu-promo"
     }
   ]
 }
