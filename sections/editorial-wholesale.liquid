@@ -110,14 +110,14 @@
       {% if card_style == 'card_white' %}
         background-color: #FFFFFF;
         border: 1px solid var(--yozo-border-subtle, #EFE6E8);
-        border-radius: {{ section.settings.card_border_radius | default: 20 }}px;
-        padding: clamp(20px, 4vw, {{ section.settings.card_padding | default: 44 }}px);
+        border-radius: {{ section.settings.card_border_radius | default: 16 }}px;
+        padding: clamp(20px, 4vw, {{ section.settings.card_padding | default: 36 }}px);
         box-shadow: 0 4px 24px rgba(44, 30, 38, 0.04);
       {% elsif card_style == 'card_pastel' %}
         background-color: #FDF2F4;
         border: 1px solid #F3D8DF;
-        border-radius: {{ section.settings.card_border_radius | default: 20 }}px;
-        padding: clamp(20px, 4vw, {{ section.settings.card_padding | default: 44 }}px);
+        border-radius: {{ section.settings.card_border_radius | default: 16 }}px;
+        padding: clamp(20px, 4vw, {{ section.settings.card_padding | default: 36 }}px);
       {% endif %}
     }
 
@@ -499,8 +499,8 @@
         <hr class="editorial-divider" aria-hidden="true">
       {% endif %}
 
-      <div class="editorial-points-list">
-        {% if section.blocks.size > 0 %}
+      {% if section.blocks.size > 0 %}
+        <div class="editorial-points-list">
           {% for block in section.blocks %}
             {% if block.type == 'point' %}
               <div class="editorial-point" {{ block.shopify_attributes }}>
@@ -513,27 +513,8 @@
               </div>
             {% endif %}
           {% endfor %}
-        {% else %}
-          {% if section.settings.point_1_title != blank %}
-            <div class="editorial-point">
-              <h3 class="editorial-point__title">{{ section.settings.point_1_title }}</h3>
-              <p class="editorial-point__text">{{ section.settings.point_1_text }}</p>
-            </div>
-          {% endif %}
-          {% if section.settings.point_2_title != blank %}
-            <div class="editorial-point">
-              <h3 class="editorial-point__title">{{ section.settings.point_2_title }}</h3>
-              <p class="editorial-point__text">{{ section.settings.point_2_text }}</p>
-            </div>
-          {% endif %}
-          {% if section.settings.point_3_title != blank %}
-            <div class="editorial-point">
-              <h3 class="editorial-point__title">{{ section.settings.point_3_title }}</h3>
-              <p class="editorial-point__text">{{ section.settings.point_3_text }}</p>
-            </div>
-          {% endif %}
-        {% endif %}
-      </div>
+        </div>
+      {% endif %}
 
       {% if btn1_label != blank or btn2_label != blank %}
         <div class="editorial-cta-group">
@@ -829,11 +810,11 @@
     },
     {
       "type": "header",
-      "content": "Core Value Points"
+      "content": "Core Value Points Styling"
     },
     {
       "type": "paragraph",
-      "content": "These default points are used unless blocks are added below."
+      "content": "Add and reorder Value Point blocks under this section in the sidebar."
     },
     {
       "type": "color",
@@ -876,42 +857,6 @@
       "step": 2,
       "unit": "px",
       "default": 18
-    },
-    {
-      "type": "text",
-      "id": "point_1_title",
-      "label": "Point 1 Title",
-      "default": "Wholesale Sourcing"
-    },
-    {
-      "type": "text",
-      "id": "point_1_text",
-      "label": "Point 1 Description",
-      "default": "Products sourced through established wholesale channels with careful inventory handling."
-    },
-    {
-      "type": "text",
-      "id": "point_2_title",
-      "label": "Point 2 Title",
-      "default": "Direct-to-Consumer"
-    },
-    {
-      "type": "text",
-      "id": "point_2_text",
-      "label": "Point 2 Description",
-      "default": "Enjoy accessible retail pricing on multi-brand beauty products without middleman markups."
-    },
-    {
-      "type": "text",
-      "id": "point_3_title",
-      "label": "Point 3 Title",
-      "default": "Nationwide Reach"
-    },
-    {
-      "type": "text",
-      "id": "point_3_text",
-      "label": "Point 3 Description",
-      "default": "Orders delivered across Pakistan with Cash on Delivery available for peace of mind."
     },
     {
       "type": "header",

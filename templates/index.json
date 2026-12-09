@@ -711,6 +711,34 @@
     },
     "editorial_wholesale_story": {
       "type": "editorial-wholesale",
+      "blocks": {
+        "point_wholesale_sourcing": {
+          "type": "point",
+          "settings": {
+            "title": "Wholesale Sourcing",
+            "text": "Products sourced through established wholesale channels with careful inventory handling."
+          }
+        },
+        "point_direct_to_consumer": {
+          "type": "point",
+          "settings": {
+            "title": "Direct-to-Consumer",
+            "text": "Enjoy accessible retail pricing on multi-brand beauty products without middleman markups."
+          }
+        },
+        "point_nationwide_reach": {
+          "type": "point",
+          "settings": {
+            "title": "Nationwide Reach",
+            "text": "Orders delivered across Pakistan with Cash on Delivery available for peace of mind."
+          }
+        }
+      },
+      "block_order": [
+        "point_wholesale_sourcing",
+        "point_direct_to_consumer",
+        "point_nationwide_reach"
+      ],
       "settings": {
         "section_bg_style": "canvas",
         "section_bg_color": "#faf5f2",
@@ -745,12 +773,6 @@
         "point_text_color": "#6b5c65",
         "point_text_size": 14,
         "point_spacing": 18,
-        "point_1_title": "Wholesale Sourcing",
-        "point_1_text": "Products sourced through established wholesale channels with careful inventory handling.",
-        "point_2_title": "Direct-to-Consumer",
-        "point_2_text": "Enjoy accessible retail pricing on multi-brand beauty products without middleman markups.",
-        "point_3_title": "Nationwide Reach",
-        "point_3_text": "Orders delivered across Pakistan with Cash on Delivery available for peace of mind.",
         "button_1_label": "Shop All Products",
         "button_1_link": "shopify://collections/all",
         "button_1_style": "primary_rosewood",

@@ -21,7 +21,7 @@
   assign heading_size_mobile = section.settings.heading_size_mobile | default: 24
   assign heading_color = section.settings.heading_color | default: '#2C1E26'
   assign heading_letter_spacing = section.settings.heading_letter_spacing | default: 1.0
-  assign heading_margin_bottom = section.settings.heading_margin_bottom | default: 28
+  assign heading_margin_bottom = section.settings.heading_margin_bottom | default: 26
   
   assign subtitle = section.settings.subtitle
   assign subtitle_color = section.settings.subtitle_color | default: '#6B5C65'
@@ -33,11 +33,11 @@
   assign enable_edge_fade = section.settings.enable_edge_fade
   assign edge_fade_width = section.settings.edge_fade_width | default: 60
   
-  assign logo_max_h_desk = section.settings.logo_max_height_desktop | default: 46
-  assign logo_max_h_mob = section.settings.logo_max_height_mobile | default: 32
-  assign logo_max_w_desk = section.settings.logo_max_width_desktop | default: 160
-  assign item_spacing_desk = section.settings.item_spacing_desktop | default: 28
-  assign item_spacing_mob = section.settings.item_spacing_mobile | default: 16
+  assign logo_max_h_desk = section.settings.logo_max_height_desktop | default: 30
+  assign logo_max_h_mob = section.settings.logo_max_height_mobile | default: 22
+  assign logo_max_w_desk = section.settings.logo_max_width_desktop | default: 200
+  assign item_spacing_desk = section.settings.item_spacing_desktop | default: 36
+  assign item_spacing_mob = section.settings.item_spacing_mobile | default: 20
   assign hover_scale = section.settings.hover_scale | default: 105
   assign hover_effect = section.settings.hover_effect | default: 'scale_and_opacity'
   assign logo_filter = section.settings.logo_filter | default: 'none'
@@ -763,7 +763,7 @@
       "step": 5,
       "unit": "s",
       "label": "Scroll duration (seconds)",
-      "info": "Lower is faster, higher is slower and calmer. Allure default is 25s.",
+      "info": "Lower is faster, higher is slower and calmer. Recommended range is 25s–50s.",
       "default": 25
     },
     {
@@ -866,7 +866,7 @@
       "options": [
         {
           "value": "scale_and_opacity",
-          "label": "Scale & Subtle Dim (Allure Style)"
+          "label": "Scale & Subtle Opacity"
         },
         {
           "value": "scale",

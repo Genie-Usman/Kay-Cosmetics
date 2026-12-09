@@ -275,9 +275,22 @@
       ],
       "name": "t:names.footer",
       "settings": {
+        "background_color": "#2C1E26",
+        "heading_color": "#FFFFFF",
+        "text_color": "#E8DFE4",
+        "muted_text_color": "#D8C7D1",
+        "accent_color": "#BD7385",
+        "accent_hover_color": "#E8A2B1",
+        "show_top_divider": true,
+        "top_divider_color": "#EFE6E81F",
+        "top_divider_thickness": 1,
+        "heading_font": "body",
+        "heading_case": "uppercase",
+        "heading_size": "small",
+        "heading_letter_spacing": "loose",
+        "link_spacing": 8,
         "section_width": "page-width",
         "gap": 36,
-        "background_color": "#2C1E26",
         "padding-block-start": 48,
         "padding-block-end": 36
       }
@@ -319,11 +332,13 @@
       ],
       "name": "t:names.utilities",
       "settings": {
+        "background_color": "#2C1E26",
+        "text_color": "#C7B8C2",
+        "link_hover_color": "#BD7385",
         "section_width": "page-width",
         "gap": 24,
         "divider_thickness": 1,
         "divider_color": "#3F2D38",
-        "background_color": "#2C1E26",
         "padding-block-start": 20,
         "padding-block-end": 36
       }
