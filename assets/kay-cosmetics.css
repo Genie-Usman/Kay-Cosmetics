@@ -565,7 +565,9 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   fill: currentColor !important;
   opacity: 0.65 !important;
   transform: rotate(0deg) !important;
-  transition: transform 0.8s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 0.35s ease, color 0.3s ease !important;
+  transition: transform calc(var(--kay-mega-menu-open-duration, 460ms) * 0.8) cubic-bezier(0.22, 0.61, 0.36, 1),
+              opacity 0.28s ease,
+              color 0.25s ease !important;
 }
 
 .menu-list__list-item:hover .menu-list__disclosure-icon,
@@ -575,13 +577,13 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   color: var(--kc-rosewood, #BD7385) !important;
 }
 
-/* Tooltip Triangle Pointer (▲) - Silky smooth, synchronous glide */
+/* Tooltip Triangle Pointer (▲) - Synced smooth glide */
 .menu-list__trigger::after {
   content: '';
   position: absolute;
   bottom: -1px;
   left: 50%;
-  transform: translateX(-50%) translateY(-6px);
+  transform: translate3d(-50%, 6px, 0);
   width: 0;
   height: 0;
   border-left: 9px solid transparent;
@@ -591,15 +593,15 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   pointer-events: none;
   opacity: 0;
   filter: drop-shadow(0 -2px 2px rgba(44, 30, 38, 0.04));
-  transition: opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity calc(var(--kay-mega-menu-close-duration, 359ms) * 0.8) cubic-bezier(0.4, 0, 0.2, 1),
+              transform calc(var(--kay-mega-menu-close-duration, 359ms) * 0.8) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .menu-list__list-item:where(:has([aria-expanded='true']), :hover):has(.menu-list__submenu) .menu-list__trigger::after {
   opacity: 1 !important;
-  transform: translateX(-50%) translateY(0) !important;
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.05s,
-              transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0.05s !important;
+  transform: translate3d(-50%, 0, 0) !important;
+  transition: opacity calc(var(--kay-mega-menu-open-duration, 460ms) * 0.78) cubic-bezier(0.22, 0.61, 0.36, 1) 40ms,
+              transform calc(var(--kay-mega-menu-open-duration, 460ms) * 0.78) cubic-bezier(0.22, 0.61, 0.36, 1) 40ms !important;
 }
 
 /* Underlay override so bottom row stays pink and megamenu floats as a tooltip card */
@@ -613,7 +615,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   box-shadow: none !important;
 }
 
-/* Floating Tooltip Submenu Container - Smooth Opening & Closing Glide */
+/* Floating Editorial Submenu Container - Smooth Curtain Unfurl & Retract */
 #header-component .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu {
   position: absolute !important;
   top: 100% !important;
@@ -621,38 +623,73 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   right: 0 !important;
   width: 100% !important;
   margin: 0 !important;
-  clip-path: none !important;
   background: transparent !important;
   padding: 0 !important;
   z-index: calc(var(--layer-header-menu, 12) + 1) !important;
   visibility: hidden !important;
   opacity: 0 !important;
-  transform: translate3d(0, -10px, 0) !important;
+  clip-path: inset(0% 0% 100% 0%) !important;
+  transform: none !important;
   pointer-events: none !important;
-  transition: opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-              visibility 0s linear 0.28s !important;
+  transition: clip-path var(--kay-mega-menu-close-duration, 359ms) cubic-bezier(0.4, 0, 0.2, 1),
+              opacity calc(var(--kay-mega-menu-close-duration, 359ms) * 0.82) ease-in 40ms,
+              visibility 0s linear var(--kay-mega-menu-close-duration, 359ms) !important;
 }
 
-/* Reveal Tooltip Megamenu on hover or expanded */
+/* Reveal Submenu on hover or keyboard/click expanded */
 #header-component .menu-list__list-item:where(:has([aria-expanded='true']), :hover) > .menu-list__submenu,
 #header-component .menu-list__submenu:hover {
+  z-index: calc(var(--layer-header-menu, 12) + 2) !important;
   visibility: visible !important;
   opacity: 1 !important;
-  transform: translate3d(0, 0, 0) !important;
+  clip-path: inset(0% 0% -25% 0%) !important;
   pointer-events: auto !important;
-  transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.03s,
-              transform 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.03s,
+  transition: clip-path var(--kay-mega-menu-open-duration, 460ms) cubic-bezier(0.22, 0.61, 0.36, 1),
+              opacity calc(var(--kay-mega-menu-open-duration, 460ms) * 0.72) ease-out,
               visibility 0s linear 0s !important;
 }
 
+/* Editorial Content Glide Inside Curtain */
+#header-component .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu .mega-menu {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0);
+  transition: opacity calc(var(--kay-mega-menu-close-duration, 359ms) * 0.72) ease-in,
+              transform calc(var(--kay-mega-menu-close-duration, 359ms) * 0.72) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+#header-component .menu-list__list-item:where(:has([aria-expanded='true']), :hover) > .menu-list__submenu .mega-menu,
+#header-component .menu-list__submenu:hover .mega-menu {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity calc(var(--kay-mega-menu-open-duration, 460ms) * 0.85) ease-out 50ms,
+              transform var(--kay-mega-menu-open-duration, 460ms) cubic-bezier(0.22, 0.61, 0.36, 1) 30ms;
+}
+
+/* Reduced motion: disable curtain/slide movement while preserving a gentle opacity crossfade */
 @media (prefers-reduced-motion: reduce) {
-  #header-component .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu,
+  #header-component .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu {
+    clip-path: none !important;
+    transition: opacity 180ms ease,
+                visibility 0s linear 180ms !important;
+  }
+
   #header-component .menu-list__list-item:where(:has([aria-expanded='true']), :hover) > .menu-list__submenu,
-  #header-component .menu-list__submenu:hover,
+  #header-component .menu-list__submenu:hover {
+    clip-path: none !important;
+    transition: opacity 180ms ease,
+                visibility 0s linear 0s !important;
+  }
+
+  #header-component .menu-list__list-item:where(:not([slot='overflow'])) > .menu-list__submenu .mega-menu,
+  #header-component .menu-list__list-item:where(:has([aria-expanded='true']), :hover) > .menu-list__submenu .mega-menu,
+  #header-component .menu-list__submenu:hover .mega-menu {
+    transform: none;
+    transition: opacity 180ms ease;
+  }
+
   #header-component .menu-list__trigger::after {
-    transition-duration: 0.01ms !important;
-    transition-delay: 0s !important;
+    transform: translate3d(-50%, 0, 0) !important;
+    transition: opacity 180ms ease !important;
   }
 }
 

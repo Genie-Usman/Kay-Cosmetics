@@ -185,6 +185,7 @@
         "flat_links_per_column": 5,
         "mega_menu_bg": "#FFFFFF",
         "mega_menu_heading_font": "serif",
+        "mega_menu_transition_speed": 460,
         "promo_card_bg": "#FFFFFF",
         "promo_badge_color": "#964B5E",
         "show_country": false,
