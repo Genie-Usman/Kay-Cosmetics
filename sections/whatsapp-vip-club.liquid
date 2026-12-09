@@ -1,12 +1,11 @@
-{% doc %}
+{%- comment -%}
   Customer Care & VIP Club Section for Kay Cosmetics.
   Refined luxury beauty styling with an integrated pill form,
   balanced proportions, member perks, and optional WhatsApp concierge.
   Fully configurable through Shopify Theme Editor settings.
-{% enddoc %}
+{%- endcomment -%}
 
 {% liquid
-  assign section_id = section.id | replace: '-', '_'
   assign card_max_width = section.settings.card_max_width | default: 'page_width'
   assign layout_align = section.settings.layout_alignment | default: 'center'
   assign card_bg_style = section.settings.card_bg_style | default: 'luxury_gradient'

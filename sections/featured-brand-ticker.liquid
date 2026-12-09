@@ -166,7 +166,7 @@
                 | image_tag:
                   class: 'brand-ticker__img',
                   alt: brand_name,
-                  loading: 'eager',
+                  loading: 'lazy',
                   widths: '160, 240, 320, 400',
                   style: item_style
               }}
@@ -175,7 +175,9 @@
                 src="{{ asset_img | asset_url }}"
                 alt="{{ brand_name }}"
                 class="brand-ticker__img"
-                loading="eager"
+                loading="lazy"
+                width="160"
+                height="40"
                 {% if cdn_img != blank %}data-fallback="{{ cdn_img }}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('onerror');}"{% endif %}
                 {% if item_style != blank %}style="{{ item_style }}"{% endif %}
               >

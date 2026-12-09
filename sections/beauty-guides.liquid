@@ -1,11 +1,10 @@
-{% doc %}
+{%- comment -%}
   Beauty & Shopping Guides section for Kay Cosmetics.
   Supports linking to native Shopify blog articles or custom curated guide cards.
   Fully configurable through Shopify Theme Editor settings.
-{% enddoc %}
+{%- endcomment -%}
 
 {% liquid
-  assign section_id = section.id | replace: '-', '_'
   assign bg_style = section.settings.section_bg_style | default: 'canvas'
   assign header_align = section.settings.header_alignment | default: 'left'
   

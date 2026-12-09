@@ -1,8 +1,8 @@
-{% doc %}
+{%- comment -%}
   Featured Brands section for Kay Cosmetics.
   Supports both the Editorial Banner Slider (Swiper) and Compact Logo Grid.
   Features wide campaign banners, custom colored bottom callout bars, and smooth touch-swipe.
-{% enddoc %}
+{%- endcomment -%}
 
 <script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
 
@@ -236,7 +236,7 @@
             assign brand_name = 'Brand Name'
           endif
 
-          assign tagline = block.settings.headline | default: block.settings.tagline
+          assign tagline = block.settings.headline
           assign link = block.settings.link
           if link == blank and collection != blank
             assign link = collection.url

@@ -1,11 +1,10 @@
-{% doc %}
+{%- comment -%}
   Trust Features ("Why Kay Cosmetics") section.
   Communicates genuine wholesale background, nationwide delivery,
   and Cash on Delivery with full merchant styling and responsive layouts.
-{% enddoc %}
+{%- endcomment -%}
 
 {% liquid
-  assign section_id = section.id | replace: '-', '_'
   assign bg_style = section.settings.section_bg_style | default: 'canvas'
   assign header_align = section.settings.header_alignment | default: 'left'
   assign eyebrow_style = section.settings.eyebrow_style | default: 'uppercase'

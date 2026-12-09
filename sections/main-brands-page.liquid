@@ -1,10 +1,10 @@
-{% doc %}
+{%- comment -%}
   Main Brands Directory section for Kay Cosmetics.
   Displays an A-Z directory of brands automatically pulled from collections
   with the `custom.collection_type` metafield set to 'Brand',
   along with optional merchant-curated brand blocks, real-time live search,
   and alphabet quick navigation.
-{% enddoc %}
+{%- endcomment -%}
 
 {% liquid
   assign section_id = section.id | replace: '-', '_'

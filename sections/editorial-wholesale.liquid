@@ -1,11 +1,10 @@
-{% doc %}
+{%- comment -%}
   About / Wholesale Heritage section for Kay Cosmetics.
   Highlights the brand's authentic wholesale background and expansion into D2C.
   Fully configurable through Shopify Theme Editor settings.
-{% enddoc %}
+{%- endcomment -%}
 
 {% liquid
-  assign section_id = section.id | replace: '-', '_'
   assign bg_style = section.settings.section_bg_style | default: 'canvas'
   assign card_style = section.settings.card_style | default: 'seamless'
   assign image_pos = section.settings.image_position | default: 'left'
@@ -932,7 +931,8 @@
       "type": "color",
       "id": "button_2_bg_color",
       "label": "Button 2 Custom Background",
-      "default": "#BD7385"
+      "default": "#BD7385",
+      "alpha": true
     },
     {
       "type": "color",
