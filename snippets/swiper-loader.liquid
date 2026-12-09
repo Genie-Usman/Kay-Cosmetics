@@ -1,0 +1,49 @@
+{%- doc -%}
+  Ensures Swiper CSS and JS are loaded at most once per page when a Swiper-powered section is present.
+  Exposes `window.KayEnsureSwiper(callback)` so sections initialize without duplicating script/stylesheet tags.
+{%- enddoc -%}
+<script>
+  if (!window.KayEnsureSwiper) {
+    window.__kaySwiperQueue = window.__kaySwiperQueue || [];
+    window.KayEnsureSwiper = function (cb) {
+      if (typeof window.Swiper !== 'undefined') {
+        cb();
+        return;
+      }
+      window.__kaySwiperQueue.push(cb);
+      if (window.__kaySwiperLoading) return;
+      window.__kaySwiperLoading = true;
+
+      var cssUrl = {{ 'swiper-bundle.min.css' | asset_url | json }};
+      var jsUrl = {{ 'swiper-bundle.min.js' | asset_url | json }};
+
+      if (!document.querySelector('link[href*="swiper-bundle.min.css"]')) {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = cssUrl;
+        document.head.appendChild(link);
+      }
+
+      function flushQueue() {
+        window.__kaySwiperLoading = false;
+        var queue = window.__kaySwiperQueue.splice(0);
+        for (var i = 0; i < queue.length; i++) {
+          try { queue[i](); } catch (err) { /* ignore individual section init errors */ }
+        }
+      }
+
+      var existingScript = document.querySelector('script[src*="swiper-bundle.min.js"]');
+      if (existingScript) {
+        existingScript.addEventListener('load', flushQueue, { once: true });
+        return;
+      }
+
+      var script = document.createElement('script');
+      script.src = jsUrl;
+      script.defer = true;
+      script.onload = flushQueue;
+      script.onerror = function () { window.__kaySwiperLoading = false; };
+      document.head.appendChild(script);
+    };
+  }
+</script>

@@ -1,12 +1,35 @@
+{%- liquid
+  assign preloaded_font_urls = '|'
+-%}
 {%- unless settings.type_body_font.system? -%}
-  {{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', fetchpriority: 'low' }}
-{%- endunless -%}
-{%- unless settings.type_subheading_font.system? -%}
-  {{ settings.type_subheading_font | font_url | preload_tag: as: 'font', type: 'font/woff2', fetchpriority: 'low' }}
+  {%- assign body_font_url = settings.type_body_font | font_url -%}
+  {%- assign body_token = body_font_url | prepend: '|' | append: '|' -%}
+  {%- unless preloaded_font_urls contains body_token -%}
+    {%- assign preloaded_font_urls = preloaded_font_urls | append: body_font_url | append: '|' -%}
+    {{ body_font_url | preload_tag: as: 'font', type: 'font/woff2' }}
+  {%- endunless -%}
 {%- endunless -%}
 {%- unless settings.type_heading_font.system? -%}
-  {{ settings.type_heading_font | font_url | preload_tag: as: 'font', type: 'font/woff2', fetchpriority: 'low' }}
+  {%- assign heading_font_url = settings.type_heading_font | font_url -%}
+  {%- assign heading_token = heading_font_url | prepend: '|' | append: '|' -%}
+  {%- unless preloaded_font_urls contains heading_token -%}
+    {%- assign preloaded_font_urls = preloaded_font_urls | append: heading_font_url | append: '|' -%}
+    {{ heading_font_url | preload_tag: as: 'font', type: 'font/woff2' }}
+  {%- endunless -%}
+{%- endunless -%}
+{%- unless settings.type_subheading_font.system? -%}
+  {%- assign subheading_font_url = settings.type_subheading_font | font_url -%}
+  {%- assign subheading_token = subheading_font_url | prepend: '|' | append: '|' -%}
+  {%- unless preloaded_font_urls contains subheading_token -%}
+    {%- assign preloaded_font_urls = preloaded_font_urls | append: subheading_font_url | append: '|' -%}
+    {{ subheading_font_url | preload_tag: as: 'font', type: 'font/woff2' }}
+  {%- endunless -%}
 {%- endunless -%}
 {%- unless settings.type_accent_font.system? -%}
-  {{ settings.type_accent_font | font_url | preload_tag: as: 'font', type: 'font/woff2', fetchpriority: 'low' }}
+  {%- assign accent_font_url = settings.type_accent_font | font_url -%}
+  {%- assign accent_token = accent_font_url | prepend: '|' | append: '|' -%}
+  {%- unless preloaded_font_urls contains accent_token -%}
+    {%- assign preloaded_font_urls = preloaded_font_urls | append: accent_font_url | append: '|' -%}
+    {{ accent_font_url | preload_tag: as: 'font', type: 'font/woff2' }}
+  {%- endunless -%}
 {%- endunless -%}

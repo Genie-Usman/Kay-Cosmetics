@@ -94,12 +94,11 @@
         })();
 
         /**
-         * Transparent-header rules consume the measured heights at first paint on every
-         * template, so the transparent case opts in globally here instead of per-section.
+         * Measure header heights immediately after #header-group parses on all pages so
+         * `--header-height` and `--header-group-height` do not jump from the 60px CSS fallback
+         * to the two-row header height (~128px) once deferred header.js loads.
          */
-        if (document.querySelector('#header-component')?.hasAttribute('transparent')) {
-          measureHeaderHeights();
-        }
+        measureHeaderHeights();
 
         /**
          * Sets `--top-row-height`, consumed by the header underlays and submenus. Deferred to a

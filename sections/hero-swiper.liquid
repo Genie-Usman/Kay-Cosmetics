@@ -4,8 +4,7 @@
   Inherits theme typography, respects store color palette, fully responsive.
 {%- endcomment -%}
 
-{{ 'swiper-bundle.min.css' | asset_url | stylesheet_tag }}
-<script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
+{%- render 'swiper-loader' -%}
 
 {%- liquid
   assign section_id = section.id
@@ -712,8 +711,8 @@
 
   {% if arrows_desktop_only %}
     @media screen and (max-width: 989px) {
-      .hero-swiper__nav {
-        display: none !important;
+      #HeroSwiper-{{ section_id }} .hero-swiper__nav {
+        display: none;
       }
     }
   {% endif %}
@@ -1060,9 +1059,10 @@
       if (!el) return;
 
       if (typeof Swiper === 'undefined') {
-        if (retries < MAX_RETRIES && !signal.aborted) {
-          retries += 1;
-          retryTimer = setTimeout(setupSwiper, 50);
+        if (!signal.aborted && typeof window.KayEnsureSwiper === 'function') {
+          window.KayEnsureSwiper(function () {
+            if (!signal.aborted) setupSwiper();
+          });
         }
         return;
       }

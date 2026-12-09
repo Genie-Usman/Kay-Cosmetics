@@ -4,7 +4,7 @@
   Features wide campaign banners, custom colored bottom callout bars, and smooth touch-swipe.
 {%- endcomment -%}
 
-<script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
+{%- render 'swiper-loader' -%}
 
 {% liquid
   assign section_id = section.id | replace: '-', '_'
@@ -720,9 +720,10 @@
       if (!container) return;
 
       if (typeof Swiper === 'undefined') {
-        if (retries < MAX_RETRIES && !signal.aborted) {
-          retries += 1;
-          retryTimer = setTimeout(initBrandSwiper, 60);
+        if (!signal.aborted && typeof window.KayEnsureSwiper === 'function') {
+          window.KayEnsureSwiper(function () {
+            if (!signal.aborted) initBrandSwiper();
+          });
         }
         return;
       }

@@ -278,6 +278,13 @@
   defer="defer"
 ></script>
 
+{% if template.name == 'index' %}
+  <script
+    src="{{ 'swiper-bundle.min.js' | asset_url }}"
+    defer="defer"
+  ></script>
+{% endif %}
+
 <script>
   const supportsNativePopover = 'popover' in HTMLElement.prototype;
   const Theme = {

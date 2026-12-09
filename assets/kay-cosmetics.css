@@ -287,352 +287,9 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Editorial Wholesale Heritage (Styles consolidated in sections/editorial-wholesale.liquid)
+   Section-Scoped Styles Consolidated in sections/*.liquid:
+   editorial-wholesale, trust-features, beauty-guides, whatsapp-vip-club
    -------------------------------------------------------------------------- */
-
-/* --------------------------------------------------------------------------
-   Trust Features ("Why Kay Cosmetics" — Yozo Warm Ribbon Treatment)
-   -------------------------------------------------------------------------- */
-.trust-features-section {
-  position: relative;
-  background-color: var(--yozo-canvas, #FAF5F2);
-}
-
-.trust-features-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--tf-card-gap, 16px);
-}
-
-@media screen and (max-width: 1024px) {
-  .trust-features-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media screen and (max-width: 640px) {
-  .trust-features-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-}
-
-.trust-feature-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: var(--tf-card-padding, 22px);
-  background: var(--tf-card-bg, #FFFFFF);
-  border: 1px solid var(--tf-card-border, #EFE6E8);
-  border-radius: var(--tf-card-radius, 16px);
-  box-shadow: 0 4px 18px -4px rgba(44, 30, 38, 0.05);
-  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.trust-feature-card:hover {
-  border-color: var(--yozo-rosewood, #BD7385);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 26px -6px rgba(189, 115, 133, 0.16);
-}
-
-.trust-feature-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 12px;
-  background: var(--tf-icon-bg, #FDF2F4);
-  border: 1px solid var(--tf-icon-border, #F3D8DF);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--tf-icon-color, #BD7385);
-  transition: transform 0.25s ease;
-}
-
-.trust-feature-title {
-  font-family: var(--font-heading--family), serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--yozo-plum-dark, #2C1E26);
-  margin: 0;
-  line-height: 1.35;
-}
-
-.trust-feature-desc {
-  font-family: var(--font-body--family), sans-serif;
-  font-size: 0.8125rem;
-  color: var(--yozo-text-muted, #6B5C65);
-  line-height: 1.5;
-  margin: 0;
-}
-
-/* --------------------------------------------------------------------------
-   Beauty & Shopping Guides
-   -------------------------------------------------------------------------- */
-.guides-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-@media screen and (max-width: 860px) {
-  .guides-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-}
-
-.guide-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--yozo-card-bg, #FFFFFF);
-  border: 1px solid var(--yozo-border-subtle, #EFE6E8);
-  border-radius: 12px;
-  overflow: hidden;
-  text-decoration: none;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.guide-card:hover {
-  border-color: var(--yozo-rosewood, #BD7385);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 28px -4px rgba(44, 30, 38, 0.08), 0 2px 8px rgba(44, 30, 38, 0.04);
-}
-
-.guide-card__media {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background-color: var(--yozo-pastel-peach, #FBF1ED);
-  overflow: hidden;
-}
-
-.guide-card:nth-child(2) .guide-card__media {
-  background-color: var(--yozo-pastel-lilac, #F5F0FB);
-}
-
-.guide-card:nth-child(3) .guide-card__media {
-  background-color: var(--yozo-pastel-blue, #EBF3F8);
-}
-
-.guide-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.guide-card:hover .guide-card__media img {
-  transform: scale(1.035);
-}
-
-.guide-card__content {
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex-grow: 1;
-}
-
-.guide-card__tag {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--yozo-rosewood, #BD7385);
-  margin-bottom: 2px;
-}
-
-.guide-card__title {
-  font-family: var(--font-heading--family), serif;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  color: var(--yozo-plum-dark, #2C1E26);
-  line-height: 1.32;
-  letter-spacing: -0.015em;
-  margin: 0;
-  transition: color 0.25s ease;
-}
-
-.guide-card:hover .guide-card__title {
-  color: var(--yozo-rosewood, #BD7385);
-}
-
-.guide-card__summary {
-  font-size: 0.84375rem;
-  color: var(--yozo-text-muted, #6B5C65);
-  line-height: 1.55;
-  letter-spacing: -0.005em;
-  margin: 0;
-  flex-grow: 1;
-}
-
-.guide-card__read-more {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--yozo-rosewood, #BD7385);
-  margin-top: 8px;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.guide-card__read-more-arrow {
-  display: inline-block;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.guide-card:hover .guide-card__read-more {
-  color: var(--yozo-rosewood-hover, #A75D6F);
-}
-
-.guide-card:hover .guide-card__read-more-arrow {
-  transform: translateX(4px);
-}
-
-/* --------------------------------------------------------------------------
-   Customer Care & Updates (WhatsApp & Yozo Wisteria Lilac Frame)
-   -------------------------------------------------------------------------- */
-.whatsapp-card-frame {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  gap: clamp(24px, 4vw, 48px);
-  align-items: center;
-  padding: clamp(24px, 4vw, var(--wcard-padding, 40px));
-  background: var(--wcard-bg, linear-gradient(135deg, #FAF4FC 0%, #F5ECF8 50%, #EFE5F6 100%));
-  border: 1px solid var(--wcard-border-color, #E6DCF2);
-  border-radius: var(--wcard-radius, 18px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85),
-              0 16px 40px -12px rgba(44, 30, 38, 0.06),
-              0 2px 6px rgba(44, 30, 38, 0.02);
-}
-
-@media screen and (max-width: 860px) {
-  .whatsapp-card-frame {
-    grid-template-columns: 1fr;
-    gap: 22px;
-    padding: clamp(20px, 4vw, 28px);
-  }
-}
-
-.whatsapp-actions-box {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-}
-
-.whatsapp-direct-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 46px;
-  padding: 12px 22px;
-  background-color: #25D366;
-  color: #FFFFFF;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-.whatsapp-direct-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(44, 30, 38, 0.12);
-}
-
-.vip-divider {
-  display: flex;
-  align-items: center;
-  text-align: center;
-  color: var(--yozo-text-subdued, #94848D);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin: 2px 0;
-}
-
-.vip-divider::before,
-.vip-divider::after {
-  content: '';
-  flex: 1;
-  border-bottom: 1px solid rgba(44, 30, 38, 0.1);
-}
-
-.vip-divider:not(:empty)::before {
-  margin-right: 12px;
-}
-
-.vip-divider:not(:empty)::after {
-  margin-left: 12px;
-}
-
-.vip-email-form {
-  display: flex;
-  align-items: stretch;
-  gap: 8px;
-  width: 100%;
-}
-
-@media screen and (max-width: 480px) {
-  .vip-email-form {
-    flex-direction: column;
-  }
-}
-
-.vip-email-input {
-  flex: 1;
-  min-height: 46px;
-  padding: 12px 18px;
-  border: 1px solid #EAE0E8;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  color: var(--yozo-plum-dark, #2C1E26);
-  background: var(--yozo-canvas, #FAF5F2);
-  outline: none;
-  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
-  letter-spacing: -0.01em;
-}
-
-.vip-email-input::placeholder {
-  color: #94848D;
-  opacity: 0.9;
-}
-
-.vip-email-input:focus {
-  border-color: var(--yozo-rosewood, #BD7385);
-  background-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(189, 115, 133, 0.12);
-}
-
-.vip-email-form button,
-.vip-submit-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 12px 24px;
-  border-radius: 6px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  background-color: var(--yozo-rosewood, #BD7385) !important;
-  color: #FFFFFF !important;
-  border: 1px solid var(--yozo-rosewood, #BD7385) !important;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.vip-email-form button:hover,
-.vip-submit-btn:hover {
-  background-color: var(--yozo-rosewood-hover, #A75D6F) !important;
-  border-color: var(--yozo-rosewood-hover, #A75D6F) !important;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(189, 115, 133, 0.28);
-}
 
 /* --------------------------------------------------------------------------
    Footer Polish (Harmonized with Theme Settings)
@@ -909,7 +566,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   border-left: 9px solid transparent;
   border-right: 9px solid transparent;
   border-bottom: 9px solid var(--kay-mega-menu-bg, var(--color-background, #FFFFFF));
-  z-index: calc(var(--layer-header-menu, 12) + 4);
+  z-index: calc(var(--layer-header-menu, 12) + 3);
   pointer-events: none;
   opacity: 0;
   filter: drop-shadow(0 -2px 2px rgba(44, 30, 38, 0.04));
@@ -946,7 +603,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   clip-path: none !important;
   background: transparent !important;
   padding: 0 !important;
-  z-index: calc(var(--layer-header-menu, 100) + 20) !important;
+  z-index: calc(var(--layer-header-menu, 12) + 2) !important;
   visibility: hidden !important;
   opacity: 0 !important;
   transform: translateY(-8px) !important;
@@ -954,7 +611,6 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   transition: opacity 0.38s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
               visibility 0s linear 0.38s !important;
-  will-change: opacity, transform !important;
 }
 
 /* Reveal Tooltip Megamenu on hover or expanded */
@@ -1397,7 +1053,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   box-sizing: border-box;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, border-radius 0.15s ease;
   position: relative;
-  z-index: 1001;
+  z-index: calc(var(--layer-header-menu, 12) + 3);
 }
 
 .header-search-bar__pill:hover,
@@ -1514,7 +1170,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   border-bottom-left-radius: 6px !important;
   border-bottom-right-radius: 6px !important;
   box-shadow: 0 16px 36px rgba(44, 30, 38, 0.12), 0 2px 8px rgba(44, 30, 38, 0.04) !important;
-  z-index: 1000 !important;
+  z-index: calc(var(--layer-header-menu, 12) + 2) !important;
   overflow: hidden !important;
   box-sizing: border-box !important;
   animation: searchDropdownFadeIn 0.16s ease-out;
@@ -1920,7 +1576,6 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
               box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.6s ease;
   box-sizing: border-box;
-  will-change: transform, box-shadow;
   transform: none;
 }
 
@@ -1941,7 +1596,6 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
 }
 
 /* Full-bleed Top Image / Media Gallery */
-.product-card .product-grid__card > _product-card-gallery,
 .product-card .product-grid__card > .card-gallery,
 .product-card .product-grid__card > slideshow-component {
   width: 100%;
@@ -2031,7 +1685,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   content: '' !important;
   position: absolute !important;
   top: 0 !important;
-  left: -140%;
+  left: 0;
   width: 80% !important;
   height: 100% !important;
   background: linear-gradient(
@@ -2042,11 +1696,10 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
     rgba(255, 255, 255, 0.15) 65%,
     transparent 85%
   ) !important;
-  transform: skewX(-20deg) translateZ(0) !important;
+  transform: translate3d(-175%, 0, 0) skewX(-20deg);
   pointer-events: none !important;
   z-index: 5 !important;
   opacity: 0;
-  will-change: left, opacity;
 }
 
 .product-card:hover .card-gallery--sheen::after,
@@ -2061,7 +1714,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
 
 @keyframes luminous-sheen-sweep {
   0% {
-    left: -130%;
+    transform: translate3d(-165%, 0, 0) skewX(-20deg);
     opacity: 0;
   }
   20% {
@@ -2071,7 +1724,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
     opacity: 1;
   }
   100% {
-    left: 150%;
+    transform: translate3d(250%, 0, 0) skewX(-20deg);
     opacity: 0;
   }
 }
@@ -2087,7 +1740,6 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   object-fit: cover !important;
   width: 100% !important;
   backface-visibility: hidden !important;
-  will-change: filter !important;
 }
 
 .product-card:hover .card-gallery__image,
@@ -2492,140 +2144,4 @@ button[id^='BuyButtons-ProductSubmitButton-']:hover {
 
 .product-card-btn .product-card-btn__added {
   display: none !important;
-}
-
-
-
-
-/* ==========================================================================
-   Editorial Wholesale Heritage Section (Kay Cosmetics Design System)
-   ========================================================================== */
-
-.editorial-wholesale-section {
-  position: relative;
-  background-color: var(--yozo-canvas, #FAF5F2);
-  color: var(--yozo-text-body, #574A52);
-}
-
-.editorial-card-wrapper {
-  display: grid;
-  align-items: center;
-}
-
-.editorial-image-frame {
-  position: relative;
-  border-radius: 16px;
-  overflow: hidden;
-  background-color: var(--yozo-pastel-peach, #FBF1ED);
-}
-
-.editorial-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.editorial-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.editorial-eyebrow {
-  display: inline-block;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--yozo-rosewood, #BD7385);
-  margin-bottom: 8px;
-}
-
-.editorial-title {
-  font-family: var(--font-heading--family), serif;
-  color: var(--yozo-plum-dark, #2C1E26);
-  line-height: 1.22;
-  letter-spacing: -0.015em;
-  margin: 0 0 14px 0;
-}
-
-.editorial-body {
-  color: var(--yozo-text-body, #574A52);
-  font-size: 0.9375rem;
-  line-height: 1.62;
-  letter-spacing: -0.01em;
-  margin: 0;
-}
-
-.editorial-divider {
-  width: 100%;
-  height: 0;
-  border: none !important;
-  border-top: 1px solid var(--yozo-border-subtle, #EFE6E8) !important;
-  margin: 22px 0 20px 0;
-}
-
-.editorial-points-list {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  margin-bottom: 26px;
-  border: none !important;
-  border-top: none !important;
-  padding-top: 0 !important;
-}
-
-.editorial-point {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.editorial-point__title {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--yozo-plum-dark, #2C1E26);
-  letter-spacing: -0.01em;
-  margin: 0 0 4px 0;
-  line-height: 1.35;
-}
-
-.editorial-point__text {
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--yozo-text-muted, #6B5C65);
-  margin: 0;
-  letter-spacing: -0.005em;
-}
-
-.editorial-cta-group {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-
-.editorial-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 24px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 6px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  background-color: var(--yozo-rosewood, #BD7385);
-  color: #FFFFFF;
-  border: 1px solid var(--yozo-rosewood, #BD7385);
-}
-
-.editorial-btn:hover {
-  background-color: var(--yozo-rosewood-hover, #A75D6F);
-  border-color: var(--yozo-rosewood-hover, #A75D6F);
-  color: #FFFFFF;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(189, 115, 133, 0.3);
 }

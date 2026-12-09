@@ -325,14 +325,12 @@
     visibility: hidden !important;
     transition: opacity var(--gallery-anim-duration, 0.5s) cubic-bezier(0.16, 1, 0.3, 1),
                 visibility 0s linear var(--gallery-anim-duration, 0.5s) !important;
-    will-change: opacity, transform !important;
     backface-visibility: hidden !important;
     -webkit-backface-visibility: hidden !important;
   }
 
   .card-gallery__secondary-image img {
     transform-origin: center center;
-    will-change: transform;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
   }
@@ -381,7 +379,6 @@
     transition: opacity var(--gallery-anim-duration, 0.38s) cubic-bezier(0.33, 0, 0, 1),
                 transform var(--gallery-anim-duration, 0.38s) cubic-bezier(0.33, 0, 0, 1),
                 visibility 0s linear var(--gallery-anim-duration, 0.38s) !important;
-    will-change: opacity, transform !important;
     backface-visibility: hidden !important;
     -webkit-backface-visibility: hidden !important;
   }
@@ -438,7 +435,6 @@
     transform: none !important;
     transition: opacity var(--gallery-anim-duration, 0.35s) cubic-bezier(0.16, 1, 0.3, 1),
                 visibility 0s linear var(--gallery-anim-duration, 0.35s);
-    will-change: opacity;
   }
   .card-gallery--anim-second_image_reveal .card-gallery__secondary-image img,
   .card-gallery--anim-second_image_reveal .card-gallery__primary-image img {
@@ -467,7 +463,6 @@
   /* 3. Animation: Pulse main image (zoom_image) */
   .card-gallery--anim-zoom_image .card-gallery__primary-image img {
     transform-origin: center center;
-    will-change: transform;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
   }
@@ -702,61 +697,3 @@
     }
   }
 {% endstylesheet %}
-
-<script>
-  if (!window._initKayCardZoomCourse) {
-    window._initKayCardZoomCourse = true;
-    (function() {
-      function attachZoomCourse() {
-        const wrappers = document.querySelectorAll('.card-gallery__media-wrapper');
-        wrappers.forEach(function(wrapper) {
-          if (wrapper._zoomCourseAttached) return;
-          wrapper._zoomCourseAttached = true;
-
-          const rootElements = [
-            wrapper.closest('.resource-list__item'),
-            wrapper.closest('.product-grid__item'),
-            wrapper.closest('product-card'),
-            wrapper
-          ].filter(Boolean);
-
-          let isHovered = false;
-
-          function onEnter() {
-            if (isHovered) return;
-            isHovered = true;
-            wrapper.classList.remove('card-gallery--zoom-out');
-            wrapper.classList.add('card-gallery--active');
-          }
-
-          function onLeave(e) {
-            const stillInside = rootElements.some(function(el) {
-              return (e && e.relatedTarget && el.contains(e.relatedTarget));
-            });
-            if (stillInside) return;
-
-            isHovered = false;
-            wrapper.classList.remove('card-gallery--active');
-            wrapper.classList.add('card-gallery--zoom-out');
-          }
-
-          rootElements.forEach(function(el) {
-            el.addEventListener('mouseenter', onEnter);
-            el.addEventListener('mouseleave', onLeave);
-          });
-        });
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', attachZoomCourse);
-      } else {
-        attachZoomCourse();
-      }
-
-      document.addEventListener('shopify:section:load', attachZoomCourse);
-      if ('MutationObserver' in window) {
-        new MutationObserver(attachZoomCourse).observe(document.body, { childList: true, subtree: true });
-      }
-    })();
-  }
-</script>

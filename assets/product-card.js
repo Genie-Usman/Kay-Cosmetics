@@ -189,6 +189,9 @@ export class ProductCard extends ProductCardLink {
     }
   };
 
+  /** @type {ReturnType<typeof setTimeout> | undefined} */
+  #preloadTimer;
+
   connectedCallback() {
     super.connectedCallback();
 
@@ -202,9 +205,12 @@ export class ProductCard extends ProductCardLink {
     mediaQueryLarge.addEventListener('change', this.#handleQuickAdd);
 
     this.addEventListener('click', this.navigateToProduct);
+    this.addEventListener('pointerenter', this.#handleGalleryEnter);
+    this.addEventListener('pointerleave', this.#handleGalleryLeave);
 
     // Preload the next image on the slideshow to avoid white flashes on previewImage
-    setTimeout(() => {
+    this.#preloadTimer = setTimeout(() => {
+      this.#preloadTimer = undefined;
       if (this.refs.slideshow?.isNested) {
         this.#preloadNextPreviewImage();
       }
@@ -213,8 +219,33 @@ export class ProductCard extends ProductCardLink {
 
   disconnectedCallback() {
     super.disconnectedCallback();
+    if (this.#preloadTimer !== undefined) {
+      clearTimeout(this.#preloadTimer);
+      this.#preloadTimer = undefined;
+    }
+    this.removeEventListener(StandardEvents.productSelect, this.#handleProductSelect);
+    this.removeEventListener(SlideshowSelectEvent.eventName, this.#handleSlideshowSelect);
+    mediaQueryLarge.removeEventListener('change', this.#handleQuickAdd);
     this.removeEventListener('click', this.navigateToProduct);
+    this.removeEventListener('pointerenter', this.#fetchProductPageHandler);
+    this.removeEventListener('focusin', this.#fetchProductPageHandler);
+    this.removeEventListener('pointerenter', this.#handleGalleryEnter);
+    this.removeEventListener('pointerleave', this.#handleGalleryLeave);
   }
+
+  #handleGalleryEnter = () => {
+    const wrapper = this.querySelector('.card-gallery__media-wrapper');
+    if (!wrapper) return;
+    wrapper.classList.remove('card-gallery--zoom-out');
+    wrapper.classList.add('card-gallery--active');
+  };
+
+  #handleGalleryLeave = () => {
+    const wrapper = this.querySelector('.card-gallery__media-wrapper');
+    if (!wrapper) return;
+    wrapper.classList.remove('card-gallery--active');
+    wrapper.classList.add('card-gallery--zoom-out');
+  };
 
   #preloadNextPreviewImage() {
     const currentSlide = this.refs.slideshow?.slides?.[this.refs.slideshow?.current];

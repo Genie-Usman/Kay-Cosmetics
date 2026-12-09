@@ -3,7 +3,7 @@
   Supports playful Flower Badge Carousel, standard cards, and merchant styling.
 {%- endcomment -%}
 
-<script src="{{ 'swiper-bundle.min.js' | asset_url }}" defer="defer"></script>
+{%- render 'swiper-loader' -%}
 
 {% liquid
   assign section_id = section.id | replace: '-', '_'
@@ -594,9 +594,10 @@
       if (!container) return;
 
       if (typeof Swiper === 'undefined') {
-        if (retries < MAX_RETRIES && !signal.aborted) {
-          retries += 1;
-          retryTimer = setTimeout(initCatSwiper, 60);
+        if (!signal.aborted && typeof window.KayEnsureSwiper === 'function') {
+          window.KayEnsureSwiper(function () {
+            if (!signal.aborted) initCatSwiper();
+          });
         }
         return;
       }
