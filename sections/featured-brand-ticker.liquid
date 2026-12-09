@@ -184,8 +184,10 @@
                 src="{{ cdn_img }}"
                 alt="{{ brand_name }}"
                 class="brand-ticker__img"
-                loading="eager"
-                {% if cdn_img != blank %}data-fallback="{{ cdn_img }}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('onerror');}"{% endif %}
+                loading="lazy"
+                width="160"
+                height="40"
+                onerror="this.style.display='none';this.removeAttribute('onerror');"
                 {% if item_style != blank %}style="{{ item_style }}"{% endif %}
               >
             {% else %}

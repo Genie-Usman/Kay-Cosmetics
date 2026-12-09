@@ -47,6 +47,8 @@
         --hero-min-height-desktop: 680px;
       {% when 'fullscreen' %}
         --hero-min-height-desktop: calc(100vh - var(--header-height, 70px));
+      {% when 'adapt' %}
+        --hero-min-height-desktop: auto;
       {% when 'custom' %}
         --hero-min-height-desktop: {{ custom_height_desktop }}px;
       {% else %}

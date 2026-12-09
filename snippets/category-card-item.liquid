@@ -1,8 +1,29 @@
 {% doc %}
-  Renders an individual category item supporting Flower Badge (Scallop) and Classic Cards.
+  Renders an individual category item supporting Flower Badge (Scallop), Circle, and Classic Cards.
+
+  @param {object} block - The category block object
+  @param {string} [card_style] - Card layout style ('scallop_flower', 'circle', 'standard', 'minimal')
+  @param {string} [scallop_color_type] - Scallop color mode ('pink', 'rosewood', 'pastel_cycle', 'custom')
+  @param {string} [scallop_custom_color] - Custom color when scallop_color_type is 'custom'
+  @param {number} [forloop_index] - 1-based index for pastel cycling
+  @param {string} [img_ratio] - Media aspect ratio class suffix
+  @param {string} [img_fit] - Image object-fit class suffix
+  @param {boolean} [show_arrow] - Whether to show arrow beside title
+  @param {boolean} [show_tagline] - Whether to show optional tagline
+  @param {boolean} [show_count] - Whether to show product count
 {% enddoc %}
 
 {% liquid
+  assign card_style = card_style | default: 'scallop_flower'
+  assign scallop_color_type = scallop_color_type | default: 'rosewood'
+  assign scallop_custom_color = scallop_custom_color | default: '#BD7385'
+  assign forloop_index = forloop_index | default: 1
+  assign img_ratio = img_ratio | default: 'square'
+  assign img_fit = img_fit | default: 'cover'
+  assign show_arrow = show_arrow | default: false
+  assign show_tagline = show_tagline | default: false
+  assign show_count = show_count | default: false
+
   assign collection = block.settings.collection
   assign title = block.settings.title
   if title == blank and collection != blank
@@ -17,7 +38,7 @@
     assign link = collection.url
   endif
   if link == blank
-    assign link = '/collections/all'
+    assign link = routes.all_products_collection_url
   endif
 
   assign image = block.settings.image
@@ -32,7 +53,7 @@
     assign product_count = collection.all_products_count
   endif
 
-  # Calculate Scallop Badge Color
+  # Calculate Scallop / Circle Badge Color
   assign badge_color = '#FF5DA2'
   if block.settings.scallop_color_override != blank and block.settings.scallop_color_override != 'rgba(0,0,0,0)'
     assign badge_color = block.settings.scallop_color_override
@@ -40,7 +61,7 @@
     assign badge_color = '#BD7385'
   elsif scallop_color_type == 'custom'
     assign badge_color = scallop_custom_color
-  elsif scallop_color_type == 'pastel_rainbow'
+  elsif scallop_color_type == 'pastel_cycle' or scallop_color_type == 'pastel_rainbow'
     assign mod = forloop_index | modulo: 5
     if mod == 1
       assign badge_color = '#FF75A0'
@@ -54,12 +75,15 @@
       assign badge_color = '#79D2A6'
     endif
   endif
+
+  # Only map known assets that actually have transparent PNG counterparts
+  assign png_backed_assets = '|cat-concealer.jpg|cat-edp.jpg|cat-edt.jpg|cat-foundation.jpg|cat-lipstick.jpg|cat-nailpolish.jpg|cat-shampoo.jpg|'
 %}
 
 {% if card_style == 'scallop_flower' %}
   <a href="{{ link }}" class="category-card category-card--scallop-flower" {{ block.shopify_attributes }}>
     <div class="category-card__scallop-frame" style="--scallop-fill: {{ badge_color }};">
-      <svg class="category-card__scallop-svg" viewBox="0 0 200 200" fill="currentColor">
+      <svg class="category-card__scallop-svg" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
         <path d="M 176 100 A 21.24 21.24 0 0 1 165.82 138 A 21.24 21.24 0 0 1 138 165.82 A 21.24 21.24 0 0 1 100 176 A 21.24 21.24 0 0 1 62 165.82 A 21.24 21.24 0 0 1 34.18 138 A 21.24 21.24 0 0 1 24 100 A 21.24 21.24 0 0 1 34.18 62 A 21.24 21.24 0 0 1 62 34.18 A 21.24 21.24 0 0 1 100 24 A 21.24 21.24 0 0 1 138 34.18 A 21.24 21.24 0 0 1 165.82 62 A 21.24 21.24 0 0 1 176 100 Z"/>
       </svg>
       <div class="category-card__scallop-media">
@@ -70,17 +94,20 @@
             | image_tag:
               widths: '200, 300, 400',
               class: 'category-card__scallop-img',
-              alt: title,
+              alt: '',
               loading: 'lazy'
           }}
         {% elsif block.settings.image_asset != blank %}
-          {% assign asset_file = block.settings.image_asset %}
-          {% if asset_file contains '.jpg' %}
-            {% assign asset_file = asset_file | replace: '.jpg', '.png' %}
-          {% endif %}
+          {% liquid
+            assign asset_file = block.settings.image_asset | strip
+            assign asset_token = asset_file | prepend: '|' | append: '|'
+            if png_backed_assets contains asset_token
+              assign asset_file = asset_file | replace: '.jpg', '.png'
+            endif
+          %}
           <img
             src="{{ asset_file | asset_url }}"
-            alt="{{ title }}"
+            alt=""
             class="category-card__scallop-img"
             loading="lazy"
             width="250"
@@ -97,10 +124,11 @@
   </a>
 
 {% else %}
-  {%- comment -%} Classic Card Styles {%- endcomment -%}
+  {%- comment -%} Circle & Classic Card Styles {%- endcomment -%}
   <a
     href="{{ link }}"
     class="category-card category-card--{{ card_style }} category-card--standard"
+    style="--scallop-fill: {{ badge_color }};"
     {{ block.shopify_attributes }}
   >
     <div class="category-card__media category-card__media--ratio-{{ img_ratio }} category-card__media--fit-{{ img_fit }}">
@@ -111,17 +139,17 @@
           | image_tag:
             widths: '250, 400, 600',
             class: 'category-card__image',
-            alt: title,
+            alt: '',
             loading: 'lazy'
         }}
       {% elsif block.settings.image_asset != blank %}
         <img
-          src="{{ block.settings.image_asset | asset_url }}"
-          alt="{{ title }}"
+          src="{{ block.settings.image_asset | strip | asset_url }}"
+          alt=""
           class="category-card__image"
           loading="lazy"
           width="400"
-          height="500"
+          height="400"
         >
       {% else %}
         {{ 'collection-1' | placeholder_svg_tag: 'category-card__image' }}
@@ -132,7 +160,7 @@
       <h3 class="category-card__title">
         <span>{{ title }}</span>
         {% if show_arrow %}
-          <span class="category-card__arrow">&rarr;</span>
+          <span class="category-card__arrow" aria-hidden="true">&rarr;</span>
         {% endif %}
       </h3>
       {% if show_tagline and block.settings.tagline != blank %}

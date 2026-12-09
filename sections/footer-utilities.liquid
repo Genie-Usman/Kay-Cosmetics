@@ -1,5 +1,5 @@
 {% liquid
-  assign util_bg = section.settings.background_color | default: '#23171F'
+  assign util_bg = section.settings.background_color | default: '#2C1E26'
   assign bg_brightness = util_bg | color_brightness
 
   if bg_brightness < 128
@@ -35,7 +35,7 @@
 {% style %}
   .color-custom-{{ section.id }} {
     --color-background: {{ util_bg }};
-    --color-background-rgb: {{ util_bg.rgb }};
+    --color-background-rgb: {{ section.settings.background_color.rgb | default: '44 30 38' }};
     --kc-util-bg: {{ util_bg }};
     --kc-util-text: {{ util_text }};
     --kc-util-accent: {{ util_accent }};

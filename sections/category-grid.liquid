@@ -130,7 +130,12 @@
                 card_style: card_style,
                 scallop_color_type: scallop_color_type,
                 scallop_custom_color: scallop_custom_color,
-                forloop_index: forloop.index
+                forloop_index: forloop.index,
+                img_ratio: 'square',
+                img_fit: 'cover',
+                show_arrow: false,
+                show_tagline: false,
+                show_count: false
               %}
             </div>
           {% endfor %}
@@ -168,7 +173,12 @@
           card_style: card_style,
           scallop_color_type: scallop_color_type,
           scallop_custom_color: scallop_custom_color,
-          forloop_index: forloop.index
+          forloop_index: forloop.index,
+          img_ratio: 'square',
+          img_fit: 'cover',
+          show_arrow: false,
+          show_tagline: false,
+          show_count: false
         %}
       {% endfor %}
     </div>
@@ -506,14 +516,39 @@
     max-width: var(--cat-badge-size, 145px);
   }
 
-  #CategoryGrid-{{ section.id }} .category-card--circle .category-card__scallop-svg {
-    display: none;
+  #CategoryGrid-{{ section.id }} .category-card--circle .category-card__media {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    background-color: var(--scallop-fill, #BD7385);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
-  #CategoryGrid-{{ section.id }} .category-card--circle .category-card__scallop-frame {
-    border-radius: 50%;
-    background-color: var(--scallop-fill, #FF5DA2);
+  #CategoryGrid-{{ section.id }} .category-card--circle .category-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #CategoryGrid-{{ section.id }} .category-card--standard .category-card__media,
+  #CategoryGrid-{{ section.id }} .category-card--minimal .category-card__media {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
     overflow: hidden;
+    background: #FFFFFF;
+  }
+
+  #CategoryGrid-{{ section.id }} .category-card--standard .category-card__image,
+  #CategoryGrid-{{ section.id }} .category-card--minimal .category-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 </style>
 

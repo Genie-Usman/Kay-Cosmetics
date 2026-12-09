@@ -1765,12 +1765,57 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
 .notino-search__product-subtitle {
   font-size: 12px !important;
   font-weight: 400 !important;
-  color: #8C7E86 !important;
+  color: #6B5C65 !important;
   margin: 0 !important;
   line-height: 1.2 !important;
   white-space: nowrap !important;
   overflow: hidden !important;
   text-overflow: ellipsis !important;
+}
+
+.notino-search__product-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  padding-inline-start: 12px;
+  gap: 2px;
+}
+
+.notino-search__product-price {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--yozo-plum-dark, #2C1E26);
+  white-space: nowrap;
+}
+
+.notino-search__product-compare {
+  font-size: 11px;
+  color: #6B5C65;
+  text-decoration: line-through;
+  white-space: nowrap;
+}
+
+.notino-search__product-sold-out {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--yozo-rose-ribbon, #F3C9D2);
+  color: var(--yozo-rose-dark, #4A2E36);
+  white-space: nowrap;
+}
+
+.notino-search__item[aria-selected='true'] .notino-search__link,
+.notino-search__product-card[aria-selected='true'] .notino-search__product-link {
+  background-color: #FDF2F4;
+  border-radius: 6px;
+  outline: 2px solid var(--yozo-rosewood, #BD7385);
+  outline-offset: -2px;
 }
 
 /* Subtle footer link */
@@ -1797,7 +1842,7 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
   display: none !important;
 }
 
-/* Ensure desktop search bar and navigation menu are NEVER hidden on desktop screens, even if touchscreen sets data-menu-style="drawer" */
+/* Desktop search bar stays visible from 750px+; respect drawer fallback when overflow-list switches on 750px-989px tablets */
 @media screen and (min-width: 750px) {
   #header-component .header-search-bar,
   #header-component[data-menu-style='drawer'] .header-search-bar,
@@ -1814,22 +1859,30 @@ html[data-drawer-style="push"] .page-wrapper--drawer-open {
     display: none !important;
   }
 
-  /* Ensure navigation menu is visible on desktop */
-  #header-component .header-menu,
-  #header-component[data-menu-style='drawer'] .header-menu,
   #header-component[data-menu-style='menu'] .header-menu {
-    display: flex !important;
+    display: flex;
   }
 
-  #header-component .header__drawer,
-  #header-component[data-menu-style='drawer'] .header__drawer {
-    display: none !important;
-    min-height: 0 !important;
+  #header-component[data-menu-style='menu'] .header__drawer {
+    display: none;
+    min-height: 0;
   }
 
   /* Hide redundant drawer search icon duplicate on desktop */
   #header-component .search-action--hidden-on-menu {
     display: none !important;
+  }
+}
+
+/* On full desktop (>= 990px), prevent touchscreen laptops from losing the horizontal navigation bar */
+@media screen and (min-width: 990px) {
+  #header-component[data-menu-style='drawer']:not(:has(overflow-list[minimum-reached])) .header-menu {
+    display: flex;
+  }
+
+  #header-component[data-menu-style='drawer']:not(:has(overflow-list[minimum-reached])) .header__drawer {
+    display: none;
+    min-height: 0;
   }
 }
 

@@ -56,7 +56,7 @@
 {% style %}
   .color-custom-{{ section.id }} {
     --color-background: {{ bg_color }};
-    --color-background-rgb: {{ bg_color.rgb }};
+    --color-background-rgb: {{ section.settings.background_color.rgb | default: '44 30 38' }};
     --kc-footer-bg: {{ bg_color }};
     --kc-footer-heading: {{ heading_color }};
     --kc-footer-text: {{ text_color }};

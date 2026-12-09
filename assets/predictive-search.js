@@ -122,7 +122,9 @@ class PredictiveSearchComponent extends Component {
       this.querySelectorAll(
         '.predictive-search-results__wrapper-queries, ' +
           '.predictive-search-results__wrapper-products, ' +
-          '.predictive-search-results__list'
+          '.predictive-search-results__list, ' +
+          '.notino-search__list, ' +
+          '.notino-search__products-list'
       )
     );
 
@@ -416,7 +418,11 @@ class PredictiveSearchComponent extends Component {
       .parseFromString(emptySectionMarkup, 'text/html')
       .querySelector('.predictive-search-empty-section');
 
-    if (!parsedEmptySectionMarkup) throw new Error('No empty section markup found');
+    if (!parsedEmptySectionMarkup) {
+      predictiveSearchResults.innerHTML = '';
+      this.#resetScrollPositions();
+      return;
+    }
 
     /** This needs to be awaited and not .then so the DOM is already morphed
      * when #closeResults is called and therefore the height is animated */

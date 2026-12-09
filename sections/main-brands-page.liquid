@@ -84,16 +84,35 @@
   </div>
 
   {% liquid
-    # 1. Collect automated Brand collections (custom.collection_type == 'Brand')
-    assign automated_brands_count = 0
-    for collection in collections
-      assign col_type = collection.metafields.custom.collection_type.value | default: collection.metafields.custom.collection_type
-      if col_type == 'Brand'
-        assign automated_brands_count = automated_brands_count | plus: 1
+    # Build deduplication tokens from manual blocks so automated collections never duplicate them
+    assign manual_handles = '|'
+    assign manual_titles = '|'
+    for block in section.blocks
+      if block.settings.collection != blank
+        assign manual_handles = manual_handles | append: block.settings.collection.handle | append: '|'
+      endif
+      if block.settings.brand_name != blank
+        assign norm_title = block.settings.brand_name | downcase | strip
+        assign manual_titles = manual_titles | append: norm_title | append: '|'
       endif
     endfor
 
-    # Total brands count (automated + manual blocks)
+    # 1. Count unique automated Brand collections only when enabled
+    assign automated_brands_count = 0
+    if section.settings.enable_automated_brands
+      for collection in collections
+        assign col_type = collection.metafields.custom.collection_type.value | default: collection.metafields.custom.collection_type
+        if col_type == 'Brand'
+          assign h_tok = collection.handle | prepend: '|' | append: '|'
+          assign t_tok = collection.title | downcase | strip | prepend: '|' | append: '|'
+          unless manual_handles contains h_tok or manual_titles contains t_tok
+            assign automated_brands_count = automated_brands_count | plus: 1
+          endunless
+        endif
+      endfor
+    endif
+
+    # Total brands count (only active automated + manual blocks)
     assign total_brands = automated_brands_count | plus: section.blocks.size
   %}
 
@@ -106,12 +125,18 @@
     "
     id="BrandsGrid-{{ section_id }}"
   >
-    {%- comment -%} 1. Automated Brand Collections from Shopify {%- endcomment -%}
+    {%- comment -%} 1. Automated Brand Collections from Shopify (deduplicated against manual blocks) {%- endcomment -%}
     {% if section.settings.enable_automated_brands and automated_brands_count > 0 %}
       {% for collection in collections %}
         {% liquid
           assign col_type = collection.metafields.custom.collection_type.value | default: collection.metafields.custom.collection_type
           if col_type != 'Brand'
+            continue
+          endif
+
+          assign h_tok = collection.handle | prepend: '|' | append: '|'
+          assign t_tok = collection.title | downcase | strip | prepend: '|' | append: '|'
+          if manual_handles contains h_tok or manual_titles contains t_tok
             continue
           endif
 
@@ -423,6 +448,7 @@
     gap: 20px;
     width: 100%;
   }
+  #BrandsPage-{{ section.id }} .brands-grid--cols-2 { grid-template-columns: repeat(2, 1fr); }
   #BrandsPage-{{ section.id }} .brands-grid--cols-3 { grid-template-columns: repeat(3, 1fr); }
   #BrandsPage-{{ section.id }} .brands-grid--cols-4 { grid-template-columns: repeat(4, 1fr); }
   #BrandsPage-{{ section.id }} .brands-grid--cols-5 { grid-template-columns: repeat(5, 1fr); }

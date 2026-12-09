@@ -1,65 +1,53 @@
-
-
 {% render 'pills-styles' %}
 {% render 'predictive-search-styles' %}
 
 {%- if predictive_search.performed or search.performed -%}
   {% liquid
     assign search_query = predictive_search.terms | default: search.terms | strip
-    assign search_query_lower = search_query | downcase
-
-    # Safely load store products from miss-rose collection or first active collection
-    assign store_products = collections['miss-rose'].products
-    if store_products == blank or store_products.size == 0
-      for col in collections
-        if col.products.size > 0
-          assign store_products = col.products
-          break
-        endif
-      endfor
+    assign dropdown_bg = section.settings.background_color | default: '#FFFFFF'
+    assign brands_heading = section.settings.brands_heading | default: 'Brand'
+    assign collections_heading = section.settings.collections_heading | default: 'Collections'
+    assign lines_heading = section.settings.lines_heading | default: 'Category'
+    assign show_prices = section.settings.show_prices
+    if show_prices == nil
+      assign show_prices = true
     endif
 
-    # 1. Match Brands (vendors) strictly matching search query
-    assign matching_brands = ''
+    assign matched_products = predictive_search.resources.products
+    assign matched_collections = predictive_search.resources.collections
+    assign matched_queries = predictive_search.resources.queries
+
+    # 1. Extract unique Brands (vendors) from actual catalog search results (delimiter-safe)
+    assign matching_brands = '|'
     assign brands_count = 0
-    for prod in store_products
+    for prod in matched_products
       if prod.vendor != blank
-        assign v_lower = prod.vendor | downcase
-        if search_query_lower != '' and v_lower contains search_query_lower
-          unless matching_brands contains prod.vendor
-            assign matching_brands = matching_brands | append: prod.vendor | append: '|||'
-            assign brands_count = brands_count | plus: 1
-          endunless
-        endif
+        assign vendor_token = prod.vendor | prepend: '|' | append: '|'
+        unless matching_brands contains vendor_token
+          assign matching_brands = matching_brands | append: prod.vendor | append: '|'
+          assign brands_count = brands_count | plus: 1
+        endunless
       endif
     endfor
 
-    assign kay_lower = 'kay cosmetics'
-    if search_query_lower != '' and kay_lower contains search_query_lower
-      unless matching_brands contains 'Kay Cosmetics'
-        assign matching_brands = matching_brands | append: 'Kay Cosmetics|||'
-        assign brands_count = brands_count | plus: 1
-      endunless
-    endif
-
-    # 2. Match Categories / Lines (product types) strictly matching search query
-    assign matching_types = ''
+    # 2. Extract unique Product Categories / Lines from search results (delimiter-safe)
+    assign matching_types = '|'
     assign types_count = 0
-    for prod in store_products
+    for prod in matched_products
       if prod.type != blank
-        assign t_lower = prod.type | downcase
-        if search_query_lower != '' and t_lower contains search_query_lower
-          unless matching_types contains prod.type
-            assign matching_types = matching_types | append: prod.type | append: '|||'
-            assign types_count = types_count | plus: 1
-          endunless
-        endif
+        assign type_token = prod.type | prepend: '|' | append: '|'
+        unless matching_types contains type_token
+          assign matching_types = matching_types | append: prod.type | append: '|'
+          assign types_count = types_count | plus: 1
+        endunless
       endif
     endfor
 
-    # Determine if sidebar should be shown
+    assign collections_count = matched_collections.size | default: 0
+    assign queries_count = matched_queries.size | default: 0
+
     assign has_sidebar = false
-    if brands_count > 0 or types_count > 0
+    if brands_count > 0 or collections_count > 0 or types_count > 0 or queries_count > 0
       assign has_sidebar = true
     endif
   %}
@@ -70,28 +58,42 @@
     role="listbox"
     aria-label="{{ 'content.search_results_label' | t }}"
     data-transition-container
-    style="background: #FFFFFF !important;"
+    style="background-color: {{ dropdown_bg }};"
   >
     <div
       class="predictive-search-results__inner notino-search-layout{% unless has_sidebar %} notino-search-layout--full-width{% endunless %}"
       data-search-results
     >
-      <!-- Left Column: Only Shown When Brands or Categories Actually Match -->
       {% if has_sidebar %}
         <div class="notino-search__sidebar">
           {% if brands_count > 0 %}
             <div class="notino-search__section">
-              <h4 class="notino-search__section-title">Brand</h4>
-              <ul class="notino-search__list list-unstyled">
-                {% assign brands_array = matching_brands | split: '|||' %}
-                {% for b in brands_array %}
+              <h4 class="notino-search__section-title">{{ brands_heading | escape }}</h4>
+              <ul class="notino-search__list list-unstyled" role="presentation">
+                {% assign brands_array = matching_brands | split: '|' %}
+                {% for b in brands_array limit: 6 %}
                   {% if b != '' %}
-                    <li class="notino-search__item" ref="resultsItems[]">
-                      <a href="/collections/all?filter.p.vendor={{ b | url_encode }}" class="notino-search__link">
-                        {{ b }}
+                    <li class="notino-search__item" role="option" aria-selected="false" ref="resultsItems[]">
+                      <a href="{{ routes.all_products_collection_url }}?filter.p.vendor={{ b | url_encode }}" class="notino-search__link">
+                        {{ b | escape }}
                       </a>
                     </li>
                   {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          {% endif %}
+
+          {% if collections_count > 0 %}
+            <div class="notino-search__section">
+              <h4 class="notino-search__section-title">{{ collections_heading | escape }}</h4>
+              <ul class="notino-search__list list-unstyled" role="presentation">
+                {% for col in matched_collections limit: 4 %}
+                  <li class="notino-search__item" role="option" aria-selected="false" ref="resultsItems[]">
+                    <a href="{{ col.url }}" class="notino-search__link">
+                      {{ col.title | escape }}
+                    </a>
+                  </li>
                 {% endfor %}
               </ul>
             </div>
@@ -99,17 +101,30 @@
 
           {% if types_count > 0 %}
             <div class="notino-search__section">
-              <h4 class="notino-search__section-title">Line</h4>
-              <ul class="notino-search__list list-unstyled">
-                {% assign types_array = matching_types | split: '|||' %}
-                {% for t in types_array %}
+              <h4 class="notino-search__section-title">{{ lines_heading | escape }}</h4>
+              <ul class="notino-search__list list-unstyled" role="presentation">
+                {% assign types_array = matching_types | split: '|' %}
+                {% for t in types_array limit: 6 %}
                   {% if t != '' %}
-                    <li class="notino-search__item" ref="resultsItems[]">
-                      <a href="/collections/all?filter.p.product_type={{ t | url_encode }}" class="notino-search__link">
-                        {{ t }}
+                    <li class="notino-search__item" role="option" aria-selected="false" ref="resultsItems[]">
+                      <a href="{{ routes.all_products_collection_url }}?filter.p.product_type={{ t | url_encode }}" class="notino-search__link">
+                        {{ t | escape }}
                       </a>
                     </li>
                   {% endif %}
+                {% endfor %}
+              </ul>
+            </div>
+          {% elsif queries_count > 0 and brands_count == 0 and collections_count == 0 %}
+            <div class="notino-search__section">
+              <h4 class="notino-search__section-title">Suggestions</h4>
+              <ul class="notino-search__list list-unstyled" role="presentation">
+                {% for q in matched_queries limit: 5 %}
+                  <li class="notino-search__item" role="option" aria-selected="false" ref="resultsItems[]">
+                    <a href="{{ q.url }}" class="notino-search__link">
+                      {{ q.styled_text }}
+                    </a>
+                  </li>
                 {% endfor %}
               </ul>
             </div>
@@ -117,108 +132,120 @@
         </div>
       {% endif %}
 
-      <!-- Right Column: Matched Products List -->
       <div class="notino-search__main">
-        <ul class="notino-search__products-list list-unstyled">
+        <ul class="notino-search__products-list list-unstyled" role="presentation">
           {% assign products_rendered_count = 0 %}
 
-          {% if predictive_search.resources.products.size > 0 %}
-            {% for product in predictive_search.resources.products limit: 5 %}
-              {% assign products_rendered_count = products_rendered_count | plus: 1 %}
-              <li class="notino-search__product-card" ref="resultsItems[]">
-                <a href="{{ product.url }}" class="notino-search__product-link">
-                  <div class="notino-search__product-media">
-                    {% if product.featured_image %}
-                      <img
-                        src="{{ product.featured_image | image_url: width: 120 }}"
-                        alt="{{ product.featured_image.alt | default: product.title | escape }}"
-                        width="44"
-                        height="44"
-                        loading="lazy"
-                      >
-                    {% else %}
-                      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+          {% for product in matched_products limit: 6 %}
+            {% assign products_rendered_count = products_rendered_count | plus: 1 %}
+            <li class="notino-search__product-card" role="option" aria-selected="false" ref="resultsItems[]">
+              <a href="{{ product.url }}" class="notino-search__product-link">
+                <div class="notino-search__product-media">
+                  {% if product.featured_image %}
+                    <img
+                      src="{{ product.featured_image | image_url: width: 120 }}"
+                      alt="{{ product.featured_image.alt | default: product.title | escape }}"
+                      width="44"
+                      height="44"
+                      loading="lazy"
+                    >
+                  {% else %}
+                    {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+                  {% endif %}
+                </div>
+                <div class="notino-search__product-info">
+                  <h5 class="notino-search__product-title">{{ product.title | escape }}</h5>
+                  <span class="notino-search__product-subtitle">
+                    {% if product.vendor != blank %}
+                      {{ product.vendor | escape }}
+                      {% if product.type != blank %} &middot; {{ product.type | escape }}{% endif %}
+                    {% elsif product.type != blank %}
+                      {{ product.type | escape }}
                     {% endif %}
-                  </div>
-                  <div class="notino-search__product-info">
-                    <h5 class="notino-search__product-title">{{ product.title }}</h5>
-                    <span class="notino-search__product-subtitle">
-                      {% if product.type != blank %}
-                        {{ product.type }}
-                      {% else %}
-                        {{ product.vendor }}
+                  </span>
+                </div>
+                {% if show_prices %}
+                  <div class="notino-search__product-meta">
+                    {% unless product.available %}
+                      <span class="notino-search__product-sold-out">{{ 'products.product.sold_out' | t | default: 'Sold out' }}</span>
+                    {% else %}
+                      <span class="notino-search__product-price">{{ product.price | money }}</span>
+                      {% if product.compare_at_price > product.price %}
+                        <span class="notino-search__product-compare">{{ product.compare_at_price | money }}</span>
                       {% endif %}
-                    </span>
+                    {% endunless %}
                   </div>
-                </a>
-              </li>
-            {% endfor %}
-          {% else %}
-            {% for product in store_products %}
-              {% assign p_title = product.title | downcase %}
-              {% assign p_vendor = product.vendor | downcase %}
-              {% assign p_type = product.type | downcase %}
-              {% if search_query_lower != '' and p_title contains search_query_lower or p_vendor contains search_query_lower or p_type contains search_query_lower %}
-                {% if products_rendered_count < 5 %}
-                  {% assign products_rendered_count = products_rendered_count | plus: 1 %}
-                  <li class="notino-search__product-card" ref="resultsItems[]">
-                    <a href="{{ product.url }}" class="notino-search__product-link">
-                      <div class="notino-search__product-media">
-                        {% if product.featured_image %}
-                          <img
-                            src="{{ product.featured_image | image_url: width: 120 }}"
-                            alt="{{ product.featured_image.alt | default: product.title | escape }}"
-                            width="44"
-                            height="44"
-                            loading="lazy"
-                          >
-                        {% else %}
-                          {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
-                        {% endif %}
-                      </div>
-                      <div class="notino-search__product-info">
-                        <h5 class="notino-search__product-title">{{ product.title }}</h5>
-                        <span class="notino-search__product-subtitle">
-                          {% if product.type != blank %}
-                            {{ product.type }}
-                          {% else %}
-                            {{ product.vendor }}
-                          {% endif %}
-                        </span>
-                      </div>
-                    </a>
-                  </li>
                 {% endif %}
-              {% endif %}
-            {% endfor %}
-          {% endif %}
+              </a>
+            </li>
+          {% endfor %}
 
           {% if products_rendered_count == 0 %}
             <li class="notino-search__no-results">
-              No products found for "{{ search_query }}". Try another search.
+              {{ section.settings.empty_state_label | default: 'No products found for' | escape }} &ldquo;{{ search_query | escape }}&rdquo;. Try another search.
             </li>
           {% endif %}
         </ul>
 
         {% if products_rendered_count > 0 %}
           <div class="notino-search__footer">
-            <a href="/search?q={{ search_query | url_encode }}" class="notino-search__view-all">
-              View all results for "{{ search_query }}" →
+            <a href="{{ routes.search_url }}?q={{ search_query | url_encode }}" class="notino-search__view-all">
+              {{ section.settings.view_all_label | default: 'View all results for' | escape }} &ldquo;{{ search_query | escape }}&rdquo; &rarr;
             </a>
           </div>
         {% endif %}
       </div>
     </div>
   </div>
+{%- else -%}
+  <div class="predictive-search-empty-section" hidden></div>
 {%- endif -%}
 
 {% schema %}
 {
   "name": "t:names.predictive_search",
-  "settings": [],
-  "blocks": [
+  "settings": [
     {
-      "type": "@theme"
+      "type": "color",
+      "id": "background_color",
+      "label": "Dropdown background color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_prices",
+      "label": "Show product prices in results",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "brands_heading",
+      "label": "Brands column heading",
+      "default": "Brand"
+    },
+    {
+      "type": "text",
+      "id": "collections_heading",
+      "label": "Collections column heading",
+      "default": "Collections"
+    },
+    {
+      "type": "text",
+      "id": "lines_heading",
+      "label": "Categories column heading",
+      "default": "Category"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all link prefix",
+      "default": "View all results for"
+    },
+    {
+      "type": "text",
+      "id": "empty_state_label",
+      "label": "No results message prefix",
+      "default": "No products found for"
     }
   ]
 }

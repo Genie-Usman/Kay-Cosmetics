@@ -35,10 +35,8 @@
         <form
           action="{{ routes.search_url }}"
           method="get"
-          role="search"
           class="header-search-bar__form predictive-search-form"
           ref="form"
-          on:keydown="/onSearchKeyDown"
         >
           <div class="header-search-bar__pill">
             {%- assign search_placeholder_text = section.settings.search_placeholder | default: 'Search for makeup, skincare, fragrances, brands...' -%}
