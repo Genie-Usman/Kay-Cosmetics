@@ -1125,16 +1125,9 @@
     margin-top: var(--header-height);
   }
 
-  /* Optimize layout performance for hidden menus */
+  /* Keep mega-menu submenus paint-ready so opening/closing opacity & transform transitions run smoothly.
+     Promo imagery inside submenus is lazy-loaded on demand by header-menu.js when a submenu opens. */
   .header-menu .menu-list__submenu {
-    content-visibility: auto;
-    contain-intrinsic-size: 0px 500px;
-  }
-
-  /* Force visibility when open/animating and in overflow submenu to prevent layout issues */
-  .header-menu details[open] .menu-list__submenu,
-  .header-menu .menu-list__submenu[data-active],
-  .header-menu .menu-list__list-item[slot='overflow'] .menu-list__submenu {
     content-visibility: visible;
   }
 
