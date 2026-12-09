@@ -137,9 +137,11 @@
                       | image_url: width: 1200
                       | image_tag:
                         widths: '400, 600, 800, 1200',
+                        sizes: '(min-width: 990px) 45vw, 90vw',
                         class: 'brand-banner-card__image',
                         alt: brand_name,
-                        loading: 'lazy'
+                        loading: 'lazy',
+                        decoding: 'async'
                     }}
                   {% elsif asset_img != blank %}
                     <img
@@ -147,8 +149,9 @@
                       alt="{{ brand_name }}"
                       class="brand-banner-card__image"
                       loading="lazy"
-                      width="800"
-                      height="450"
+                      decoding="async"
+                      width="1000"
+                      height="558"
                     >
                   {% else %}
                     {{ 'collection-1' | placeholder_svg_tag: 'brand-banner-card__image brand-banner-card__image--placeholder' }}
@@ -161,9 +164,11 @@
                         | image_url: width: 300
                         | image_tag:
                           widths: '150, 300',
+                          sizes: '150px',
                           class: 'brand-banner-card__logo-img',
                           alt: brand_name,
-                          loading: 'lazy'
+                          loading: 'lazy',
+                          decoding: 'async'
                       }}
                     </div>
                   {% elsif block.settings.show_brand_name_overlay and brand_name != blank %}
@@ -261,9 +266,11 @@
                 | image_url: width: 300
                 | image_tag:
                   widths: '150, 300',
+                  sizes: '150px',
                   class: 'brand-card__logo',
                   alt: brand_name,
-                  loading: 'lazy'
+                  loading: 'lazy',
+                  decoding: 'async'
               }}
             </div>
           {% endif %}

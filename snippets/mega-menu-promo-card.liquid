@@ -60,13 +60,26 @@
     <div class="mega-menu__promo-media">
       {%- if promo_img != blank -%}
         {%- assign promo_img_alt = promo_img.alt | default: promo_title -%}
-        {{ promo_img | image_url: width: 600 | image_tag: class: 'mega-menu__promo-img', loading: 'lazy', alt: promo_img_alt }}
+        {{
+          promo_img
+          | image_url: width: 600
+          | image_tag:
+            widths: '280, 400, 600',
+            sizes: '(min-width: 990px) 320px, 100vw',
+            class: 'mega-menu__promo-img',
+            loading: 'lazy',
+            fetchpriority: 'low',
+            decoding: 'async',
+            alt: promo_img_alt
+        }}
       {%- elsif promo_fallback != blank -%}
         <img
           src="{{ promo_fallback | asset_url }}"
           alt="{{ promo_title | escape }}"
           class="mega-menu__promo-img"
           loading="lazy"
+          fetchpriority="low"
+          decoding="async"
           width="320"
           height="190"
         >

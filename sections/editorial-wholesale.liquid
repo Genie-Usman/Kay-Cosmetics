@@ -452,9 +452,11 @@
           | image_url: width: 1200
           | image_tag:
             widths: '500, 800, 1200',
+            sizes: '(min-width: 990px) 48vw, 100vw',
             class: 'editorial-img',
             alt: section.settings.title,
-            loading: 'lazy'
+            loading: 'lazy',
+            decoding: 'async'
         }}
       {% elsif section.settings.fallback_asset != blank %}
         <img
@@ -462,8 +464,9 @@
           alt="{{ section.settings.title }}"
           class="editorial-img"
           loading="lazy"
-          width="800"
-          height="1000"
+          decoding="async"
+          width="960"
+          height="717"
         >
       {% else %}
         <img
@@ -471,8 +474,9 @@
           alt="{{ section.settings.title }}"
           class="editorial-img"
           loading="lazy"
-          width="800"
-          height="1000"
+          decoding="async"
+          width="960"
+          height="717"
         >
       {% endif %}
     </div>

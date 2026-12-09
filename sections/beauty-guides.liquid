@@ -377,9 +377,11 @@
               | image_url: width: 800
               | image_tag:
                 widths: '350, 600, 800',
+                sizes: '(min-width: 990px) 33vw, 100vw',
                 class: 'guide-card__image',
                 alt: title,
-                loading: 'lazy'
+                loading: 'lazy',
+                decoding: 'async'
             }}
           {% elsif block.settings.image_asset != blank %}
             <img
@@ -387,8 +389,9 @@
               alt="{{ title }}"
               class="guide-card__image"
               loading="lazy"
-              width="600"
-              height="375"
+              decoding="async"
+              width="597"
+              height="800"
             >
           {% else %}
             {{ 'lifestyle-1' | placeholder_svg_tag: 'guide-card__image' }}

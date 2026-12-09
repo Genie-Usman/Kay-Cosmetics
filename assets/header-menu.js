@@ -1,5 +1,5 @@
 import { Component } from '@theme/component';
-import { debounce, onDocumentLoaded, setHeaderMenuStyle } from '@theme/utilities';
+import { debounce, setHeaderMenuStyle } from '@theme/utilities';
 import { MegaMenuHoverEvent } from '@theme/events';
 
 /** Skim filter: pointer must dwell this long before MegaMenuHoverEvent fires. */
@@ -35,7 +35,6 @@ class HeaderMenu extends Component {
   connectedCallback() {
     super.connectedCallback();
 
-    onDocumentLoaded(this.#preloadImages);
     window.addEventListener('resize', this.#resizeListener);
     this.addEventListener('keydown', this.#onKeydown);
     this.overflowMenu?.addEventListener('pointerleave', this.#overflowSubmenuListener);
@@ -335,6 +334,13 @@ class HeaderMenu extends Component {
       // overridden by descendants that re-assert visibility).
       submenu.inert = false;
 
+      // Load lazy images inside this submenu on demand instead of preloading all
+      // hidden mega-menu imagery on every pageview.
+      this.#preloadSubmenuImages(submenu);
+      if (overflowItemSubmenu && overflowItemSubmenu !== submenu) {
+        this.#preloadSubmenuImages(overflowItemSubmenu);
+      }
+
       // Cleanup any existing mutation observer from previous menu activations
       this.#cleanupMutationObserver();
 
@@ -517,12 +523,18 @@ class HeaderMenu extends Component {
   }
 
   /**
-   * Preload images that are set to load lazily.
+   * Load lazy images inside a submenu once the user actually opens it.
+   * @param {HTMLElement} submenu
    */
-  #preloadImages = () => {
-    const images = this.querySelectorAll('img[loading="lazy"]');
-    images?.forEach((image) => image.removeAttribute('loading'));
-  };
+  #preloadSubmenuImages(submenu) {
+    const images = submenu.querySelectorAll('img[loading="lazy"]');
+    images.forEach((image) => {
+      image.removeAttribute('loading');
+      if (image.getAttribute('fetchpriority') === 'low') {
+        image.removeAttribute('fetchpriority');
+      }
+    });
+  }
 
   #cleanupMutationObserver() {
     this.#submenuMutationObserver?.disconnect();

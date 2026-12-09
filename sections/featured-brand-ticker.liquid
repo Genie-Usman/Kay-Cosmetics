@@ -167,7 +167,9 @@
                   class: 'brand-ticker__img',
                   alt: brand_name,
                   loading: 'lazy',
+                  decoding: 'async',
                   widths: '160, 240, 320, 400',
+                  sizes: '180px',
                   style: item_style
               }}
             {% elsif asset_img != blank %}
@@ -176,6 +178,7 @@
                 alt="{{ brand_name }}"
                 class="brand-ticker__img"
                 loading="lazy"
+                decoding="async"
                 width="160"
                 height="40"
                 {% if cdn_img != blank %}data-fallback="{{ cdn_img }}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('onerror');}"{% endif %}
@@ -187,6 +190,7 @@
                 alt="{{ brand_name }}"
                 class="brand-ticker__img"
                 loading="lazy"
+                decoding="async"
                 width="160"
                 height="40"
                 onerror="this.style.display='none';this.removeAttribute('onerror');"
